@@ -20,6 +20,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| ZoomGain-4B / 9B（inclusionAI/ZoomGain-4B、inclusionAI/ZoomGain-9B）🆕 | 2026年11月11日 | 👁️🧠 视觉理解+推理 | 4B / 9B（基于 Qwen3.5-4B/9B） | — | 未公开 | 细粒度视觉感知 VLM，利用"全局→局部放大"感知差构建数据并 GRPO 强化学习；附 ZoomGainBench（1000题/941图，属性/计数/OCR，中英双语）与 RL 训练集（9000条）；Apache 2.0 |
 | Ming-3.0-asr-tiny（inclusionAI/Ming-3.0-asr-tiny）🆕 | 2026年10月14日（HF权重上传） | 🎤 语音识别 | 未公开（Ling-tiny-v3 MoE骨干+音频编码器） | 未公开 | 未公开（长音频分块编码） | 上下文感知ASR：中英文转写+15组方言（粤语/闽南语/上海话等），支持热词与对话上文（Context ASR），MIT开源 |
 | Ling 3.1 Flash（inclusionai/ling-3.1-flash）🆕 | 2026年10月2日（API/OpenRouter）；开源权重10月13日 | 📝🧠 纯文本+推理 MoE | 560B | 25B | 1M | 原生混合推理MoE，MIT许可开源；面向通用Agent、搜索、办公与软件工程，OpenRouter免费上架 |
 | Ling 3.0 Flash（inclusionai/ling-3.0-flash）🆕 | 2026年7月23日 | 📝 纯文本 MoE | 124B | ~5.1B | 262K | 3.0旗舰主模型，token高效，生产级agent推理；MIT许可，多量化版本；OpenRouter上架7月23日，HF权重8月2日上传 |
@@ -92,6 +93,16 @@ Ming（鸣）是蚂蚁 Ling 家族之外的全模态模型系列（官网定位�
 - **Ming-3.0-tts-0.5B / tts-tiny**（HF权重2026年9月22日上传，GitHub 仓库2026年10月19日创建）：多语言语音合成，基于 Qwen2.5-0.5B 稠密骨干 + DiT 头 + 音频 tokenizer + 说话人编码器，支持副语言与自由形式控制、音色克隆，覆盖中英德西法韩日。
 
 > ⚠️ Ming 系列精确发布日期依据 HuggingFace 权重上传时间与 GitHub 仓库创建时间交叉确认；官方新闻稿未逐项核实。相关 OCR 基础模型 PolyOCR-Venus（2B/9B，基于Qwen3.5-VL，技术报告2026-09-21）由蚂蚁 GuangJian 团队发布于 `venus-guangjian` 组织，未归入 inclusionAI。
+
+### ZoomGain（2026年11月11日）🆕
+
+蚂蚁 inclusionAI 于 2026年11月11日 开源 **ZoomGain-4B** 与 **ZoomGain-9B** 视觉语言模型，面向细粒度视觉感知（属性识别、计数、OCR）。核心思路是利用"全局图 vs 局部放大"的感知差（global-to-zoom perception gap）构建监督数据：先由多模型协同定位目标区域并裁剪，再比对同一区域在两种尺度下的描述、把放大后才显现的细节转成关于整图的问题，最后在原图上验证答案并生成干扰项。
+
+- **基座**：分别基于 Qwen3.5-4B / Qwen3.5-9B，通过 GRPO 强化学习微调
+- **配套发布**：ZoomGainBench 评测集（1000 题 / 941 图，中英双语，含证据框标注；最佳模型得分 61.08）、ZoomGain RL 训练集（9000 条 / 7713 张图）
+- **论文**：arXiv:2611.14076（2026年11月11日发布）
+- **许可**：代码 Apache 2.0，权重与数据集许可见 HuggingFace 模型卡
+- **仓库**：<https://github.com/inclusionAI/ZoomGain>
 
 ### Ling 3.1（2026年10月）🆕
 

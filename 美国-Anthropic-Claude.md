@@ -39,6 +39,7 @@
 | Claude Opus 5 Fast（claude-opus-5-fast-20260723）🆕 | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | Opus 5快速推理版，2x定价，$10/$50 MTok |
 | Claude Fable 5（claude-fable-5） | 2026年6月9日 | 🌐🖥️ 多模态+计算机操作 | 未公开（厂商未公开） | 1M | 最强广泛发布模型，Adaptive Thinking，$10/$50 MTok（⚠️ 6月12日曾短暂暂停，已恢复） |
 | Claude Fable 5.1（claude-fable-5.1）🆕 | 2026年9月1日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | Fable 5全面升级版，agent编码/长时程Agent工作流/知识工作显著提升，$10/$50 MTok（缓存读$0.25/写$12.5），知识截止2026年6月 |
+| Claude Fable 5.2（claude-fable-5.2）🆕 | 2026年11月9日 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 未公开（厂商未公开） | 1M（128K输出） | 最强技术工作模型，编码/推理/视觉较Fable 5.1再提升，$8/$40 MTok（缓存读$0.20/写$10），定价降20% |
 | Claude Haiku 4.5（claude-haiku-4-5-20251001） | 2025年10月1日 | 🌐🧠 多模态+推理 | 未公开 | 200K | 支持Extended Thinking，知识截止2025年2月 |
 | Claude Instant 1.2 | 2023年中 | 📝 纯文本 | 未公开 | 100K | 快速轻量版 |
 | Claude Mythos 5.1（claude-mythos-5-1）🆕 | 2026年9月1日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 仅限通过Anthropic验证计划（如Cyber Verification Program）的组织使用，规格与定价同Fable 5.1（$10/$50 MTok，缓存读$0.25），知识截止2026年6月 |
@@ -97,6 +98,7 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 - **Claude Sonnet 5**（claude-sonnet-5）：2026年6月30日发布，最强Sonnet级模型，编程/Agent/专业工作前沿性能。1M上下文，128K最大输出，$2/$10 MTok。支持Adaptive Thinking，可选择性思考深度（低/中/高/最大）。Design Arena：Intelligence 53.4, Coding 71.5, Agentic 46.7。定价仅为Fable 5的1/5。
 - **Claude Fable 5**（claude-fable-5）：2026年6月9日发布，Anthropic最强大的广泛发布模型。1M上下文，128K最大输出，$10/$50 MTok。支持Adaptive Thinking（始终开启），适用于最复杂的推理和长期自主代理工作。6月12日曾因安全审查短暂暂停，已恢复。
 - **Claude Fable 5.1**（claude-fable-5.1）：2026年9月1日发布，Fable 5的全面升级版。最大增益在agent编码、长时程agent工作流与知识工作（长代码重构、前端与视觉工作等）。1M上下文，128K最大输出，$10/$50 MTok（缓存读$0.25/写$12.5）。由Anthropic、Azure、Amazon Bedrock、Google等多端点提供。
+- **Claude Fable 5.2**（claude-fable-5.2）：2026年11月9日发布（日期为OpenRouter上架日），Fable 5.1的升级版。
 - **Claude Mythos 5**（claude-mythos-5）：同日发布，仅通过Project Glasswing提供给受邀客户，用于防御性网络安全工作流。6月12日曾短暂暂停，已恢复。
 - **Claude Opus 5**（claude-opus-5-20260723）：2026年7月23日发布，最新旗舰模型。最强推理/代码/代理任务模型。1M上下文，128K最大输出，$5/$25 MTok。Fast版$10/$50 MTok。知识截止2026年4月。
 
@@ -159,6 +161,14 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 - **能力**：Adaptive Thinking始终开启（effort默认high），支持文本+图像输入、视觉、工具使用
 - **适用场景**：防御性网络安全工作流（需组织验证）
 
+#### Claude Fable 5.2（claude-fable-5.2）
+
+- **发布时间**：2026年11月9日（日期为OpenRouter上架日，官方文档未单列精确日）
+- **定位**：面向最严苛技术工作的最强模型，较Fable 5.1在编码、推理与视觉三方面均有提升，官方称在预发布测试中完成了此前不可行的任务
+- **定价**：$8/$40 MTok（输入/输出，较Fable 5.1的$10/$50降价约20%），缓存读$0.20、5m缓存写$10、1h缓存写$16、web search $0.01/次
+- **规格**：1M上下文，128K最大输出，支持文本+图像+文件输入
+- **数据来源**：OpenRouter API（`anthropic/claude-fable-5.2`，created 2026-11-09T19:49:41Z）；官方文档暂未单列，知识截止日期待官方公布
+
 ### Claude Opus 4.1 退役状态
 
 ⛔ Claude Opus 4.1（claude-opus-4-1-20250805）已于 **2026年8月5日退役**（2026年6月5日弃用），请求将失败。官方推荐替代方案为 **claude-opus-4-8**。
@@ -205,6 +215,7 @@ Anthropic的核心训练方法，通过一组"宪法"原则指导模型行为，
 | Claude Opus 5.5 | $4 | $20 |
 | Claude Sonnet 5.5 | $2 | $10 |
 | Claude Haiku 5.5 | $0.10（提示>100K时$0.50） | $0.50（提示>100K时$2.50） |
+| Claude Fable 5.2 | $8 | $40 |
 | Claude Fable 5.1 | $10 | $50 |
 | Claude Opus 5 | $5 | $25 |
 | Claude Opus 5 Fast | $10 | $50 |

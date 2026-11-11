@@ -6,7 +6,17 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年11月5日**，通过OpenRouter API和官方文档更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年11月11日**，通过OpenRouter API和官方文档更新。
+>
+> **本次更新（11月5日 → 11月11日）新增模型**：
+> - **蚂蚁集团**：ZoomGain-4B / 9B（11月11日，细粒度视觉感知 VLM，基于 Qwen3.5-4B/9B，附 ZoomGainBench，Apache 2.0）
+> - **Google**：Gemini 4 Carbon（11月10日，1M 上下文，$2/$10）、Gemini Omni 1.2 Flash（11月5日，文生视频，$1.50/$9）
+> - **百度**：ERNIE-5.5-Flash-Preview（11月10日，280B 基础模型预览版，编码/智能体/深度研究改进）、ERNIE-Light-DT-1.0-Intl（11月10日，基于 GLM+百度稀疏注意力 BSA，$1.13/$3.94）
+> - **MiniMax**：H3-Image（11月10日，开源文生图+图片编辑，10 秒生成 4096×4096，Highspeed 变体）
+> - **Anthropic**：Claude Fable 5.2（11月9日，1M/128K输出，$8/$40，较 Fable 5.1 降约20%）
+> - **Meta**：Muse Ember（11月9日，多模态+推理+代码，1M 上下文，$0.10/$0.50）
+>
+> **说明**：本轮发版日期取自 OpenRouter `created` 字段与厂商官方博客/发版日志（官方文档 platform.claude.com / ai.google.dev 等被网络策略拦截无法直连）。
 >
 > **本次更新（10月24日 → 11月5日）新增模型**：
 > - **OpenAI**：GPT-6.1 Terra / Terra Pro（10月26日，GPT-6.1 中端档，1050K，$1/$5）
@@ -151,6 +161,14 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | 蚂蚁集团 | Ling | ZoomGain-4B / 9B（inclusionAI/ZoomGain-4B、ZoomGain-9B）🆕 | 👁️🧠 视觉理解+推理 | 4B / 9B（基于Qwen3.5） | 未公开 | 2026年11月11日 |
+| 美国 | Google | Gemini | Gemini 4 Carbon（gemini-4-carbon）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月10日 |
+| 中国 | 百度 | 文心 | ERNIE-5.5-Flash-Preview（ernie-5.5-flash-preview）🆕 | 📝🧠 文本+推理 | 280B（激活未公开） | 1M | 2026年11月10日 |
+| 中国 | 百度 | 文心 | ERNIE-Light-DT-1.0-Intl（ernie-light-dt-1.0-intl）🆕 | 📝🧠 文本+推理 | 未公开（基于开源GLM） | 1M | 2026年11月10日 |
+| 中国 | MiniMax | M系列 | MiniMax H3-Image（MiniMax-H3-Image）🆕 | 🖼️ 文生图+图片编辑 | 未公开（开源，衍生自H3） | — | 2026年11月10日 |
+| 美国 | Anthropic | Claude | Claude Fable 5.2（claude-fable-5.2）🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 未公开（厂商未公开） | 1M（128K输出） | 2026年11月9日 |
+| 美国 | Meta | Muse | Muse Ember（meta/muse-ember）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月9日 |
+| 美国 | Google | Gemini | Gemini Omni 1.2 Flash（gemini-omni-1.2-flash）🆕 | 🎬🌐 文生视频+多模态 | 未公开（厂商未公开） | 131,072 | 2026年11月5日 |
 | 中国 | 腾讯 | 混元 | Tencent HY4（tencent/hy4）🆕 | 🌐🧠💻 多模态（文本+图像）+推理+代码 | 未公开（预览版 770B MoE/49B 激活） | 1M（64K输出） | 2026年11月4日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-Loop-9B-Preview（sensenova/SenseNova-Loop-9B-Preview）🆕 | 🌐👁️🧠💻 多模态+视觉+推理+代码 | ~9B（推理时~14.6B） | 256K | 2026年10月30日 |
 | 美国 | OpenAI | GPT | GPT-6.1 Terra（gpt-6.1-terra）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年10月26日 |
