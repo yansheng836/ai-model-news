@@ -19,8 +19,8 @@
 | Claude Opus 5.5（claude-opus-5-5）🆕 | 2026年9月22日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 长时程智能体编码与知识工作模型，Adaptive Thinking始终开启（effort默认medium），Computer Use仅支持computer_toolset_20260801工具集，$4/$20 MTok（缓存读$0.20），知识截止2026年6月 |
 | Claude Sonnet 5.5（claude-sonnet-5-5）🆕 | 2026年9月28日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 速度与智能最佳组合，Adaptive Thinking默认开启（effort默认high，between_tools可关闭前置思考），$2/$10 MTok（缓存读$0.10为Sonnet 5一半），知识截止2026年6月 |
 | Claude Haiku 5.5（claude-haiku-5-5）🆕 | 2026年10月7日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 高并发低延迟任务（分类/抽取/路由/子代理），上下文从200K提升至1M、输出从64K提升至128K，分层定价（提示≤100K：$0.10/$0.50；>100K：$0.50/$2.50 MTok），知识截止2026年6月 |
-| Claude Opus 5（claude-opus-5） | 2026年7月24日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | 支持Adaptive Thinking（effort默认high），适用于复杂智能体编码和企业工作，$5/$25 MTok |
-| Claude Opus 5 Fast（claude-opus-5-fast） | 2026年7月24日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | Fast模式，2x定价$10/$50 MTok，相对延迟中等 |
+| Claude Opus 5（claude-opus-5-20260723） | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 最强旗舰Opus模型，最强推理/编程/Agent能力，支持Adaptive Thinking（effort默认high），$5/$25 MTok |
+| Claude Opus 5 Fast（claude-opus-5-fast-20260723） | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | Opus 5快速推理版，2x定价$10/$50 MTok |
 | Claude 1.3 | 2023年中 | 📝 纯文本 | 未公开 | 100K | 上下文扩展 |
 | Claude 1（claude-1.0） | 2023年3月14日 | 📝 纯文本 | 未公开 | 9K | 首个版本 |
 | Claude 2.1（claude-2.1） | 2023年11月21日 | 📝 纯文本 | 未公开 | 200K | 幻觉减少，上下文翻倍 |
@@ -35,8 +35,8 @@
 | Claude 4 Opus（claude-opus-4-20250514） | 2025年5月14日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 200K | 最强下一代模型，⚠️ 已弃用（2026-06-15停用） |
 | Claude 4 Sonnet（claude-sonnet-4-20250514） | 2025年5月14日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 200K | 编程能力大幅提升，⚠️ 已弃用（2026-06-15停用） |
 | Claude Sonnet 5（claude-sonnet-5） | 2026年6月30日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | 最强Sonnet级模型，支持Adaptive Thinking（可选低/中/高/最大），$2/$10 MTok |
-| Claude Opus 5（claude-opus-5-20260723）🆕 | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | 最新旗舰Opus模型，最强推理/编程/Agent能力，$5/$25 MTok |
-| Claude Opus 5 Fast（claude-opus-5-fast-20260723）🆕 | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | Opus 5快速推理版，2x定价，$10/$50 MTok |
+| Claude Opus 5（claude-opus-5-20260723） | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | 最强旗舰Opus模型，最强推理/编程/Agent能力，$5/$25 MTok |
+| Claude Opus 5 Fast（claude-opus-5-fast-20260723） | 2026年7月23日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M | Opus 5快速推理版，2x定价，$10/$50 MTok |
 | Claude Fable 5（claude-fable-5） | 2026年6月9日 | 🌐🖥️ 多模态+计算机操作 | 未公开（厂商未公开） | 1M | 最强广泛发布模型，Adaptive Thinking，$10/$50 MTok（⚠️ 6月12日曾短暂暂停，已恢复） |
 | Claude Fable 5.1（claude-fable-5.1）🆕 | 2026年9月1日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | Fable 5全面升级版，agent编码/长时程Agent工作流/知识工作显著提升，$10/$50 MTok（缓存读$0.25/写$12.5），知识截止2026年6月 |
 | Claude Fable 5.2（claude-fable-5.2）🆕 | 2026年11月9日 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 未公开（厂商未公开） | 1M（128K输出） | 最强技术工作模型，编码/推理/视觉较Fable 5.1再提升，$8/$40 MTok（缓存读$0.20/写$10），定价降20% |
@@ -105,8 +105,8 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 ### Claude Opus 5（2026年7月）
 
 新一代旗舰Opus模型：
-- **Claude Opus 5**（claude-opus-5）：2026年7月24日发布，Anthropic当前最强大的模型。1M上下文，128K最大输出，$5/$25 MTok。支持Adaptive Thinking（effort参数默认high），适用于复杂智能体编码、企业级工作负载和深度推理任务。知识截止2026年5月，相对延迟中等。
-- **Claude Opus 5 Fast**（claude-opus-5-fast）：Opus 5的快速推理版，2x定价$10/$50 MTok，相同规格。
+- **Claude Opus 5**（claude-opus-5-20260723）：2026年7月23日发布，Anthropic当前最强大的模型。1M上下文，128K最大输出，$5/$25 MTok。支持Adaptive Thinking（effort参数默认high），适用于复杂智能体编码、企业级工作负载和深度推理任务。知识截止2026年4月，相对延迟中等。
+- **Claude Opus 5 Fast**（claude-opus-5-fast-20260723）：Opus 5的快速推理版，2x定价$10/$50 MTok，相同规格。
 
 ### Claude 5.5系列（2026年9月-10月）
 

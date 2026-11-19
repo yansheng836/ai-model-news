@@ -6,7 +6,24 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年11月11日**，通过OpenRouter API和官方文档更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年11月19日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（11月11日 → 11月19日）新增模型**：
+> - **OpenAI**：GPT-6.2 Astra / Astra Pro / Sol / Sol Pro（11月17日，1050K 上下文/128K 输出，Astra $8/$40、Sol $2/$10，旗舰视觉推理增强）
+> - **Google**：Gemini 4 Neon（11月18日，中价位高速模型，1M 上下文，$3/$15）、Gemini 4 Hydrogen（11月12日，高能效主力，$1.50/$7.50）
+> - **阿里巴巴**：Qwen4-Max（11月16日，Qwen4 旗舰正式版，文本+图像+视频输入，1M 上下文，$1.425/$4.275）
+> - **腾讯混元**：Hy4 flash（11月16日，220B/11.3B 激活，1M 上下文，LatentMoE + N-gram Engram，$0.035/$0.1405）、MovieRoll（11月16日，与北大联合开源的长视频生成框架）
+> - **字节跳动**：Seedance 2.5-flash（11月15日，文生视频/多模态参考生视频）、Seedream 5.5（10月28日，文生图，多轮精准编辑 + 原生 RGBA）
+> - **美团**：LongCat-Video-Avatar 1.6（11月15日，音频驱动数字人生成，支持 10 分钟以上长视频）
+> - **NVIDIA**：Nemotron-Labs Sigma 3B/8B（11月12日，连续扩散语言模型）
+> - **科大讯飞**：Spark-X2.6-1.7B（11月10日，1.7B 端侧稠密模型，1M 上下文）
+> - **蚂蚁集团**：Ling 3.2 Flash（11月5日，560B/25B 激活原生多模态，1M 上下文）
+>
+> **本次补录（此前遗漏）**：华为 盘古NLP-NKY-N2-128K / NKY-N2-Reasoner-128K（2026年4月，128K 序列长度）。
+>
+> **校验结果**：Anthropic、Meta、xAI、DeepSeek、智谱、月之暗面、MiniMax、百度、小米、百川、零一万物、阶跃 经复核无新模型；小红书仅新增 dots.llm1.base 的二次托管（非新模型）；商汤、快手、Mistral 因网络限制本轮未能完全核实，文件保持原样。
+>
+> **说明**：本轮发版日期优先取自厂商官方文档/发版日志与 GitHub/HuggingFace（OpenRouter 上架日仅作交叉验证）；部分条目（OpenAI GPT-6.2、Google Gemini 4 Hydrogen/Neon）官方文档在本环境被拦截，日期引自 OpenRouter `created` 字段，已在厂商文件中注明。
 >
 > **本次更新（11月5日 → 11月11日）新增模型**：
 > - **蚂蚁集团**：ZoomGain-4B / 9B（11月11日，细粒度视觉感知 VLM，基于 Qwen3.5-4B/9B，附 ZoomGainBench，Apache 2.0）
@@ -161,16 +178,31 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 美国 | Google | Gemini | Gemini 4 Neon（gemini-4-neon）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月18日 |
+| 美国 | OpenAI | GPT | GPT-6.2 Astra（gpt-6.2-astra）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
+| 美国 | OpenAI | GPT | GPT-6.2 Astra Pro（gpt-6.2-astra-pro）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
+| 美国 | OpenAI | GPT | GPT-6.2 Sol（gpt-6.2-sol）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
+| 美国 | OpenAI | GPT | GPT-6.2 Sol Pro（gpt-6.2-sol-pro）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
+| 中国 | 阿里巴巴 | 通义千问 | Qwen4-Max（qwen4-max）🆕 | 🌐🧠💻🖥️ 多模态（文本+图像+视频）+推理+代码 | 未公开 | 1M（128K输出） | 2026年11月16日 |
+| 中国 | 腾讯 | 混元 | Tencent Hy4 flash（hy4-flash）🆕 | 👁️🌐🧠 文本+图像+推理 | 220B（155.5B 主干 + 63.5B Engram） | 1,048,576 | 2026年11月16日 |
+| 中国 | 腾讯 | 混元 | MovieRoll（混元+北大）🆕 | 🎬 长视频生成 | 未公开 | — | 2026年11月16日 |
+| 中国 | 字节跳动 | 豆包 | Doubao Seedance 2.5-flash（doubao-seedance-2-5-flash-261115）🆕 | 🎬 文生视频 | — | — | 2026年11月15日 |
+| 中国 | 美团 | LongCat | LongCat-Video-Avatar 1.6 🆕 | 🎬🎤 音频驱动数字人视频生成 | 未公开 | — | 2026年11月15日 |
+| 美国 | NVIDIA | Nemotron | Nemotron-Labs Sigma 3B/8B 🆕 | 📝🧠 纯文本+并行解码 | 3B/8B | 4K（base）/8K（instruct） | 2026年11月12日 |
+| 美国 | Google | Gemini | Gemini 4 Hydrogen（gemini-4-hydrogen）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月12日 |
 | 中国 | 蚂蚁集团 | Ling | ZoomGain-4B / 9B（inclusionAI/ZoomGain-4B、ZoomGain-9B）🆕 | 👁️🧠 视觉理解+推理 | 4B / 9B（基于Qwen3.5） | 未公开 | 2026年11月11日 |
 | 美国 | Google | Gemini | Gemini 4 Carbon（gemini-4-carbon）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月10日 |
+| 中国 | 科大讯飞 | 星火 | Spark-X2.6-1.7B（spark-x2.6-1.7b）🆕 | 📝 纯文本 | 1.7B（Dense） | 1M | 2026年11月10日 |
 | 中国 | 百度 | 文心 | ERNIE-5.5-Flash-Preview（ernie-5.5-flash-preview）🆕 | 📝🧠 文本+推理 | 280B（激活未公开） | 1M | 2026年11月10日 |
 | 中国 | 百度 | 文心 | ERNIE-Light-DT-1.0-Intl（ernie-light-dt-1.0-intl）🆕 | 📝🧠 文本+推理 | 未公开（基于开源GLM） | 1M | 2026年11月10日 |
 | 中国 | MiniMax | M系列 | MiniMax H3-Image（MiniMax-H3-Image）🆕 | 🖼️ 文生图+图片编辑 | 未公开（开源，衍生自H3） | — | 2026年11月10日 |
 | 美国 | Anthropic | Claude | Claude Fable 5.2（claude-fable-5.2）🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 未公开（厂商未公开） | 1M（128K输出） | 2026年11月9日 |
 | 美国 | Meta | Muse | Muse Ember（meta/muse-ember）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月9日 |
 | 美国 | Google | Gemini | Gemini Omni 1.2 Flash（gemini-omni-1.2-flash）🆕 | 🎬🌐 文生视频+多模态 | 未公开（厂商未公开） | 131,072 | 2026年11月5日 |
+| 中国 | 蚂蚁集团 | Ling | Ling 3.2 Flash（ling-3.2-flash）🆕 | 👁️🌐🧠 原生多模态+推理 MoE | 560B（25B 激活） | 1M | 2026年11月5日 |
 | 中国 | 腾讯 | 混元 | Tencent HY4（tencent/hy4）🆕 | 🌐🧠💻 多模态（文本+图像）+推理+代码 | 未公开（预览版 770B MoE/49B 激活） | 1M（64K输出） | 2026年11月4日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-Loop-9B-Preview（sensenova/SenseNova-Loop-9B-Preview）🆕 | 🌐👁️🧠💻 多模态+视觉+推理+代码 | ~9B（推理时~14.6B） | 256K | 2026年10月30日 |
+| 中国 | 字节跳动 | 豆包 | Doubao Seedream 5.5（doubao-seedream-5-5-261028）🆕 | 🖼️ 文生图+图片编辑 | — | — | 2026年10月28日 |
 | 美国 | OpenAI | GPT | GPT-6.1 Terra（gpt-6.1-terra）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年10月26日 |
 | 美国 | OpenAI | GPT | GPT-6.1 Terra Pro（gpt-6.1-terra-pro）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年10月26日 |
 | 中国 | 月之暗面 | Kimi | Kimi K3.1 Pro（kimi-k3.1-pro）🆕 | 🌐🧠💻 多模态+推理+代码 | 3T级（开放权重） | 1M | 2026年10月24日 |
@@ -369,6 +401,8 @@
 | 美国 | xAI | Grok | Grok-4.3 | 🌐🧠💻 | 未公开 | 1M | 2026年4月17日 |
 | 美国 | Anthropic | Claude | Claude Opus 4.7（claude-opus-4-7） | 🌐🖥️ | 未公开 | 1M | 2026年4月16日 |
 | 美国 | Google | Gemini | Gemini 3.1 Flash TTS（Preview） | 🎤 | 未公开 | 未公开 | 2026年4月15日 |
+| 中国 | 华为 | 盘古 | 盘古NLP-NKY-N2-128K（V3.1.35.1） | 📝 纯文本 | 百亿级（N2系列） | 128K | 2026年4月 |
+| 中国 | 华为 | 盘古 | 盘古NLP-NKY-N2-Reasoner-128K（V3.0.1.1.1） | 📝🧠 文本+推理 | 百亿级（N2系列） | 128K | 2026年4月 |
 | 美国 | Google | Gemini | Gemini Robotics-ER 1.6（Preview） | 🤖 | — | — | 2026年4月14日 |
 | 中国 | MiniMax | music | music-2.6 | 🎵 | — | — | 2026年4月10日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-SI-1.3-Qwen3-VL-8B | 👁️📝 | 9B | 未公开 | 2026年4月10日 |

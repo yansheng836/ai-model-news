@@ -21,6 +21,7 @@
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
 | ZoomGain-4B / 9B（inclusionAI/ZoomGain-4B、inclusionAI/ZoomGain-9B）🆕 | 2026年11月11日 | 👁️🧠 视觉理解+推理 | 4B / 9B（基于 Qwen3.5-4B/9B） | — | 未公开 | 细粒度视觉感知 VLM，利用"全局→局部放大"感知差构建数据并 GRPO 强化学习；附 ZoomGainBench（1000题/941图，属性/计数/OCR，中英双语）与 RL 训练集（9000条）；Apache 2.0 |
+| Ling 3.2 Flash（inclusionai/ling-3.2-flash）🆕 | 2026年11月5日 | 👁️🌐🧠 原生多模态+推理 MoE | 560B | 25B | 1M | 新一代原生多模态模型（图像+文本+视频输入），主打复杂视觉理解、多模态长程 Agent、3D 理解与交互、医疗多模态；官方文档页面更新于2026年11月5日，OpenRouter 已上架免费版；定价限时2折；开源状态待确认 |
 | Ming-3.0-asr-tiny（inclusionAI/Ming-3.0-asr-tiny）🆕 | 2026年10月14日（HF权重上传） | 🎤 语音识别 | 未公开（Ling-tiny-v3 MoE骨干+音频编码器） | 未公开 | 未公开（长音频分块编码） | 上下文感知ASR：中英文转写+15组方言（粤语/闽南语/上海话等），支持热词与对话上文（Context ASR），MIT开源 |
 | Ling 3.1 Flash（inclusionai/ling-3.1-flash）🆕 | 2026年10月2日（API/OpenRouter）；开源权重10月13日 | 📝🧠 纯文本+推理 MoE | 560B | 25B | 1M | 原生混合推理MoE，MIT许可开源；面向通用Agent、搜索、办公与软件工程，OpenRouter免费上架 |
 | Ling 3.0 Flash（inclusionai/ling-3.0-flash）🆕 | 2026年7月23日 | 📝 纯文本 MoE | 124B | ~5.1B | 262K | 3.0旗舰主模型，token高效，生产级agent推理；MIT许可，多量化版本；OpenRouter上架7月23日，HF权重8月2日上传 |
@@ -108,13 +109,22 @@ Ming（鸣）是蚂蚁 Ling 家族之外的全模态模型系列（官网定位�
 
 - **Ling 3.1 Flash**：原生混合推理（hybrid reasoning）MoE 模型，560B总参数 / 25B激活，**1M上下文**。API/OpenRouter 于 2026年10月2日上线（免费，$0/$0 per MTok），MIT 许可开源权重于 2026年10月13日上传 HuggingFace。相较 Ling 3.0 Flash 在通用Agent、搜索、办公生产力与软件工程等真实任务上提升。在 Artificial Analysis 评测中：Intelligence Index 41.1、HLE 39.4%、AA-LCR 83.0%、GDPval-AA 56.1%、SciCode 54.1%、Terminal-Bench 4.0 33.3%。模型卡另提及正在考虑开源更大规模的版本。
 
+### Ling 3.2 Flash（2026年11月5日）🆕
+
+- **定位**：Ling 系列新一代**原生多模态**（native multimodal）模型，560B 总参数 / 25B 激活，**1M 上下文**。官方能力页原文称其"targets complex real-world tasks"，聚焦四大方向：复杂视觉理解、多模态长程 Agent、3D 理解与交互、医疗多模态，强调"多模态感知 + 深度推理 + 自主执行"的融合
+- **输入模态**：原生支持图像、文本、视频输入；多模态信息直接作为推理的基础输入，而非简单图像描述（对比此前已发布的 Ling-3.0-flash-VL 以图像/视频输入 + "观察→执行→验证→纠错"视觉反馈闭环为主）
+- **可用性与定价**：已上架 OpenRouter（`inclusionai/ling-3.2-flash:free`，1M 上下文，页面描述为"最多支持单次请求 200 张图像"）；百灵官方定价页显示 `Ling-3.2-flash` 当前限时 2 折，其余 Ling 3.x 系列依次恢复原价
+- **日期口径**：官方模型文档页"Last updated on November 5, 2026"，且非常明确地写为 "…is now released"，据此采用 **2026年11月5日**；API 文档未给出更细的公告日
+- **存疑**：HuggingFace 无法访问，未能确认是否已发布 MIT 开放权重（Ling 3.1 Flash 为开源权重，本版本开源状态待后续验证）
+- **来源**：<https://developer.ant-ling.com/en/docs/models/ling>、<https://developer.ant-ling.com/zh-CN/docs/models/price/>、<https://openrouter.ai/inclusionai/ling-3.2-flash>
+
 ### 状态变更与下架（2026年10月核查）
 
 据百灵官方文档「下架」页（2026年10月24日更新）：
 
 - **即将下架**：`Ling-2.6-1T`、`Ring-2.6-1T`、`Ling-2.6-flash` 于 **2026年11月15日 00:00（UTC+8）** 下线，官方推荐迁移至 `Ling-3.1-flash`
 - **已下架**：`Ling-1T`、`Ring-1T`（2026年6月15日）；`Ling-2.5-1T`、`Ring-2.5-1T`（2026年9月30日）
-- **当前稳定支持**：`Ling-3.1-flash`、`Ling-3.0-flash-VL`、`Ling-3.0-flash`、`Ling-3.0-tiny`
+- **当前稳定支持**：`Ling-3.2-flash`（2026年11月新增）、`Ling-3.1-flash`、`Ling-3.0-flash-VL`、`Ling-3.0-flash`、`Ling-3.0-tiny`
 
 定价方面，官方平台 Ling-3.1-flash 当前限时 2.5 折（输入 ¥0.50 / 输出 ¥1.50 / 缓存命中 ¥0.10 每百万 tokens），Ling-3.0-flash 与 Ling-3.0-flash-VL 限时 2.8 折（¥0.14 / ¥0.42 / ¥0.028）。
 

@@ -26,6 +26,7 @@
 | LongCat-2.0 | 2026年6月30日 | 📝🧠💻 | 1.6T | 平均48B（动态33B~56B） | 1M | 万亿参数MoE，五万卡国产算力训练，MOPD架构，开源 |
 | LongCat-Flash-Lite-Sparse 🆕 | 2026年7月31日 | 📝 纯文本 | 69B MoE | ~3B | 1M | 在 Flash-Lite 基础上以 LongCat Sparse Attention（LSA）替换稠密 MLA，原生支持 1M 上下文，MIT 开源（arXiv:2608.01662） |
 | LongCat-DeepResearch 🆕 | 2026年9月28日 | 🧠💻 | 未公开（增强版LongCat-2.0） | 未公开 | 未公开 | 深度研究智能体系统，多智能体工作流，DeepResearchBench得分领先，开源研究框架 |
+| LongCat-Video-Avatar 1.6 🆕 | 2026年11月15日 | 🎬🎤 音频驱动数字人视频生成 | 未公开（沿用 Avatar 1.5 架构 + DMD/OPSD 双 LoRA） | — | — | 基于 Avatar 1.5 升级，口型更自然、面部/头部/肢体动作更丰富，减少长视频误差累积；RL + 改进 CFG + 长视频 rollout + on-policy 蒸馏后训练，支持 10 分钟以上长视频；8 步蒸馏推理，支持 FP8/INT8；开源 |
 
 > **注**：LongCat-2.0 预览版在正式发布前已通过 OpenRouter 平台和 longcat.ai 面向全球开发者开放调用，曾跻身 OpenRouter 全球大模型调用量前三。
 
@@ -223,6 +224,17 @@ LongCat 团队的首款推理模型，作为 LongCat-Flash-Thinking-2601 的前�
 - **开源**：MIT 许可，权重见 HuggingFace `meituan-longcat/LongCat-AudioDiT-1B`、`meituan-longcat/LongCat-AudioDiT-3.5B`
 - **更新**：2026年10月15日修复 `utils.py` 中音量归一化缺失导致的训练-推理不一致问题
 - **来源**：<https://github.com/meituan-longcat/LongCat-AudioDiT>；论文 arXiv:2603.29339
+
+### LongCat-Video-Avatar 1.6（2026年11月15日）🆕
+
+美团 LongCat 团队开源框架 LongCat-Video 中的音频驱动人物视频生成模型，2026年11月15日随 GitHub `meituan-longcat/LongCat-Video` 同步发布（此前系列中 Avatar 1.0 于 2025年12月16日、1.5 于 2026年5月21日发布）。
+
+- **升级点**（相对 Avatar 1.5）：口型与语音同步更自然，面部表情、头部与肢体动作更丰富；显著减少长视频生成中的误差累积；支持超过 10 分钟的长视频，视觉质量与时序一致性更佳
+- **后训练管线**：强化学习 + 面向 DMD 少步蒸馏的改进无分类器引导（CFG）+ 长视频 rollout + on-policy 蒸馏（OPSD）
+- **架构与权重**：沿用 Avatar 1.5 架构（Whisper-large-v3 音频编码器），新增 DMD LoRA 与 OPSD LoRA 两个 LoRA；默认 8 步蒸馏推理，`--mix_steps` 控制 DMD/OPSD 混合；可选 FP8（需 Transformer Engine）或权重级 INT8 DiT（二者互斥）
+- **任务**：支持音频-文本-视频（AT2V）、音频-文本-图像-视频（AI2V）与视频续写，单流/多流音频输入（双人对话可合并或拼接）
+- **开源**：权重见 HuggingFace `meituan-longcat/LongCat-Video-Avatar-1.6` 与 ModelScope；附技术报告 PDF
+- **来源**：<https://github.com/meituan-longcat/LongCat-Video>、<https://meigen-ai.github.io/LongCat-Video-Avatar-1.6-Page/>
 
 ## 访问链接
 

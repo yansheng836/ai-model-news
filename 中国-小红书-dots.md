@@ -18,6 +18,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| dots.llm1.base（rednote-hilab 组织） | 2026年10月6日 | 📝 | 142B（MoE，128专家） | 14B | 32K（可扩展） | 2025年5月已发布的 dots.llm1 基座（base）模型由 `rednote-hilab` 组织新增开源托管，非新模型 |
 | dots3-note-preview | 2026年8月9日 | 📝🧠 | 280B（MoE，256专家） | 16B | 512K | dots3 家族最轻量的开源 MoE 预览版，每 token 激活 8 专家（另有 FP8 版） |
 | dots.tts 系列 | 2026年6月3日起 | 🎤 | 未公开 | 未公开 | — | 文本转语音系列（soar / base / mf 多个版本），支持语音编辑 |
 | dots.mocr | 2026年3月19日 | 👁️ | 未公开 | 未公开 | 未公开 | 多语言文档 OCR 升级版（含 SVG 输出版本） |
@@ -56,6 +57,10 @@ dots.ocr 的多语言（multilingual）升级版本，进一步增强跨语种�
 ### dots3-note-preview（2026年8月9日）
 
 dots 第三代（dots3）家族的开源预览模型，也是该家族中**最轻量**的成员。采用大规模稀疏 MoE：总参数约 280B，激活参数 16B（256 个路由专家 + 1 个共享专家，每 token 激活 8 专家；46 层，hidden 5120），原生支持 512K 超长上下文。同时提供 FP8 量化版本（`dots3-note-prev-fp8`）便于部署。
+
+### dots.llm1.base（rednote-hilab 组织，2026年10月6日）
+
+2025年5月发布的 dots.llm1 基座模型（142B MoE / 14B 激活）于 2026年10月6日 以 `rednote-hilab/dots.llm1.base` 名义在 HuggingFace 新增托管（原版为 `dots-studio/dots.llm1.base`，另有 inst 指令版），属于组织层面的新增上传，模型规格与 2025年5月版一致，不构成新一代模型。截至 2026年11月19日，`dots-studio` 组织下最新模型仍为 dots3-note-prev（2026年8月9日）及 dots.tts-mf 蒸馏版（2026年8月10日）。
 
 ## 访问链接
 

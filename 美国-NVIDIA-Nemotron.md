@@ -81,6 +81,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Nemotron-Labs Sigma 3B/8B 🆕 | 2026年11月12日 | 📝🧠 纯文本+并行解码 | 3B/8B | 4K（base）/8K（instruct） | 连续扩散语言模型，32-token并行块解码，含base/instruct与distill蒸馏变体 |
 | Diffusion Language Models | 2026年3月18日（HF权重上传日，Nemotron-Labs-Diffusion-8B） | 📝 纯文本 | 未公开 | 未公开 | 扩散语言模型，接近光速文本生成 |
 
 ## 模型详细介绍
@@ -119,6 +120,18 @@ NVIDIA的核心大语言模型家族，采用混合架构设计：
 - **Content Safety**：多模态、多语言内容安全审核模型，支持标准分类和自定义策略
 - **ASR**：可定制的语音识别模型，支持多语言、多领域
 - **Nano Omni**：长上下文多模态智能模型，支持文档、音频、视频代理
+
+### Nemotron-Labs Sigma（2026年11月12日）
+
+NVIDIA Nemotron-Labs 推出的连续扩散（continuous diffusion）语言模型家族，对应论文《Large Language Continuous Diffusion Models》（arXiv:2610.02665）：
+- 基于 Ministral 风格的 decoder-only Transformer（GQA、SwiGLU、RoPE），加装连续扩散生成头（16 维连续 token 嵌入空间），以并行块方式一次解码多个 token
+- 提供 3B 与 8B 两个规模，各有 **base**（预训练）与 **instruct**（指令微调）版本：
+  - Sigma-8B / Sigma-3B：base 版本，面向并行解码、蒸馏、轨迹引导等研究，最大上下文 4,096 tokens
+  - Sigma-8B-instruct / Sigma-3B-instruct：对话与指令跟随版本，最大上下文 8,192 tokens，使用自带 chat template
+- **distill 蒸馏变体**（2026年11月9日 HF 权重上传，官方模型卡发布日期为 2026年11月12日）：`Nemotron-Labs-Sigma-distill-{3B,8B}-nfe{2,4,8,16}`，以 Phased Distribution Matching Distillation（Phased DMD）从同一架构的 MS-SUSReg 教师模型蒸馏，每种变体固定训练 NFE 步数，支持配套的 `-spec` 投机解码版本
+- 生成方式：推荐 `ddim` 采样器 + `log_snr` 噪声调度，base 模式每块默认并行解码 32（8B）/64（3B）个 token
+- 仅支持英语，授权为 NVIDIA Nemotron Open Model License，支持 Ampere/Blackwell/Hopper/Lovelace 架构
+- 官方权重：`nvidia/Nemotron-Labs-Sigma-8B`、`nvidia/Nemotron-Labs-Sigma-8B-instruct`、`nvidia/Nemotron-Labs-Sigma-3B`、`nvidia/Nemotron-Labs-Sigma-3B-instruct` 及 `nvidia/Nemotron-Labs-Sigma-distill-*` 系列
 
 ### Llama Nemotron 系列详情
 
