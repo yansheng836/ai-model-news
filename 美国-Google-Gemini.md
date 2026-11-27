@@ -85,6 +85,7 @@
 | PaLM 2 | 2023年5月 | 📝 纯文本 | 未公开 | 8K | 上一代基础模型 |
 | Veo 3.1 | 2025年10月15日（Preview） | 🎬 文生视频 | — | — | 电影级视频生成+原生音频同步 |
 | Veo 3.1 Lite | 2026年（Preview） | 🎬 文生视频 | — | — | 高效低成本视频生成 |
+| Genie 4 🆕 | 2026年11月19日（Gemini API 上线日） | 🎬🌐 文生视频+多模态（世界模型） | 未公开（厂商未公开） | 未公开 | 交互式实时世界模型，文本/参考图输入生成连续720p 24fps世界，同步原生音频，实时键盘控制+文本提示改变天气/光照/物体/事件，Gemini推理维持世界状态一致，SynthID水印（Project Genie 消费者版2026年11月18日） |
 
 ## 模型详细介绍
 
@@ -154,6 +155,10 @@ Google在图像生成领域推出多个品牌：
 - **Gemini Omni 1.2 Flash**（`gemini-omni-1.2-flash`，2026年11月5日）：Omni 1.1 Flash 的继任者，Google 原生多模态视频生成与编辑模型，单段可生成最长15秒视频，131,072 tokens 上下文，定价 $1.50/$9 MTok。日期为 OpenRouter 上架日（created 2026-11-05T17:16:01Z）。
 - **Veo 3.1**（Preview）：电影级视频生成，高级创意控制+原生音频同步
 - **Veo 3.1 Lite**（Preview）：高效低成本视频生成/编辑
+
+### 世界模型系列
+
+- **Genie 4**（2026年11月19日 Gemini API 上线）：Google DeepMind 推出的交互式实时世界模型，用于生成并进入可探索的数字世界。经 Gemini API（Interactions API）与 Google AI Studio 提供；从文本提示、参考图像或两者结合出发，可生成连续 720p、24fps 的世界，并同步原生音频（环境音景、音效到角色对话）。配合实时键盘控制与文本提示，可在运行中导航环境并即时改变天气、光照、物体或事件；由 Gemini 推理维持世界状态的一致与连贯。支持交互式体验原型、空间概念设计可视化、机器人与 AI Agent 训练等场景。所有输出均带不可感知的 SynthID 水印。官方公告：Genie 4 于 2026年11月18日向符合条件的 Google AI Ultra 订阅用户上线（Project Genie），2026年11月19日经 Gemini API 面向开发者开放（blog.google/innovation-and-ai/technology/developers-tools/genie-4-in-gemini-api/）。参数规模与上下文长度均未公开
 
 ### 音乐生成系列
 

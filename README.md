@@ -6,7 +6,18 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年11月19日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年11月27日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（11月19日 → 11月27日）新增模型**：
+> - **智谱AI**：GLM-5.4（11月23日，首款 Loop Transformer 架构旗舰，750B 级基座/智能达 2-3T 级，1M 上下文，新增视觉理解与「泛 Coding」，仅向 GLM Coding Plan 开放，API 待安全评估）
+> - **阿里巴巴**：Qwen-Audio-3.1-Live / Qwen-Audio-3.1-Captioner（11月23日，实时双工语音对话/新一代音频打标）
+> - **商汤科技**：SenseNova-U1.6-8B-MoT（11月24日，18B MoE 开源，原生图像自修正）、SenseNova-RoboRSI-27B 正式版（11月25日，VLA+Code as Policy 双路径，RoboDojo 34.7 超 GPT-6-Astra）
+> - **蚂蚁集团**：LingSante 3.1 Air VL（11月26日，百灵医疗视觉语言模型，124B/5.5B 激活，131K，$0.06/$0.18）
+> - **Google**：Genie 4（11月19日，Gemini API 交互式实时世界模型，720p 24fps，原生音频，SynthID 水印）
+> - **Anthropic**：Claude Mythos 5.2（Fable 5.2 安全验证版，仅限验证计划组织使用，规格定价同 Fable 5.2；发版日期官方未单列，待确认）
+> - **腾讯混元**：Hy-MT3-Pro（翻译系列升级，8K，定价不变）、HY-3D-3.6（3D 生成最新版）（两者发布日期官方未公开）
+>
+> **校验结果**：OpenAI、Meta、xAI、NVIDIA、DeepSeek、月之暗面、MiniMax、字节豆包、华为盘古、科大讯飞、百川、小红书、零一万物、美团、阶跃星辰、快手、Mistral 经复核无新模型；小米 `mimo-v2.6-flash-mopd` 经核实为既有 MOPD 检查点的 API 重新托管，非新发布。
 >
 > **本次更新（11月11日 → 11月19日）新增模型**：
 > - **OpenAI**：GPT-6.2 Astra / Astra Pro / Sol / Sol Pro（11月17日，1050K 上下文/128K 输出，Astra $8/$40、Sol $2/$10，旗舰视觉推理增强）
@@ -54,6 +65,9 @@
 > - **腾讯 TokenHub**：`hy-image-v3`（Hy-Image-3.0）于 **2026年11月12日** 下线，迁移至 `hy-image-v3.5-preview`；MiMo-V2.5-Pro（10月20日）、GLM-5v-Turbo（10月30日）、DeepSeek-V4-Flash 0731（10月31日）、MiniMax-M2.7（11月17日）
 > - **蚂蚁百灵**：Ling-2.6-1T、Ring-2.6-1T、Ling-2.6-flash 于 **2026年11月15日 00:00** 下线，迁移至 Ling-3.1-flash；Ling-2.5-1T / Ring-2.5-1T 已于 9月30日 下线
 > - **百度千帆**：2026年10月22日新登记一批 OCR/视觉模型（PaddleOCR-VL、PP-StructureV3、DeepSeek-OCR、Qianfan-OCR、InternVL3-38B、Qwen-Image、Qwen-Image-Edit）于 **2026年11月23日** 退役；ERNIE 3.5 / 4.0 / 4.5-Turbo / 5.0 全系于 **10月29日** 退役
+> - **腾讯 TokenHub**：`hy4-preview`（HY4 Preview）于 **2026年12月7日** 下线，迁移至 `hy4`；翻译系列升级为 Hy-MT3-Pro/Plus/Lite（旧参数 hy-mt2-* 仍可调用）
+> - **百度千帆**：DeepSeek-V4-Flash-0731 于 **2026年12月4日** 退役，平台推荐替换 DeepSeek-V4.1-Flash-1017
+> - **阿里巴巴**：`qwen4-max-preview` 于 **2026年11月25日** 下线，请求自动路由至 Qwen4-Max
 > - **科大讯飞星辰MaaS**：1009 批次（10月9日生效）下线 GLM 4.7、Qwen3-235B-A22B、Kimi-K2 系列等第三方模型；DeepSeek-V4-Flash-0731 于 9月30日 调价
 > - **MiniMax**：M2.5 / M2.7 系列自 **2026年10月19日** 停止新用户服务，**11月18日** 下线，请求路由至 M3.1-Flash
 > - **Mistral**：Voxtral Mini（2025年7月版）于 2026年5月31日 退役；托管的 Z.ai GLM 5.2 于 2026年10月31日 退役；OCR 4.0 / Leanstral 1.5 已于 9月30日 退役
@@ -178,6 +192,13 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | 蚂蚁集团 | LingSante | LingSante 3.1 Air VL（inclusionai/lingsante-3.1-air-vl）🆕 | 👁️🌐🧠 医学视觉语言+推理 MoE | 124B（5.5B 激活） | 131K | 2026年11月26日 |
+| 中国 | 商汤科技 | 日日新 | SenseNova-RoboRSI-27B（sensenova/SenseNova-RoboRSI-27B）🆕 | 👁️🧠 视觉理解+具身推理 | 27B（基于Qwen3.8-27B） | 未公开 | 2026年11月25日 |
+| 中国 | 商汤科技 | 日日新 | SenseNova-U1.6-8B-MoT（sensenova/SenseNova-U1.6-8B-MoT）🆕 | 🌐🖼️ 多模态+图像生成/编辑/自修正 | 18B MoE | 未公开 | 2026年11月24日 |
+| 中国 | 智谱AI | GLM | GLM-5.4 🆕 | 🌐🧠💻 多模态+推理+代码 | 750B级 | 1M（128K输出） | 2026年11月23日 |
+| 中国 | 阿里巴巴 | 通义千问 | Qwen-Audio-3.1-Live（qwen-audio-3.1-live）🆕 | 🎤 语音 | 未公开 | — | 2026年11月23日 |
+| 中国 | 阿里巴巴 | 通义千问 | Qwen-Audio-3.1-Captioner（qwen-audio-3.1-captioner）🆕 | 🎤 语音 | 未公开 | — | 2026年11月23日 |
+| 美国 | Google | Gemini | Genie 4 🆕 | 🎬🌐 文生视频+多模态（世界模型） | 未公开（厂商未公开） | 未公开 | 2026年11月19日 |
 | 美国 | Google | Gemini | Gemini 4 Neon（gemini-4-neon）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月18日 |
 | 美国 | OpenAI | GPT | GPT-6.2 Astra（gpt-6.2-astra）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
 | 美国 | OpenAI | GPT | GPT-6.2 Astra Pro（gpt-6.2-astra-pro）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
@@ -489,6 +510,8 @@
 | 中国 | 智谱AI | GLM | GLM-4.7-FlashX | 📝 | 未公开 | 200K（128K输出） | 2026年1月（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-Image | 🖼️ | — | — | 2026年1月14日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-SI-1.3-InternVL3-8B | 👁️📝 视觉+文本 | 8B | 未公开 | 2026年1月8日 |
+| 中国 | 腾讯 | 混元 | Hy-MT3-Pro（hy-mt3-pro）🆕 | 📝 翻译 | 未公开 | 8K（4K输入/4K输出） | 2026年（待确认） |
+| 中国 | 腾讯 | 混元 | HY-3D-3.6（hy-3d-3.6）🆕 | 🧊 3D生成 | — | — | 2026年（待确认） |
 | 中国 | 腾讯 | 混元 | HY-3D-3.1 🆕 | 🧊 3D生成 | — | — | 2026年（官方未公布精确日） |
 | 中国 | 字节跳动 | 豆包 | Doubao-音频生成-1.0 | 🎤 | — | — | 2026年（官方未公布精确日） |
 | 中国 | 字节跳动 | 豆包 | Doubao-实时语音交互 | 🎤 | — | — | 2026年（官方未公布精确日） |
@@ -876,3 +899,4 @@
 | 中国 | 华为 | 盘古 | PanGu-α（盘古α） | 📝 | 200B | — | 2021年4月26日 |
 | 中国 | 华为 | 盘古 | 盘古大模型1.0 | 📝👁️ | 未公开 | — | 2021年4月25日 |
 | 美国 | OpenAI | GPT | GPT-3（davinci-003等） | 📝 | 175B | 4K | 2020年6月11日 |
+| 美国 | Anthropic | Claude | Claude Mythos 5.2（claude-mythos-5-2）🆕 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 待确认 |

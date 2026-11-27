@@ -20,6 +20,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| LingSante 3.1 Air VL（inclusionai/lingsante-3.1-air-vl）🆕 | 2026年11月26日 | 👁️🌐🧠 医学视觉语言+推理 MoE | 124B | 5.5B | 131K | 医疗视觉语言模型，接受文本+最多16张图像（影像扫描/皮肤/食物照片/实验室报告），返回结构化答案（影像报告草稿/健康问答/临床Q&A），医疗 agent 支持工具调用与 JSON 输出，默认开启 Thinking；研究模型非医疗器械 |
 | ZoomGain-4B / 9B（inclusionAI/ZoomGain-4B、inclusionAI/ZoomGain-9B）🆕 | 2026年11月11日 | 👁️🧠 视觉理解+推理 | 4B / 9B（基于 Qwen3.5-4B/9B） | — | 未公开 | 细粒度视觉感知 VLM，利用"全局→局部放大"感知差构建数据并 GRPO 强化学习；附 ZoomGainBench（1000题/941图，属性/计数/OCR，中英双语）与 RL 训练集（9000条）；Apache 2.0 |
 | Ling 3.2 Flash（inclusionai/ling-3.2-flash）🆕 | 2026年11月5日 | 👁️🌐🧠 原生多模态+推理 MoE | 560B | 25B | 1M | 新一代原生多模态模型（图像+文本+视频输入），主打复杂视觉理解、多模态长程 Agent、3D 理解与交互、医疗多模态；官方文档页面更新于2026年11月5日，OpenRouter 已上架免费版；定价限时2折；开源状态待确认 |
 | Ming-3.0-asr-tiny（inclusionAI/Ming-3.0-asr-tiny）🆕 | 2026年10月14日（HF权重上传） | 🎤 语音识别 | 未公开（Ling-tiny-v3 MoE骨干+音频编码器） | 未公开 | 未公开（长音频分块编码） | 上下文感知ASR：中英文转写+15组方言（粤语/闽南语/上海话等），支持热词与对话上文（Context ASR），MIT开源 |
@@ -117,6 +118,19 @@ Ming（鸣）是蚂蚁 Ling 家族之外的全模态模型系列（官网定位�
 - **日期口径**：官方模型文档页"Last updated on November 5, 2026"，且非常明确地写为 "…is now released"，据此采用 **2026年11月5日**；API 文档未给出更细的公告日
 - **存疑**：HuggingFace 无法访问，未能确认是否已发布 MIT 开放权重（Ling 3.1 Flash 为开源权重，本版本开源状态待后续验证）
 - **来源**：<https://developer.ant-ling.com/en/docs/models/ling>、<https://developer.ant-ling.com/zh-CN/docs/models/price/>、<https://openrouter.ai/inclusionai/ling-3.2-flash>
+
+### LingSante 3.1 Air VL（2026年11月26日）🆕
+
+LingSante（百灵·医疗）是蚂蚁 inclusionAI 医疗专用模型系列（Ling + Sante 命名）的独立分支。**LingSante 3.1 Air VL** 为该系列上架版本，定位医学视觉语言模型（medical vision-language model）：
+
+- **架构**：124B 总参数 / 5.5B 激活 MoE（与 Ling 3.0 Flash VL 同量级）
+- **输入**：文本 + 最多 16 张图像（影像扫描、皮肤/食物照片、实验室报告等）
+- **输出**：面向影像报告草稿、健康问题回答、临床问答的结构化答案；医疗 agent 场景支持工具调用（tool calling）与 JSON 输出
+- **推理**：默认开启 Thinking（深度推理）
+- **定价**：$0.06 / $0.18 per MTok（OpenRouter 上架价）
+- **状态**：研究模型（research model），非医疗器械，输出需专业医疗人员复核
+- **日期口径**：2026年11月26日 OpenRouter 上架；官方 ant-ling 文档页尚未单列该模型（当前仅含 Ling/Ming 系列导航）
+- **来源**：<https://openrouter.ai/inclusionai/lingsante-3.1-air-vl>
 
 ### 状态变更与下架（2026年10月核查）
 
