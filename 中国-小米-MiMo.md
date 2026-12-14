@@ -116,3 +116,5 @@
 小米在HuggingFace上开源了完整的MiMo模型系列（共30个模型，截至2026年10月），采用开放策略推动AI技术发展。MiMo-V2.6 系列权重均以 MIT 许可开源。官网另列出 **MiMo-V2.5-TTS 系列**语音合成模型（"Give your agent a voice"），参数与发布日期未公开，待官方验证。
 
 截至 2026年11月27日核查：MiMo 官网首页仍以「MiMo-V2.6-Series」为最新旗舰，HuggingFace 最新官方号仍为 MiMo-V2.6 系列（2026年9月21日发布，9月27日上传 MOPD 版本）。OpenRouter 于 2026年11月23日 上架 `xiaomi/mimo-v2.6-flash-mopd`（1M 上下文，定价 $0.5/$1 MTok），经核对其官方描述为「MiMo-V2.6-Flash-MOPD is an updated checkpoint of MiMo-V2.6-Flash（309B 总参/15B 激活，1M 上下文，多教师在线蒸馏 MOPD）」，与 2026年9月27日 HuggingFace 上传的 MOPD 检查点为同一模型的 API 重新托管，**非新发布**，故不新增模型行。**2026年9月27日之后无新的官方模型发布。**
+
+截至 2026年12月14日核查：小米 MiMo 官网（mimo.xiaomi.com）仍以 MiMo-V2.6 系列为最新旗舰；HuggingFace 官方号 `XiaomiMiMo` 最新模型仍为 2026年9月27日上传的 MiMo-V2.6-Pro-MOPD / MiMo-V2.6-Flash-MOPD；GitHub `XiaoMiMiMo` 组织自 2026年9月21日后无新仓库；OpenRouter 无小米新模型（仍为 2026-09-21 上架的三款 V2.6 与 2026-11-23 的 flash-mopd）。**2026-11-28 至 2026-12-14 无新模型发布。**

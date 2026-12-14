@@ -16,6 +16,11 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Gemini Transcribe Live 1 🆕 | 2026年12月10日 | 🎤 语音识别（流式） | 未公开（厂商未公开） | 未公开 | Gemini Audio 新命名体系，流式实时转写，覆盖88种语言，面向语音Agent与嘈杂8kHz电话音频，强化短句/字母数字识别，流式WER 2.6%（Voice Arena 流式#1） |
+| Gemini Transcribe 1 🆕 | 2026年12月10日 | 🎤 语音识别 | 未公开（厂商未公开） | 未公开 | Gemini Audio 新命名体系，批量转写，支持最长8小时音频、词级时间戳、<15分钟录音可分离最多8位说话人、93种语言、1000条自定义词条，非流式WER 2.2% |
+| Nano Banana 3 🆕 | 2026年12月8日 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 131K（65K输出） | 接替 Nano Banana 2.1，精准图像编辑：透明背景、图层分解、对象分割、按hex改色/字体控制，原生1K/2K可放大至4K/8K，多轮与角色一致性增强，API支持SVG可编辑输出，$1.5/$7.5 MTok（图像输出$30/M） |
+| Gemini 4 Live 🆕 | 2026年12月2日 | 🎤🧠 语音+推理（音频到音频） | 未公开（厂商未公开） | 未公开 | Gemini 4 实时语音模型（Live API），首音频延迟降至0.39秒（较3.8 Live快3倍以上），新增可调思考档位（高思考档 Tau Voice v2 79.6%），新增自定义音色复刻与主动视频能力，2,000+预置音色 |
+| Gemini 4 Live Translate 🆕 | 2026年12月2日 | 🎤 语音翻译 | 未公开（厂商未公开） | 未公开 | Gemini 4 实时语音翻译模型，首段翻译启动时间缩短近一半，覆盖70+语言，翻译准确度提升，新增自动回声降低（扬声器/可穿戴设备） |
 | Gemini 4 Neon 🆕 | 2026年11月18日 | 🌐🧠💻 多模态（文本+图像+音频+视频+文件）+推理+代码 | 未公开（厂商未公开） | 1,048,576（长解码经续写可至1M输出） | Gemini 4 中价位高速模型，面向仓库/终端编码、网页构建、多轮工具调用与多模态STEM问题，以更高速度/更低成本追求Carbon级质量，思考深度 low/medium/high/xhigh；$3/$15 MTok |
 | Gemini 4 Hydrogen 🆕 | 2026年11月12日 | 🌐🧠💻 多模态（文本+图像+音频+视频+文件）+推理+代码 | 未公开（厂商未公开） | 1,048,576（长解码经续写可至1M输出） | Gemini 4 高能效主力模型，面向高吞吐Agent工作流、编码与多模型路由，成本与延迟低于Carbon，思考深度 low/medium/high/xhigh；$1.50/$7.50 MTok |
 | Gemini 4 Carbon 🆕 | 2026年11月10日 | 🌐🧠💻 多模态（文本+图像+音频+视频+文件）+推理+代码 | 未公开（厂商未公开） | 1,048,576 | Gemini 4 前沿模型，面向编码/Agent/复杂推理，支持长解码；$2/$10 MTok |
@@ -30,7 +35,7 @@
 | Gemini Omni 1.2 Flash 🆕 | 2026年11月5日 | 🎬🌐 文生视频+多模态 | 未公开（厂商未公开） | 131,072 | Omni 1.1 Flash 继任者，原生多模态视频生成与编辑，单段最长15秒；$1.50/$9 MTok |
 | Gemini Omni Flash 🆕 | 2026年8月27日（GA） | 🎬🌐 文生视频+多模态 | 未公开（厂商未公开） | 未公开 | 高速对话式视频生成与编辑（`gemini-omni-1.1-flash`），视频扩展/首尾帧插值/360p-4K分辨率；⚠️ preview端点2026年9月30日弃用 |
 | Gemini 3.7 Flash | 2026年8月14日 | 🌐🧠💻🖥️ 多模态+推理+代码+代理 | 未公开（厂商未公开） | 1M | 快速Agent工作流、编码、多步推理，$0.375/$1.875 MTok |
-| Gemini 3.6 Flash | 2026年7月21日 | 🌐🧠💻🎤👁️ 多模态+推理+代码+视频+音频| Antigravity Agent | 2026年5月19日（Preview） | 🧠💻🌐 代理 | — | — | 通用代理：规划/推理/代码/文件/浏览 |
+| Gemini 3.6 Flash | 2026年7月21日 | 🌐🧠💻🎤👁️ 多模态+推理+代码+视频+音频 | 未公开（厂商未公开） | 1M | 快速Agent工作流、编码、多步推理 |
 | Computer Use | 2025年10月7日（Preview） | 🖥️ 计算机操作 | — | — | 屏幕理解+UI操作（点击/输入/导航） |
 | Deep Research | 2026年4月21日（Preview） | 🧠🌐 推理+研究 | — | — | 自主多步骤研究，引用报告 |
 | Deep Research Max | 2026年4月21日（Preview） | 🧠🌐 推理+研究 | — | — | 最大深度研究 |
@@ -117,6 +122,7 @@ Google的"思维模型"（Thinking Model），内置推理能力，可在回答�
 - **Gemini 4 Carbon**（`gemini-4-carbon`，2026年11月10日）：Gemini 4 前沿模型，面向编码、Agent 与复杂推理工作，输入支持文本、图像、音频、视频与文件，统一上下文 1,048,576 tokens，支持长解码。定价 $2/$10 MTok（音频输入 $2，缓存读 $0.10，缓存写 $0.1875；Batch 同价）。日期为 OpenRouter 上架日（created 2026-11-10T16:07:51Z），官方文档尚未单列
 - **Gemini 4 Hydrogen**（`gemini-4-hydrogen`，2026年11月12日）：Gemini 4 家族的高能效主力模型，面向高吞吐 Agent 工作流、编码与多模型路由，成本与延迟低于 Gemini 4 Carbon。输入支持文本、图像、音频、视频与文件，上下文 1,048,576 tokens，长解码经续写可至 1M 输出，思考深度支持 low/medium/high/xhigh。定价 $1.50/$7.50 MTok（图像/音频输入 $1.50，缓存读 $0.075）。日期为 OpenRouter 上架日（created 2026-11-12T18:01:00Z），官方文档尚未单列
 - **Gemini 4 Neon**（`gemini-4-neon`，2026年11月18日）：Gemini 4 家族的中价位高速模型，能力介于 Hydrogen 与 Carbon 之间，定位以更高速度、更低成本达到 Carbon 级质量。面向仓库与终端编码、网页构建、多轮工具调用及多模态 STEM 问题，输入支持文本、图像、音频、视频与文件，上下文 1,048,576 tokens，长解码经续写可至 1M 输出，思考深度支持 low/medium/high/xhigh。定价 $3/$15 MTok（图像/音频输入 $3，缓存读 $0.15）。日期为 OpenRouter 上架日（created 2026-11-18T13:02:57Z），官方文档尚未单列
+- **Gemini 4 Live / Gemini 4 Live Translate**（2026年12月2日）：Gemini 4 家族的实时语音双模型，分别在 Gemini 3.8 Live 与 Gemini 3.5 Live Translate 基础上迭代。`gemini-4-live` 将首音频延迟由 3.8 Live 的 1 秒以上降至 0.39 秒（快 3 倍以上），新增可调思考档位（高思考档 Tau Voice v2 达 79.6%，较 3.8 Live 的 65.1% 提升），并新增自定义音色复刻与主动视频（proactive video）能力；`gemini-4-live-translate` 将实时翻译启动时间缩短近一半，覆盖 70+ 语言、翻译准确度更高，并新增自动回声降低。两款模型共支持 2,000+ 预置音色，经 Google AI Studio 与 Gemini Live API 提供；Gemini 4 Live 已在 Antigravity 与 Gemini app 可用并逐步上线 Search，Gemini 4 Live Translate 上线 Google Translate 与 Google Meet。上下文长度未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/（2026-12-02）
 
 ### Gemini 3系列（2026年）
 
@@ -139,6 +145,7 @@ Google的"思维模型"（Thinking Model），内置推理能力，可在回答�
 - **Gemini 3.5 Flash Lite**（2026年7月21日）：最快最经济的3.5系列模型，成本优化前沿性能，也可作为高效子代理模型用于多Agent工作流，1M上下文，定价 $0.30/$2.50 MTok
 - **Gemini 3.5 Flash**（2026年5月19日，Stable）：最智能模型，代理和编程任务的持续前沿性能，1M上下文，定价 $1.50/$9 MTok
 - **Gemini 3.5 Live Translate**（Preview）：实时语音翻译，70+语言
+- **Gemini Transcribe 1 / Gemini Transcribe Live 1**（2026年12月10日）：首批采用「Gemini Audio」新命名体系的语音转写双模型，接续 Gemini 3.5 Transcribe / Transcribe Live。`Gemini Transcribe Live 1` 面向实时流式转写与级联语音Agent、实时电话（8kHz 电话音频），支持 88 种语言，强化短句/嘈杂环境与字母数字识别，流式 WER 2.6%（Voice Arena 流式 WER 与实体准确率 #1）；`Gemini Transcribe 1` 面向批量转写，支持最长 8 小时录音、词级时间戳、15 分钟以内录音分离最多 8 位说话人、93 种语言，非流式 WER 2.2%（较前代 2.6% 下降），处理速度约快 30%。两者均支持最多 1,000 条自定义词汇偏置并自动返回语言标签，经 Google AI Studio 与 Gemini API 提供。上下文长度与定价未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/（2026-12-10）
 
 ### 图像生成系列
 
@@ -146,6 +153,7 @@ Google在图像生成领域推出多个品牌：
 - **Nano Banana 2 Lite**（Gemini 3.1 Flash Lite Image）：最快最经济的文生图，$0.25/$1.5 per 1M
 - **Nano Banana 2**（Gemini 3.1 Flash Image）：基于3.1 Flash的图像生成/编辑，强调速度
 - **Nano Banana 2.1**（gemini-nano-banana-2.1，2026年10月6日）：Flash层级高效图像生成与编辑模型，接替Nano Banana 2和Nano Banana Pro，改进产品重新语境化、视觉质量、排版和多轮一致性，65K上下文，$1.5/$7.5 MTok
+- **Nano Banana 3**（`gemini-nano-banana-3`，2026年12月8日）：Google 迄今最精准的图像生成/编辑模型，接替 Nano Banana 2.1。具备更强的图像空间理解：可按点选、涂鸦或提示词隔离单个对象，将平面图像拆分为背景/物体/文字图层并补全遮挡区域，按 hex 色值与字体名精确改色/改字，生成透明背景素材，并可经 API 与 Google Flow 请求 SVG 实现可编辑文字与场景感知特效；改进多轮一致性、角色一致性、文字渲染与本地化、品牌风格控制（多参考图）、真实世界知识检索（结合 Gemini 知识+网页搜索）与构图比例适配。原生 1K/2K 输出，可放大至 4K/8K。经 Gemini app、Google AI Studio / Gemini API、Gemini for business、Google Flow 提供；OpenRouter 定价 $1.5/$7.5 MTok（图像输出 $30/M，网络搜索 $0.014/次）。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/（2026-12-08）；参数规模未公开
 - **Nano Banana Pro**（Gemini 3 Pro Image）：基于Gemini Pro的图像生成，强调质量和上下文
 - **Imagen 4**：文生图模型（已弃用）
 
@@ -198,6 +206,7 @@ Google的开源模型系列，基于Gemini技术。Gemma 3首次在开源模型�
 | Gemini 3.1 Flash Lite | $0.25 | $1.50 | 1M |
 | Gemini 3.1 Flash Lite Image（Nano Banana 2 Lite） | $0.25 | $1.50 | 65K |
 | Gemini 3.1 Flash Image（Nano Banana 2） | $0.50 | $3 | 131K |
+| Nano Banana 3 | $1.5 | $7.5 | 131K |
 | Nano Banana 2.1 | $1.5 | $7.5 | 65K |
 | Gemini 3.1 Pro Preview | $2 | $12 | 1M |
 | Gemini 3.5 Flash Lite | $0.30 | $2.50 | 1M |

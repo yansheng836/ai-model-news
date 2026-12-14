@@ -56,6 +56,7 @@
 | GPT-5.2（gpt-5.2） | 2025年12月10日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 400K | $1.75/$14 MTok |
 | GPT-5.3-chat（gpt-5.3-chat） | 2026年 | 📝 纯文本 | 未公开 | 128K | 5.3聊天优化版，$1.75/$14 MTok |
 | GPT-5.3-codex（gpt-5.3-codex） | 2026年2月24日 | 💻🧠 代码+推理 | 未公开 | 400K | 5.3代码专用版，$1.75/$14 MTok |
+| GPT-6.3 Astra（gpt-6.3-astra）🆕 | 2026年12月11日 | 🌐🧠 多模态+推理（原生音频/视频理解） | 未公开（厂商未公开） | 1050K（128K输出） | GPT-6系列最新旗舰，首次原生理解音频与视频，引入持久模式（Persistent mode，可独立工作数小时至一天），工程/前端/视觉设计增强，Terminal-Bench 4.1 67.3%、Vals Code Migration 89.6%，标准/快速模式提速25%，$8/$40 MTok（>272K输入 $16/$60） |
 | GPT-6.2 Astra（gpt-6.2-astra）🆕 | 2026年11月17日 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | GPT-6.2系列旗舰，面向工程设计/专业工作/科研，网页、幻灯片与3D设计视觉推理增强，单任务成本不到GPT-6 Astra的1/3，$8/$40 MTok（>272K输入 $16/$60）；日期为OpenRouter上架日 |
 | GPT-6.2 Astra Pro（gpt-6.2-astra-pro）🆕 | 2026年11月17日 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | Astra的Pro推理模式版本（reasoning.mode=pro），$8/$40 MTok（>272K输入 $16/$60）；日期为OpenRouter上架日 |
 | GPT-6.2 Sol（gpt-6.2-sol）🆕 | 2026年11月17日 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | GPT-6.1 Sol升级版，位于旗舰Astra之下，面向日常多步Agent工作流与技术/非技术写作，$2/$10 MTok（>272K输入 $4/$15）；日期为OpenRouter上架日 |
@@ -179,6 +180,7 @@ GPT-5系列标志着OpenAI进入新一代模型：
 - **GPT-5.6 Sol 降价（2026年8月21日）**：GPT-5.6 Sol 降至 $4/$20 MTok（输入降20%、输出降33%），促销价至少维持至2026年11月21日
 - **GPT-6 家族层级说明**：GPT-6 系列沿用 GPT-5.6 的三档命名（Astra 旗舰 / Sol 高端高性价比 / Luna 高速低成本），首发为 Astra、Astra Pro（2026年9月3日），随后补齐 Sol、Luna 两档（2026年9月22日），并推出 GPT-6.1 Sol（2026年9月29日）作为 Sol 档的迭代；2026年10月26日推出 GPT-6.1 Terra / Terra Pro，补齐 GPT-6.1 的中端档位（定价低于 Sol，$1/$5 MTok）。**GPT-6 Sol/Luna 是 GPT-6 家族的新成员，与 2026年7月9日发布的 GPT-5.6 Sol/Terra/Luna 是不同代际的独立模型，非同一模型的重命名或补充。** 截至 2026年11月19日，上述 GPT-6 系列模型的参数规模、知识截止时间均未公开
 - **GPT-6.2 Astra / Sol（2026年11月17日）** 🆕：GPT-6 家族最新迭代。**Astra** 为旗舰档，面向真实工程、专业工作与科研，并强化对网页、幻灯片、3D 设计的视觉推理，OpenRouter 说明称 OpenAI 报告其在自家评测上创新高、单任务成本不到 GPT-6 Astra 的 1/3；**Sol** 位于 Astra 之下，是 GPT-6.1 Sol 的升级版，面向日常多步 Agent 工作流与技术/非技术写作。两者均支持文本/图像/文件输入、1050K 上下文、128K 最大输出；定价 Astra $8/$40 MTok、Sol $2/$10 MTok（>272K 输入 Astra $16/$60、Sol $4/$15），缓存读 Astra $0.40 / Sol $0.10，缓存写 Astra $10 / Sol $2.50（均为 >272K 档位前价格）。Pro 版本以 `reasoning.mode=pro` 接入。**数据来源**：OpenRouter API（`gpt-6.2-astra`、`gpt-6.2-sol` 及 `-pro` 变体，created 2026-11-17T17:59~18:00Z）；官方文档暂未单列，日期为上架日，参数规模与知识截止待官方公布
+- **GPT-6.3 Astra（2026年12月11日）** 🆕：GPT-6 家族最新旗舰。相对 GPT-6.2 Astra，在编码、视觉设计与专业工作上全面提升，Terminal-Bench 4.1 67.3%、Vals Code Migration 89.6%（均高于 Gemini 4 Neon 与 Claude Fable 5.2，单任务成本约为 Fable 5.2 的 1/10）；**首次原生理解音频与视频**——音频按 token 直接处理（可感知语调与背景声），视频帧联合编码以降低 token 消耗，可回看视频片段按更高帧率复核细节。引入 Codex 与 Responses API 的**持久模式（Persistent mode）**：单请求可独立工作数小时甚至超过一天，反复质疑假设并据每次尝试改进（难数学研究题 78.5%、KernelGen 1P 76.5%）。标准与快速模式提速 25%，为 OpenAI 迄今最快的前沿模型。精确模型ID `gpt-6.3-astra`，1050K 上下文、128K 最大输出，输入为文本/图像/文件/音频（音频与视频理解另经 Responses/Agents API 提供），输出为文本；支持推理、工具调用、结构化输出。定价沿用 GPT-6.2 Astra：$8/$40 MTok（>272K 输入 $16/$60，缓存读 $0.40、缓存写 $10）。已在 ChatGPT（Plus/Pro/Business/Edu/Enterprise）与 Codex 及 API 上线，ChatGPT 用量提升至 GPT-6.2 Astra 的 3 倍。**来源**：OpenAI 官方博客 openai.com/index/introducing-gpt-6-3-astra/（2026-12-11）；参数规模与知识截止未公开
 - **GPT-5-pro**：GPT-5增强版，400K上下文，$15/$120 MTok
 - **GPT-5.1**：400K上下文，$1.25/$10 MTok
 - **GPT-5.1-chat**：128K上下文，聊天优化版，$1.25/$10 MTok
@@ -237,6 +239,7 @@ OpenAI在语音领域布局广泛：
 
 | 模型 | 输入价格 ($/MTok) | 输出价格 ($/MTok) | 上下文 |
 |------|------|------|------|
+| GPT-6.3 Astra | $8 | $40 | 1050K |
 | GPT-6 Astra / Astra Pro | $10 | $50 | 1050K |
 | GPT-6.1 Sol / Sol Pro | $2 | $10 | 1050K |
 | GPT-6.1 Terra / Terra Pro | $1 | $5 | 1050K |

@@ -16,6 +16,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| Step 5（step-5）🆕 | 2026年11月30日 | 🌐🧠💻 多模态+推理+代码 | 600B MoE | ~27B | 1M | 新一代旗舰正式版，Agentic Work，软件工程/专业办公/网页设计/3D/网络安全；原生文本+图片+视频输入，最大输出64K；官价 ¥7/¥20 每百万 tokens |
 | Step-2 | 2024年7月 | 📝 纯文本 | 万亿参数级 | 未公开 | 未公开 | 万亿参数大模型 |
 | Step-1.5V | 2024年7月 | 🌐 多模态 | 未公开 | 未公开 | 未公开 | 多模态理解模型 |
 | Step-1X | 2024年7月 | 🖼️ 文生图 | 未公开 | — | — | 图像生成模型 |
@@ -30,6 +31,20 @@
 | Step-Audio-R1.1 | 2026年 | 🎤🧠 语音+推理 | 33B | 未公开 | 未公开 | 语音推理模型 |
 
 ## 模型详细介绍
+
+### Step 5（2026年11月30日）🆕
+
+阶跃星辰新一代旗舰模型的**正式版**，面向 Agentic Work，相较 Step 5 Preview 在软件工程与专业知识工作上更强，同时显著减少输出 token 与任务成本：
+
+- **架构与规模**：稀疏 MoE，600B 总参数 / 约27B 激活参数（模型规模沿用 Preview 版，官方文档页未重复列出）
+- **上下文与输入**：1M tokens 上下文，原生支持文本、图片、视频输入，输出纯文本，最大输出 **64K tokens**（`max_tokens` 上限 64K）；单次请求最多 60 张图片
+- **规格表仅列能力维度**（官方 Step 5 文档页）：编程与软件工程、网页设计与交互式应用（落地页/可视化/3D 场景/交互原型）、多步骤 Agent 任务、长上下文与多模态理解
+- **Preview → 正式版提升**（OpenRouter 描述）：软件工程与专业知识工作表现更强且输出 token 大幅减少；前端设计与交互式应用、科学推理、网络安全、AI 研究进展明显
+- **推理强度**：支持 `low` / `medium` / `high` / `xhigh` / `max`；支持工具调用、JSON Mode/JSON Schema 结构化输出、流式输出、提示缓存；提供 Chat Completions、Messages、Responses 三种 API
+- **定价**：阶跃官方平台 `step-5` 输入（缓存未命中）¥7 / 缓存命中 ¥0.70 / 输出 ¥20 每百万 tokens；OpenRouter 侧 `stepfun/step-5` 为 $1.00 / $2.70 每 MTok
+- **日期口径**：OpenRouter 上架时间为 2026年11月30日；阶跃开放平台文档页最近更新于 2026-12-01。HuggingFace `stepfun-ai` 组织截至 2026年12月14日 尚无 `Step-5` 开源权重（最新仍为 Step-5-Preview），开源状态待确认
+- **Step 5 Preview 状态**：官方文档仍保留 `step-5-preview` 页面与定价，下线公告页未列出，暂未见退役计划
+- **来源**：<https://platform.stepfun.com/docs/zh/guides/models/step-5>、<https://platform.stepfun.com/docs/zh/guides/pricing/details>、<https://openrouter.ai/stepfun/step-5>、<https://www.stepfun.com/step-5>
 
 ### Step-2（2024年7月）
 

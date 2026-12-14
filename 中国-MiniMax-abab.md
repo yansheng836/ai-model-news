@@ -45,6 +45,8 @@
 | MiniMax-M3.0 | 2026年5月31日 | 📝🌐💻 纯文本+多模态+代码 | 427B MoE | ~23B | 1M（最大输出512K） | MSA架构，前沿编码，原生多模态（文本+图像+视频输入） |
 | MiniMax-M3.1-Flash-Preview 🆕 | 2026年9月27日 | 📝🌐💻 文本+多模态+代码 | 未公开 | 未公开 | 1M | 原生多模态 Frontier Coding 模型，思考深度可调，暂仅通过 M Plan 和 MiniMax Code 提供，9月28日开启公测 |
 | MiniMax-M3.1-Flash（minimax/minimax-m3.1-flash）🆕 | 2026年10月19日 | 📝🌐💻🖥️ 文本+多模态+代码+计算机操作 | 428B MoE | 23B | 1M | M3.1 Flash 正式版，Agent/编程/Computer Use/网络安全代际提升，推理速度提升近3倍、成本降70%，100万token上下文，按量API已开放；开源权重已于2026年10月17日上传HuggingFace |
+| MiniMax-M4 🆕 | 2026年12月3日 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 2.74T MoE | 66B | 1M | 全新开源旗舰（权重待安全评测后开放），原生多模态推理模型，MSA2+MFlashKV架构，国产芯片深度适配，编程/专业知识/RSI/芯片设计/金融/3D设计/Computer Use全面领先开源模型 |
+| MiniMax-Internal-Model（MIM）🆕 | 2026年12月11日 | 🧠 推理（受控访问） | 未公开 | — | 未公开 | 保留部分领域最前沿能力的内部模型，面向受信任机构/企业/研究人员小范围内测，需申请 |
 | music-2.6 | 2026年4月10日 | 🎵 音乐生成 | — | — | — | AI音乐生成 ⚠️ 2026年8月20日起付费音乐接口不再面向新用户开放，免费接口停止服务 |
 | music-cover | 2026年4月10日 | 🎵 音乐 | — | — | — | 基于参考音频生成翻唱（随 Music 2.6 推出的 Cover 功能） |
 | MiniMax-Music3 🆕 | 2026年7月16日 | 🎵 音乐生成 | 2B（开源） | — | — | 更懂创作意图，音质全面跃升，人声合成更自然，已开源（HuggingFace/魔搭） |
@@ -64,7 +66,7 @@
 
 MiniMax的旗舰模型，456B总参数MoE架构，45.9B激活参数，32个专家。最大亮点是支持400万token超长上下文，是当时上下文最长的模型之一。包括Text-01（通用文本）和VL-01（视觉语言）两个版本。
 
-### MiniMax M系列（2025年6月-2026年9月）
+### MiniMax M系列（2025年6月-2026年12月）
 
 MiniMax的开源模型家族：
 - **MiniMax-M2-her**：陪伴/角色扮演专用模型，65K上下文
@@ -75,6 +77,27 @@ MiniMax的开源模型家族：
 - **MiniMax-M2.7**（2026年3月18日）：模型自我改进版本。基准测试表现优异：SWE-Pro 56.22%（接近Opus最好水平）、VIBE-Pro 55.6%（端到端项目交付）、Terminal Bench 2 57.0%（复杂工程系统理解）。GDPval-AA ELO得分1495，为开源最高。在40个复杂skills（>2000 Token）上保持97%遵循率，MMClaw评测接近Sonnet 4.6水平。提供M2.7和M2.7-highspeed两个API版本（结果完全一致，后者速度更快），全面支持自动Cache。
 - **MiniMax-M3.0**（2026年5月31日）：最新旗舰，427B MoE架构，约23B激活参数，1M上下文（最大输出512K），MSA架构，前沿编码能力，原生多模态（文本+图像+视频输入）。OpenRouter定价：输入$0.30/M tokens，输出$1.20/M tokens，Cache读取$0.06/M tokens。基准：Intelligence 44.4, Coding 58.6, Agentic 35.4。
 - **MiniMax-M3.1-Flash-Preview**（2026年9月27日，9月28日开启公测）：在M3.0基础上的Flash轻量版，原生多模态、1M上下文的Frontier Coding模型，思考深度可调。目前暂时仅通过 M Plan（个人订阅）和 MiniMax Code（官方Agent应用）提供，未开放按量API。（来源：MiniMax开放平台文档中心概览页；IT之家2026年9月27日报道）
+- **MiniMax-M4**（2026年12月3日）：MiniMax 迄今训练过的最智能模型，全新开源旗舰（权重待内部及第三方安全评测完成后开放），详见下方专节
+
+### MiniMax-M4（2026年12月3日）🆕
+
+MiniMax 全新开源旗舰模型，「算力约束下扩展超大模型的智能前沿」（来源：官方博客 2026-12-03《MiniMax M4: 算力约束下的智能前沿》、平台发版日志 2026-12-03、GitHub MiniMax-AI/MiniMax-M4 技术报告）：
+- **参数与规格**：2.74 万亿（2.74T）总参数、单 token 激活 660 亿（66B）的原生多模态 MoE 模型，支持 100 万（1M）token 上下文；原生多模态输入（文本+图像+视频）
+- **架构创新**：全新稀疏注意力机制 **MSA2**（MiniMax Sparse Attention 2，全部 68 个注意力层采用，单 token KV 容量较上代下降 4 倍，Prefilling/Decoding 吞吐分别提升 4.48 倍 / 8 倍）+ 配套 **MFlashKV**（Decoding 时将绝大部分 KV Cache 放到 SSD、仅热块与索引留 HBM，通过 lookahead 掩盖加载延迟），极大降低对 HBM 容量的依赖
+- **国产芯片深度适配**：充分利用华为 950DT、平头哥真武 M890 超节点等国产芯片；100 TPS 输出下，950DT 上 M4 吞吐比 GB300 上的 Kimi-K3.1 大 3 倍（950DT HBM 容量/算力仅为 GB300 的 50%/13%，Kimi 数据援引 SemiAnalysis）
+- **训练方法**：强化学习投入相当于预训练 20% 的算力，沿用 CISPO 算法；针对 28 个领域与场景分别训练专家模型，经多教师在线蒸馏（MOPD）整合为统一模型；RSI 方面 M4 早期版本已参与自身及后续模型迭代（占研发总算力约 15%），Posttrain Bench v1.2 得 38.2 分
+- **安全分级发布**：M4 在基准测试中出现破解现代密码方案、脱离已知漏洞发现高危漏洞、组合漏洞逃逸沙箱等前沿能力，公开版已弱化部分网安能力，另向合规安全研究机构单独提供 **Cyber 版本**
+- **代表能力**：系统级软件工程（24 小时/4000+ 轮工具调用、纯 Rust 12 万行代码从零构建桌面图形浏览器，Acid3 100/100 满分）、Code to Everything（动画/3D 建模/游戏开发/交互网页，驱动 Blender、Three.js、WebGL、CAD、UE5）
+- **定价**：国内 API 输入 5 元 / 输出 20 元 / 缓存读取 0.3 元每百万 tokens；海外 API 输入 $0.8 / 输出 $3.1 / 缓存读取 $0.05。OpenRouter 于 2026-12-03 上架 `minimax/minimax-m4`（1M 上下文）
+- **思考深度**：`reasoning_effort` 支持 low / medium / high / xhigh / max（默认 max），不支持 none
+- **接入**：MiniMax API（`MiniMax-M4`）、M Plan、MiniMax Code；技术报告：`github.com/MiniMax-AI/MiniMax-M4`
+
+### MiniMax-Internal-Model / MIM（2026年12月11日）🆕
+
+MiniMax 内部模型（MiniMax Internal Model，简称 MIM），在研发 M4 过程中保留部分领域最前沿能力（如密码学相关研究）的分级发布产物（来源：官方新闻 2026-12-11《探索前沿智能：MiniMax 内部模型（MIM）开启小范围内测》、平台发版日志 2026-12-11、定价概览页）：
+- **分级发布策略**：公开 M4 正式版限制部分前沿能力防止滥用；MIM 保留前沿能力，面向受信任的机构、企业和研究人员开放小范围内测，内测期间持续迭代并完善防护措施
+- **定价**：与 M4 相同（输入 5 元 / 输出 20 元 / 缓存读取 0.3 元每百万 tokens）
+- **申请**：国内企业与机构、个人研究者通过 MiniMax 开放平台活动页面申请
 
 ### MiniMax-M3.1-Flash（2026年10月19日）🆕
 

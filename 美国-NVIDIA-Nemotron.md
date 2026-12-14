@@ -81,6 +81,9 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Nemotron 3.5 Rerank-1B 🆕 | 2026年11月30日 | 📝 重排序（多语言+多模态） | 1.55B | 32K（含文本+图像token） | 基于 Ministral 3 3B 的轻量视觉文档跨编码器重排序模型，面向视觉 RAG（文本+页面图像相关性打分），OpenMDW-1.1 |
+| Alpamayo 2 Edge for Robotics 🆕 | 2026年12月1日 | 🌐🤖 多模态+机器人（视觉-语言-动作） | 2.6B（2.44B 主干 + 0.2B 动作专家） | 未公开 | 基于 Cosmos 3 Edge 的室内外嵌入式导航 VLA 模型，根据相机帧+目标预测 8 个路点；仅限非商业研究 |
+| Nemotron 3.5 Bolt E2B 2GB 🆕 | 2026年12月4日 | 📝🧠 纯文本+推理 | 5B（2B有效参数）+2GB NVFP4 | 64K（输入/输出） | Nemotron 3.5 Bolt 系列最小规模版本，基于 Gemma 4 E2B-it 后训练，面向本地语音/设备助手与嵌入式边缘场景，低显存、低首 token 延迟；含 BF16 与 2GB NVFP4 两个仓库，OpenMDW-1.1 |
 | Nemotron-Labs Sigma 3B/8B 🆕 | 2026年11月12日 | 📝🧠 纯文本+并行解码 | 3B/8B | 4K（base）/8K（instruct） | 连续扩散语言模型，32-token并行块解码，含base/instruct与distill蒸馏变体 |
 | Diffusion Language Models | 2026年3月18日（HF权重上传日，Nemotron-Labs-Diffusion-8B） | 📝 纯文本 | 未公开 | 未公开 | 扩散语言模型，接近光速文本生成 |
 
@@ -133,7 +136,12 @@ NVIDIA Nemotron-Labs 推出的连续扩散（continuous diffusion）语言模型
 - 仅支持英语，授权为 NVIDIA Nemotron Open Model License，支持 Ampere/Blackwell/Hopper/Lovelace 架构
 - 官方权重：`nvidia/Nemotron-Labs-Sigma-8B`、`nvidia/Nemotron-Labs-Sigma-8B-instruct`、`nvidia/Nemotron-Labs-Sigma-3B`、`nvidia/Nemotron-Labs-Sigma-3B-instruct` 及 `nvidia/Nemotron-Labs-Sigma-distill-*` 系列
 
-### Llama Nemotron 系列详情
+### Nemotron 3.5 Rerank-1B / Bolt E2B / Alpamayo 2 Edge for Robotics（2026年11月30日 - 12月4日）🆕
+
+- **Nemotron 3.5 Rerank-1B**（`nvidia/Nemotron-3.5-Rerank-1B-BF16`，2026年11月30日 HF 发布，HF 仓库创建于 2026-11-13；2026年11月18日另发布 NVFP4 量化版）：1.55B 多语言+多模态重排序模型，是 Rerank-8B 的轻量版。架构为 Pixtral 视觉编码器 + 双向 Ministral3 语言塔 + 线性打分头，语言模型由 Nemotron-3.5-Rerank-8B 教师蒸馏、再做图文联合训练；文档可为文本、页面图像或两者混合（含图表/表格/信息图），适用于经典 RAG 与 Agentic 视觉 RAG；文本检索覆盖 34 种语言、图像检索 18 种语言，最大上下文 32,768 tokens；OpenMDW-1.1 许可，技术报告 arXiv:2612.02850
+- **Nemotron 3.5 Bolt E2B 2GB**（`nvidia/NVIDIA-Nemotron-3.5-Bolt-E2B-BF16` + `-E2B-2GB`，2026年12月4日 HF 发布）：Nemotron 3.5 Bolt 系列最小规模成员，由 Gemma-4-E2B-it 后训练而来。总参数 5B（有效 2B），输入/输出最大 64K tokens，支持思考/非思考（`enable_thinking`）与运行时思考预算；主要面向英语与编程语言（另支持西/法/德/意/日），定位本地语音或设备助手、交互式角色与嵌入式边缘界面；低显存、低首 token 延迟；提供 BF16 全精度与 2GB NVFP4 量化版本，OpenMDW-1.1 许可
+- **Alpamayo 2 Edge for Robotics**（`nvidia/Alpamayo2-Edge-Robotics`，官方模型卡发布日期 2026年12月1日）：2.6B 视觉-语言-动作（VLA）模型，用于室内外环境中的具身导航。主干 2.44B（1.95B 语言模型+0.41B 视觉编码器+0.08B 投影器）基于 Cosmos 3 Edge，动作专家 0.2B 采用扩散式动作解码器；输入为相机帧历史与目标（文字指令或目标位置，越野场景另需位姿历史），输出机器人本体坐标系下的 8 个路点，供运动控制器执行，也可用文本回答相机图像相关问题。可作为按具体 embodiment 微调的预训练检查点（仓库含 Habitat 中 R2R-CE/RxR-CE 闭环评测及 Unitree G1 人形机器人微调示例）；代码 Apache 2.0，权重 NVIDIA 非商业研究许可
+- 同期未收录的 NVIDIA-Labs 研究资产（`EgoHand-v2-EA`、`NV-KERMT-70M-v2-1`、`asenavln-4b`/ASENA-VLN-4B、`failure-gen-yam-bimanual-inference`，2026年12月2-11日 HF 上传）属于研究/内部组件，非对外发布的独立模型
 
 基于Meta Llama模型优化的版本：
 - **Nano 4B**：端侧高精度推理模型

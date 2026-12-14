@@ -18,6 +18,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| LongCat-AudioDiT2（AR 2.5B / NAR 3.5B）🆕 | 2026年12月9日 | 🎤 文生语音（TTS） | 2.5B（AR）/ 3.5B（NAR） | — | — | 在 AudioDiT 基础上引入块自回归变体，统一 AR/NAR 扩散 TTS 后训练框架（DMD + NFT），少步蒸馏提速 7–20 倍，MIT 开源 |
 | LongCat-Flash-Lite-MoE | 2025年（推测） | 📝 | 68.5B | 3B | 未公开 | 轻量级MoE基座，用于LongCat-Next |
 | LongCat-Flash-Thinking | 2025年（推测） | 📝🧠 | 未公开 | 未公开 | 未公开 | 推理模型，Flash-Thinking-2601基座 |
 | LongCat-Flash-Thinking-2601 | 2026年1月20日 | 📝🧠💻 | 未公开 | 未公开 | 未公开 | 工具调用能力登顶开源SOTA，"重思考"模式 |
@@ -31,6 +32,17 @@
 > **注**：LongCat-2.0 预览版在正式发布前已通过 OpenRouter 平台和 longcat.ai 面向全球开发者开放调用，曾跻身 OpenRouter 全球大模型调用量前三。
 
 ## 模型详细介绍
+
+### LongCat-AudioDiT2（2026年12月9日）🆕
+
+美团 LongCat 团队在 LongCat-AudioDiT（波形潜空间扩散 TTS）基础上的第二代模型，HuggingFace 仓库 `meituan-longcat/LongCat-AudioDiT2-AR-2.5B`、`meituan-longcat/LongCat-AudioDiT2-NAR-3.5B` 及 GitHub `meituan-longcat/LongCat-AudioDiT2` 均创建于 2026年12月9日（日期依据 HuggingFace/GitHub 仓库创建时间推断，官方公告未单独核实）。
+
+- **两个变体**：块自回归（block-autoregressive，AR）2.5B 与非自回归（non-autoregressive，NAR）3.5B
+- **统一后训练框架**：同时覆盖 AR 与 NAR 扩散 TTS，结合少步蒸馏与强化学习——NFT（Negative-aware Fine-Tuning）用语音奖励提升生成鲁棒性与音质；DMD（Distribution Matching Distillation）将教师蒸馏为少步生成器；DMDR 在一次训练中联合 DMD 与 NFT
+- **效果**：简单的语音奖励即可改善鲁棒性与音质；少步蒸馏使推理提速 7–20 倍；蒸馏过程中加入 RL 可减少性能损失；完整后训练流程无需配对语音监督。消融实验显示"先强化教师再蒸馏"的收益大于"在学生蒸馏阶段加入 RL"，即教师质量是蒸馏的主要瓶颈
+- **检查点**：各仓库含 `nft/`（奖励微调，AR 每个块 16 步去噪 + APG；NAR 16 步）与 `dmdr/`（蒸馏，2 步去噪）两个子目录
+- **开源**：MIT 许可，HuggingFace 兼容权重 + 统一推理 API + PEFT LoRA 训练代码；技术报告尚未发布
+- **来源**：<https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-AR-2.5B>、<https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B>、<https://github.com/meituan-longcat/LongCat-AudioDiT2>
 
 ### LongCat-Flash-Lite-MoE（2025年）
 

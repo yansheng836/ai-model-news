@@ -6,7 +6,27 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年11月27日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年12月14日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（11月27日 → 12月14日）新增模型**：
+> - **OpenAI**：GPT-6.3 Astra（12月11日，首次原生理解音频/视频，持久模式 Persistent mode，1050K/128K，$8/$40）
+> - **Google**：Gemini Transcribe Live 1 / Gemini Transcribe 1（12月10日，Gemini Audio 新命名体系语音转写）、Nano Banana 3（12月8日，接替 Nano Banana 2.1，精准图像编辑）、Gemini 4 Live / Gemini 4 Live Translate（12月2日，实时语音，首音频延迟 0.39 秒）
+> - **Meta**：Muse Ember 1.1（12月8日，OpenRouter 上架，轻量执行模型，1M 上下文）
+> - **NVIDIA**：Nemotron 3.5 Bolt E2B 2GB（12月4日）、Alpamayo 2 Edge for Robotics（12月1日，具身导航 VLA）、Nemotron 3.5 Rerank-1B（11月30日，视觉文档重排序）
+> - **阿里巴巴**：Qwen4-35B-A3B（12月4日，Qwen4 首个开源权重，35B/3B 激活，1M 上下文，Apache 2.0）
+> - **MiniMax**：MiniMax-M4（12月3日，2.74T/66B 激活开源旗舰，MSA2 稀疏注意力，1M）、MiniMax-Internal-Model（MIM，12月11日，受控访问内部模型）
+> - **商汤科技**：SenseNova-Realita V1.0（12月11日，开源实时交互数字人）、MT-Forcing（12月11日，多轮图像编辑）、SenseNova-RoboRSI-9B（11月30日，9B 具身大脑）
+> - **美团**：LongCat-AudioDiT2（12月9日，AR 2.5B / NAR 3.5B 扩散 TTS，MIT 开源）
+> - **阶跃星辰**：Step 5（11月30日，600B MoE/27B 激活正式版，1M，文本+图片+视频输入）
+> - **字节跳动**：Doubao-Seed-Audio-1.5（11月28日，多模态音频生成）
+>
+> **状态与退役变更**：
+> - **智谱AI**：GLM-5.4 模型 API 于 12月2日正式上线（8 元/28 元每百万 tokens）；**蚂蚁集团**：Ling 3.2 Flash 开源权重于 12月7日上传 HuggingFace（MIT）；**Kimi**：OpenRouter `kimi-pro-latest` 为家族别名，非新模型
+> - **腾讯混元**：TokenHub 新收录 Hy-MT3-Pro/Plus/Lite、Hy ASR 3.0、Hy-World-2.1、Hy SimulMT（官方未公布发布日期，仅记入厂商文件）；Hy4 preview 已于 12月7日下线
+> - **百度千帆**：12月3日登记 GLM-5.2/5.1、Qwen3.5-397B-A17B/122B-A10B/27B/35B-A3B 将于 12月31日退役；DeepSeek-V4-Flash-0731 已于 12月4日退役
+> - **字节豆包**：Seed-Evolving 11月升级；`doubao-seed-2-0-pro-260215` EOS 更正为 2027-01-22
+>
+> **校验结果**：Anthropic（最新仍为 Fable 5.2 / Mythos 5.2）、DeepSeek、小米、百川、小红书、零一万物、华为盘古、科大讯飞经复核无新模型。xAI（docs.x.ai/x.ai 网络不可达）与 Mistral（官网被屏蔽）本轮未能完成官方复核，列为待确认。
 >
 > **本次更新（11月19日 → 11月27日）新增模型**：
 > - **智谱AI**：GLM-5.4（11月23日，首款 Loop Transformer 架构旗舰，750B 级基座/智能达 2-3T 级，1M 上下文，新增视觉理解与「泛 Coding」，仅向 GLM Coding Plan 开放，API 待安全评估）
@@ -192,6 +212,25 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | MiniMax | MiniMax | MiniMax-Internal-Model（MIM）🆕 | 🧠 推理（受控访问） | 未公开 | 未公开 | 2026年12月11日 |
+| 中国 | 商汤科技 | SenseNova | SenseNova-Realita V1.0（sensenova/SenseNova-Realita-V1.0）🆕 | 🎬🎤 数字人视频生成 | 未公开 | — | 2026年12月11日 |
+| 中国 | 商汤科技 | SenseNova | MT-Forcing（sensenova/MT-Forcing）🆕 | 🖼️ 多轮图像编辑 | 18B MoE | 未公开 | 2026年12月11日 |
+| 美国 | OpenAI | GPT-6 | GPT-6.3 Astra（gpt-6.3-astra）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年12月11日 |
+| 美国 | Google | Gemini | Gemini Transcribe Live 1 🆕 | 🎤 语音识别（流式） | 未公开（厂商未公开） | 未公开 | 2026年12月10日 |
+| 美国 | Google | Gemini | Gemini Transcribe 1 🆕 | 🎤 语音识别 | 未公开（厂商未公开） | 未公开 | 2026年12月10日 |
+| 中国 | 美团 | LongCat | LongCat-AudioDiT2（AR 2.5B / NAR 3.5B）🆕 | 🎤 文生语音 | 2.5B（AR）/ 3.5B（NAR） | — | 2026年12月9日 |
+| 美国 | Google | Gemini | Nano Banana 3（gemini-nano-banana-3）🆕 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 131K | 2026年12月8日 |
+| 美国 | Meta | Muse | Muse Ember 1.1 🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年12月8日 |
+| 美国 | NVIDIA | Nemotron | Nemotron 3.5 Bolt E2B 2GB 🆕 | 📝🧠 纯文本+推理 | 5B（2B有效）+2GB NVFP4 | 64K | 2026年12月4日 |
+| 中国 | 阿里巴巴 | 通义千问 | Qwen4-35B-A3B（qwen4-35b-a3b）🆕 | 🌐🧠💻 多模态+推理+代码 | 35B MoE/3B激活 | 1M（128K输出） | 2026年12月4日 |
+| 中国 | MiniMax | MiniMax | MiniMax-M4 🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 2.74T MoE（66B激活） | 1M | 2026年12月3日 |
+| 美国 | Google | Gemini | Gemini 4 Live 🆕 | 🎤🧠 语音+推理 | 未公开（厂商未公开） | 未公开 | 2026年12月2日 |
+| 美国 | Google | Gemini | Gemini 4 Live Translate 🆕 | 🎤 语音翻译 | 未公开（厂商未公开） | 未公开 | 2026年12月2日 |
+| 美国 | NVIDIA | Alpamayo | Alpamayo 2 Edge for Robotics 🆕 | 🌐🤖 视觉-语言-动作 | 2.6B | 未公开 | 2026年12月1日 |
+| 中国 | 商汤科技 | SenseNova | SenseNova-RoboRSI-9B（sensenova/SenseNova-RoboRSI-9B）🆕 | 👁️🧠 视觉理解+具身推理 | 9B（基于Qwen3.5） | 未公开 | 2026年11月30日 |
+| 中国 | 阶跃星辰 | Step | Step 5（step-5）🆕 | 🌐🧠💻 多模态+推理+代码 | 600B MoE/27B激活 | 1M（64K输出） | 2026年11月30日 |
+| 美国 | NVIDIA | Nemotron | Nemotron 3.5 Rerank-1B 🆕 | 📝 重排序（多语言+多模态） | 1.55B | 32K | 2026年11月30日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seed-Audio-1.5（doubao-seed-audio-1-5-261128）🆕 | 🎤 音频生成 | 未公开 | 未公开 | 2026年11月28日 |
 | 中国 | 蚂蚁集团 | LingSante | LingSante 3.1 Air VL（inclusionai/lingsante-3.1-air-vl）🆕 | 👁️🌐🧠 医学视觉语言+推理 MoE | 124B（5.5B 激活） | 131K | 2026年11月26日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-RoboRSI-27B（sensenova/SenseNova-RoboRSI-27B）🆕 | 👁️🧠 视觉理解+具身推理 | 27B（基于Qwen3.8-27B） | 未公开 | 2026年11月25日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-U1.6-8B-MoT（sensenova/SenseNova-U1.6-8B-MoT）🆕 | 🌐🖼️ 多模态+图像生成/编辑/自修正 | 18B MoE | 未公开 | 2026年11月24日 |
