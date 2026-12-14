@@ -69,7 +69,7 @@
 | Gemini 3.5 Flash | 2026年5月19日（Stable） | 🌐🧠💻🖥️ 多模态+推理+代码+代理 | 未公开 | 1M | 最智能模型，代理和编程任务 |
 | Gemini 3.5 Flash Lite | 2026年7月21日 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 1M | 高效子代理模型，多Agent工作流 |
 | Gemini 3.6 Flash 🆕 | 2026年7月21日 | 🌐🧠💻🎤👁️ 多模态+推理+代码+视频+音频 | 未公开 | 1M | 高能效旗舰模型，原生音视频/视频输入，Agent工作流，$0.75/$3.75 MTok（优惠至2026-12-31，之后$1.50/$7.50） |
-| Gemini 3.5 Live Translate | 2026年（Preview，官方未公布精确日） | 🎤 语音翻译 | 未公开 | 未公开 | 实时语音翻译，70+语言 |
+| Gemini 3.5 Live Translate | 2026年8月（Preview；官方模型页 Version 元数据） | 🎤 语音翻译 | 未公开 | 未公开 | 实时语音翻译，70+语言 |
 | Gemini Embedding | 2025年 | 📝 嵌入模型 | — | — | 高维向量，语义搜索/分类/RAG |
 | Gemini Embedding 2 | 2026年3月10日（Preview；GA 2026年4月22日） | 📝 嵌入模型 | — | — | 多模态嵌入（文本/图像/视频/音频/PDF） |
 | Gemini Robotics-ER 1.6 | 2026年4月14日（Preview） | 🤖 机器人推理 | — | — | 具身推理，物理空间理解 |
@@ -144,7 +144,7 @@ Google的"思维模型"（Thinking Model），内置推理能力，可在回答�
 - **Gemini 3.6 Flash**（2026年7月21日）：高能效旗舰Flash模型，原生支持视频/音频输入，适合 Agent 工作流，1M上下文，定价 $0.75/$3.75 MTok（优惠价至2026年12月31日，2027年1月1日起 $1.50/$7.50）
 - **Gemini 3.5 Flash Lite**（2026年7月21日）：最快最经济的3.5系列模型，成本优化前沿性能，也可作为高效子代理模型用于多Agent工作流，1M上下文，定价 $0.30/$2.50 MTok
 - **Gemini 3.5 Flash**（2026年5月19日，Stable）：最智能模型，代理和编程任务的持续前沿性能，1M上下文，定价 $1.50/$9 MTok
-- **Gemini 3.5 Live Translate**（Preview）：实时语音翻译，70+语言
+- **Gemini 3.5 Live Translate**（Preview，2026年8月）：实时语音翻译，70+语言。官方模型页（docs.cloud.google.com `vertex-ai/generative-ai/docs/models/gemini/3-5-live-translate`）Version 元数据给出发布日期 2026 年 8 月
 - **Gemini Transcribe 1 / Gemini Transcribe Live 1**（2026年12月10日）：首批采用「Gemini Audio」新命名体系的语音转写双模型，接续 Gemini 3.5 Transcribe / Transcribe Live。`Gemini Transcribe Live 1` 面向实时流式转写与级联语音Agent、实时电话（8kHz 电话音频），支持 88 种语言，强化短句/嘈杂环境与字母数字识别，流式 WER 2.6%（Voice Arena 流式 WER 与实体准确率 #1）；`Gemini Transcribe 1` 面向批量转写，支持最长 8 小时录音、词级时间戳、15 分钟以内录音分离最多 8 位说话人、93 种语言，非流式 WER 2.2%（较前代 2.6% 下降），处理速度约快 30%。两者均支持最多 1,000 条自定义词汇偏置并自动返回语言标签，经 Google AI Studio 与 Gemini API 提供。上下文长度与定价未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/（2026-12-10）
 
 ### 图像生成系列

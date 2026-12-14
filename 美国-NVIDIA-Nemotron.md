@@ -45,7 +45,10 @@
 | Llama Nemotron Nano VLM | 2025年6月3日（HF权重上传日） | 👁️📝 视觉+文本 | 未公开 | 未公开 | 视觉语言模型 |
 | Nemotron Nano 12B V2 VL | 2026年 | 👁️📝 视觉+文本 | 12B | 128K | 视觉语言模型 |
 | Nemotron Nano 9B V2 | 2026年 | 📝 纯文本 | 9B | 128K | 轻量文本模型 |
-| Llama Nemotron RAG | 2026年1月（官方未公布精确日） | 📝 纯文本 | 未公开 | 未公开 | RAG检索增强模型 |
+| Llama Nemotron Embed VL 1B v2（llama-nemotron-embed-vl-1b-v2） | 2026年2月10日（build.nvidia.com Release Date；HF 权重 2025-12-18） | 📝 多模态向量 | 1B | — | RAG 多模态（图文）嵌入 |
+| Llama Nemotron Rerank VL 1B v2（llama-nemotron-rerank-vl-1b-v2） | 2026年3月13日（build.nvidia.com Release Date；HF 权重 2025-12-18） | 📝 多模态重排序 | 1B | — | RAG 多模态（图文）重排序 |
+| Llama Nemotron Embed 1B v2（llama-nemotron-embed-1b-v2） | 2026年2月27日（build.nvidia.com Release Date） | 📝 文本向量 | 1B | — | RAG 文本嵌入 |
+| Llama Nemotron Rerank 1B v2（llama-nemotron-rerank-1b-v2） | 2026年2月27日（build.nvidia.com Release Date） | 📝 文本重排序 | 1B | — | RAG 文本重排序 |
 | Llama-Embed-Nemotron-8B | 2025年10月7日（HF权重上传日） | 📝 嵌入模型 | 8B | — | 多语言MTEB排行榜第一 |
 
 ### OpenReasoning-Nemotron 系列

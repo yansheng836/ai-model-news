@@ -22,7 +22,7 @@
 >
 > **状态与退役变更**：
 > - **智谱AI**：GLM-5.4 模型 API 于 12月2日正式上线（8 元/28 元每百万 tokens）；**蚂蚁集团**：Ling 3.2 Flash 开源权重于 12月7日上传 HuggingFace（MIT）；**Kimi**：OpenRouter `kimi-pro-latest` 为家族别名，非新模型
-> - **腾讯混元**：TokenHub 新收录 Hy-MT3-Pro/Plus/Lite、Hy ASR 3.0、Hy-World-2.1、Hy SimulMT（官方未公布发布日期，仅记入厂商文件）；Hy4 preview 已于 12月7日下线
+> - **腾讯混元**：TokenHub 新收录 Hy-MT3-Pro/Plus/Lite（2026年11月25日，Hy-MT2 底层升级更名）、Hy ASR 3.0、Hy-World-2.1、Hy SimulMT（后者几项官方未公布发布日期，仅记入厂商文件）；Hy4 preview 已于 12月7日下线
 > - **百度千帆**：12月3日登记 GLM-5.2/5.1、Qwen3.5-397B-A17B/122B-A10B/27B/35B-A3B 将于 12月31日退役；DeepSeek-V4-Flash-0731 已于 12月4日退役
 > - **字节豆包**：Seed-Evolving 11月升级；`doubao-seed-2-0-pro-260215` EOS 更正为 2027-01-22
 >
@@ -35,7 +35,7 @@
 > - **蚂蚁集团**：LingSante 3.1 Air VL（11月26日，百灵医疗视觉语言模型，124B/5.5B 激活，131K，$0.06/$0.18）
 > - **Google**：Genie 4（11月19日，Gemini API 交互式实时世界模型，720p 24fps，原生音频，SynthID 水印）
 > - **Anthropic**：Claude Mythos 5.2（Fable 5.2 安全验证版，仅限验证计划组织使用，规格定价同 Fable 5.2；发版日期官方未单列，待确认）
-> - **腾讯混元**：Hy-MT3-Pro（翻译系列升级，8K，定价不变）、HY-3D-3.6（3D 生成最新版）（两者发布日期官方未公开）
+> - **腾讯混元**：Hy-MT3-Pro（2026年11月25日，翻译系列升级，8K，定价不变）、HY-3D-3.6（2026年11月27日，3D 生成最新版）
 >
 > **校验结果**：OpenAI、Meta、xAI、NVIDIA、DeepSeek、月之暗面、MiniMax、字节豆包、华为盘古、科大讯飞、百川、小红书、零一万物、美团、阶跃星辰、快手、Mistral 经复核无新模型；小米 `mimo-v2.6-flash-mopd` 经核实为既有 MOPD 检查点的 API 重新托管，非新发布。
 >
@@ -78,7 +78,9 @@
 >
 > **本次日期精确化（2026-11-05，三轮）**：对时间线中未精确到日的条目分三轮核实。第一轮覆盖 2025–2026 年 251 条（151 条确认到日）；第二轮覆盖剩余 198 条（100 条确认到日）；第三轮覆盖剩余 101 条（54 条确认到日）。合计 550 条中 305 条补出具体日期，部分来源为 OpenRouter 上架日、HuggingFace 权重上传日、arXiv 提交日或媒体报道，已在厂商文件中注明；时间线当前 673 条中 627 条精确到日，其余 46 条官方未公布精确日，已标注「（官方未公布精确日）」。第三轮同时更正若干既有错误：Veo 3.1（2026年5月→2025年10月15日）、Gemini Computer Use（2025年12月→2025年10月7日）、Claude Mythos Preview（2025年→2026年4月7日）、Mistral Small/Medium（2024年1月→2023年12月11日）、Baichuan2-192K（2024年1月→2023年10月30日）、SenseNova 5.0（2023年8月→2024年4月23日）、混元 Turbo S（2025年3月→2025年2月27日）；并据官方序列更正华为版本号（未发布盘古4.0，实际为 1.0→2.0→3.0→5.0→5.5）。
 >
-> **待核对**：腾讯部分历史模型（HY-3D-3.1、Hunyuan-Video 2.0、Hunyuan-turbos-vision、Hunyuan-embedding、Hunyuan-Video、混元-MoE、混元升级版、Hunyuan-lite）、科大讯飞多项（星火V5.0 系列、星火Pro-128K、讯飞星火Lite、科技文献大模型）、智谱 2024 年免费/衍生模型（GLM-4V-Flash、CogView-3-Flash、CogVideoX-Flash、Embedding-3、Rerank、GLM-4-Plus、GLM-4-Long、GLM-4-AirX 等）、MiniMax 早期 abab 系列与 Hailuo AI、字节豆包音频类模型、NVIDIA Llama Nemotron RAG 等仍无法确认官方精确发布日期，保留原粒度。
+> **本次日期精确化（2026-12-14）**：对时间线中剩余的 48 条「官方未公布精确日 / 待确认」条目逐条复核官方来源（腾讯云产品动态、火山方舟版本动态、字节 Seed 官方博客、讯飞与百度官方发版说明、build.nvidia.com、mimo.xiaomi.com、docs.cloud.google.com 等）：**23 条补出日期**（其中 14 条纠正了原有错误或矛盾的年份/月份；NVIDIA 的笼统「Llama Nemotron RAG」条目拆分为 4 个具体模型），**剩余 25 条仍无官方精确日期**（另有 Claude Mythos 5.2 发布日期待确认）。腾讯 HY-3D-3.1（2026-01-16）、HY-3D-3.6（2026-11-27）、Hy-MT3 系列（2026-11-25）、Hunyuan-lite（2024-04-25）、Hunyuan-Video（2024-12-03，原记 2025年6月）、混元-MoE（2024-09-05，原记 7 月）、混元升级版（2024-04-22）、Hunyuan-turbos-vision（2025-04-07）；字节 Seed-Evolving（2026-06-23）、音频生成 1.0（2026-07-20）、实时语音交互（2025-01-20，原记 2026年）、Doubao-pro 1.5（2025-01-22，原记 2024年12月）；讯飞星火 Pro-128K（2024-07-18）、星火深度推理模型/星火X1（2025-01-15）、星火深度推理X2（2026-02-11，原记 2025年）、科技文献大模型 1.0/2.0（2023-10-24 / 2024-10-24）、讯飞星火Lite（2024-05-22 免费开放）；百度深度搜索（2025-02-13，原记 3月）；小米 MiMo-V2-Omni（2026-03-18，原记 2025年10月）；Google Gemini 3.5 Live Translate（2026年8月，原记 2026年5月）；NVIDIA Llama Nemotron RAG 由笼统系列条目拆为 4 个具体模型并补日期（2026-02-10 / 03-13 / 02-27）；月之暗面 Kimi k1 系列（2024-12-16，原记 2024年11月实为 k0-math 的月份）、Kimi k1.5（2025-01-20，原记 1月19日为仓库创建时间）。同时修正智谱 GLM-Realtime 与文件内不一致的 2026年3月说法（官方发版记录无该条目，保留 2025 年粒度）。
+>
+> **待核对（复核后仍无法确认）**：腾讯（Hunyuan-Video 2.0 官方文档仅见 `hy-video-1.5`、无 2.0 命名；Hunyuan-embedding 官方仅见 2024年1月5日上线记录）、科大讯飞（星火V5.0 系列存在年份矛盾，投资者记录显示截至 2026 年年中仍未发布）、智谱（GLM-Realtime 官方发版记录无该条目，仅 SDK 首次提交 2025-01-26 可佐证；GLM-4.7-FlashX 无单独发版条目；2024 年免费/衍生模型：GLM-4V-Flash、CogView-3-Flash、CogVideoX-Flash、Embedding-3、Rerank、GLM-4-Plus/V-Plus/Long/AirX、CogView-3/4）、Anthropic（Claude Mythos 5.2 官方未单列发版日期）、MiniMax（早期 abab 1/2/3/5.5 与 Hailuo AI，官方发版记录仅从 2025-01-15 起；image-01-live 无官方发布条目，仅知在 Image-01 之后）、字节豆包（Doubao-pro 2.0 官方无此模型名，疑为「豆包大模型 1.6」之误）。以上保留原粒度并已加注说明。
 >
 > **经官方渠道确认的退役/下线通知**：
 > - **月之暗面**：K2 系列（K2.6 / K2.7 Code 等）自 **2026年10月31日** 起不再向新注册用户提供，计划 **2026年12月底前** 全部退役，迁移至 K3.1 Pro
@@ -231,8 +233,10 @@
 | 中国 | 阶跃星辰 | Step | Step 5（step-5）🆕 | 🌐🧠💻 多模态+推理+代码 | 600B MoE/27B激活 | 1M（64K输出） | 2026年11月30日 |
 | 美国 | NVIDIA | Nemotron | Nemotron 3.5 Rerank-1B 🆕 | 📝 重排序（多语言+多模态） | 1.55B | 32K | 2026年11月30日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seed-Audio-1.5（doubao-seed-audio-1-5-261128）🆕 | 🎤 音频生成 | 未公开 | 未公开 | 2026年11月28日 |
+| 中国 | 腾讯 | 混元 | HY-3D-3.6（hy-3d-3.6）🆕 | 🧊 3D生成 | — | — | 2026年11月27日（TokenHub 产品动态） |
 | 中国 | 蚂蚁集团 | LingSante | LingSante 3.1 Air VL（inclusionai/lingsante-3.1-air-vl）🆕 | 👁️🌐🧠 医学视觉语言+推理 MoE | 124B（5.5B 激活） | 131K | 2026年11月26日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-RoboRSI-27B（sensenova/SenseNova-RoboRSI-27B）🆕 | 👁️🧠 视觉理解+具身推理 | 27B（基于Qwen3.8-27B） | 未公开 | 2026年11月25日 |
+| 中国 | 腾讯 | 混元 | Hy-MT3-Pro（hy-mt3-pro）🆕 | 📝 翻译 | 未公开 | 8K（4K输入/4K输出） | 2026年11月25日（TokenHub 产品动态：Hy-MT2 更名 Hy-MT3） |
 | 中国 | 商汤科技 | 日日新 | SenseNova-U1.6-8B-MoT（sensenova/SenseNova-U1.6-8B-MoT）🆕 | 🌐🖼️ 多模态+图像生成/编辑/自修正 | 18B MoE | 未公开 | 2026年11月24日 |
 | 中国 | 智谱AI | GLM | GLM-5.4 🆕 | 🌐🧠💻 多模态+推理+代码 | 750B级 | 1M（128K输出） | 2026年11月23日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen-Audio-3.1-Live（qwen-audio-3.1-live）🆕 | 🎤 语音 | 未公开 | — | 2026年11月23日 |
@@ -348,6 +352,7 @@
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3.8-Flash-Next（Qwen/Qwen3.8-Flash-Next）🆕 | 👁️🌐 视觉+多模态（Qwen4架构预览） | 未公开 | 未公开 | 2026年8月24日（HF开源） |
 | 中国 | 阿里巴巴 | 通义千问 | Wan3.0-Video-Prime 🆕 | 🎬 文生视频 | — | — | 2026年8月20日 |
 | 中国 | 智谱AI | GLM | GLM-5.3 🆕 | 🧠💻 推理+代码 | 未公开 | 1M | 2026年8月18日 |
+| 美国 | Google | Gemini | Gemini 3.5 Live Translate（Preview） | 🎤 | 未公开 | 未公开 | 2026年8月（官方模型页 Version 元数据） |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3.8-27B 🆕 | 👁️🌐 视觉+多模态 | 27B | 262K | 2026年8月14日 |
 | 美国 | Google | Gemini | Gemini 3.7 Flash 🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+代理 | 未公开（厂商未公开） | 1M | 2026年8月14日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3.8-2.4T-A95B 🆕 | 🌐🧠💻 多模态+推理+代码 | 2.4T MoE/95B激活 | 1M | 2026年8月13日 |
@@ -376,6 +381,7 @@
 | 美国 | Google | Gemini | Gemini 3.6 Flash 🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 1M | 2026年7月21日 |
 | 美国 | Google | Gemini | Gemini 3.5 Flash Lite 🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 1M | 2026年7月21日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen 3.7 Flash 🆕 | 👁️🌐 视觉理解+多模态 | 未公开 | 1M | 2026年7月21日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-音频生成-1.0（doubao-seed-audio-1-0） | 🎤 | — | — | 2026年7月20日（Seed 官方博客） |
 | 法国 | Mistral AI | OCR | OCR 4.1（v4.1）🆕 | 👁️ 文档OCR | 未公开 | 未公开 | 2026年7月16日 |
 | 中国 | MiniMax | music | MiniMax-Music3 🆕 | 🎵 音乐生成 | 2B | — | 2026年7月16日 |
 | 中国 | 月之暗面 | Kimi | Kimi K3 🆕 | 🌐🧠💻 多模态+推理+代码 | 2.8T（开源权重） | 1M | 2026年7月16日 |
@@ -397,11 +403,11 @@
 | 中国 | 字节跳动 | 豆包 | Doubao-Seed-2.1-turbo（doubao-seed-2-1-turbo-260628） | 🌐🧠💻 多模态+推理+代码 | 未公开 | 未公开 | 2026年6月28日（模型ID后缀260628） |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seed-Character | 📝 | 未公开 | 未公开 | 2026年6月28日 |
 | 法国 | Mistral AI | OCR | OCR 4 | 👁️ | — | — | 2026年6月23日（⚠️ 2026年9月30日已退役，替代为OCR 4.1） |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seed-Evolving | 🧠💻 | 未公开 | 1M | 2026年6月23日（火山方舟版本动态「全新 Seed 模型首发」） |
 | 中国 | 智谱AI | GLM | GLM-5.2 | 📝 | 未公开 | 1M（128K输出） | 2026年6月16日 |
 | 中国 | 月之暗面 | Kimi | Kimi K2.7 Code HighSpeed | 💻🧠 | 未公开 | 256K | 2026年6月16日 |
 | 中国 | 月之暗面 | Kimi | Kimi K2.7 Code | 💻🧠 | 未公开 | 256K | 2026年6月16日 |
 | 美国 | xAI | Grok | grok-imagine-video-1.5 | 🎬 | — | — | 2026年6月16日 |
-| 中国 | 字节跳动 | 豆包 | Doubao-Seed-Evolving | 🧠💻 | 未公开 | 未公开 | 2026年6月首发（官方未公布精确日） |
 | 中国 | 商汤科技 | 日日新 | SenseNova-U1-8B-MoT-Interleaved | 🌐 | 18B MoE | 未公开 | 2026年6月10日 |
 | 美国 | Anthropic | Claude | Claude Fable 5（claude-fable-5） | 🌐🖥️ | 未公开 | 1M | 2026年6月9日（⚠️ 6月12日曾短暂暂停，已恢复） |
 | 美国 | Anthropic | Claude | Claude Mythos 5（claude-mythos-5） | 🌐🖥️ | 未公开 | 1M | 2026年6月9日（⚠️ 6月12日曾短暂暂停，已恢复） |
@@ -425,7 +431,6 @@
 | 美国 | Google | Gemini | Antigravity Agent（Preview） | 🧠💻🌐 | 未公开 | 未公开 | 2026年5月19日 |
 | 美国 | NVIDIA | Nemotron | Nemotron 3.5 ASR | 🎤 | 未公开 | 未公开 | 2026年5月15日（HF权重上传日） |
 | 美国 | xAI | Grok | 旧版Grok模型 | 📝 | — | — | 🔄 2026年5月15日退役 |
-| 美国 | Google | Gemini | Gemini 3.5 Live Translate（Preview） | 🎤 | 未公开 | 未公开 | 2026年5月（官方未公布精确日） |
 | 中国 | 腾讯 | 混元 | Hy-MT2-30B-A3B | 📝 翻译 | 30B MoE/3B激活 | 4K | 2026年5月14日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-U1-A3B-MoT | 🌐 | 39B MoE | 未公开 | 2026年5月10日 |
 | 中国 | 百度 | 文心一言 | ERNIE 5.1 | 📝 | 未公开 | 32K/128K | 2026年5月9日 |
@@ -493,12 +498,13 @@
 | 美国 | NVIDIA | Nemotron | Diffusion Language Models | 📝 | 未公开 | 未公开 | 2026年3月18日（HF权重上传日，Nemotron-Labs-Diffusion-8B） |
 | 中国 | MiniMax | M系列 | MiniMax-M2.7 | 📝 | 未公开 | 未公开 | 2026年3月18日 |
 | 中国 | MiniMax | M系列 | MiniMax-M2.7-highspeed | 📝 | 未公开 | 未公开 | 2026年3月18日 |
+| 中国 | 小米 | MiMo | MiMo-V2-Omni | 🌐 | 未公开 | 未公开 | 2026年3月18日（小米 MiMo 官网博客） |
 | 美国 | OpenAI | GPT | GPT-5.4 mini（gpt-5.4-mini） | 🌐🧠🖥️ | 未公开 | 400K | 2026年3月17日 |
 | 美国 | OpenAI | GPT | GPT-5.4 nano | 🌐 | 未公开 | 未公开 | 2026年3月17日 |
 | 法国 | Mistral AI | Mistral | Mistral Small 4 | 📝🧠💻 | 未公开 | 未公开 | 2026年3月16日（OpenRouter上架日） |
 | 法国 | Mistral AI | Leanstral | Leanstral | 📝 | 未公开 | 未公开 | 2026年3月16日（⚠️ 2026年6月30日已退役） |
 | 中国 | 智谱AI | GLM | GLM-5-Turbo | 📝 | 未公开 | 262K（128K输出） | 2026年3月15日 |
-| 中国 | 智谱AI | GLM | GLM-Realtime | 🌐🎤 | — | — | 2026年3月（官方未公布精确日） |
+| 美国 | NVIDIA | Nemotron | Llama Nemotron Rerank VL 1B v2（llama-nemotron-rerank-vl-1b-v2） | 📝 多模态重排序（RAG） | 1B | — | 2026年3月13日（build.nvidia.com Release Date；HF 权重 2025-12-18） |
 | 法国 | Mistral AI | Mistral | Mistral Moderation 2 | 📝 | 未公开 | 128K | 2026年3月12日 |
 | 美国 | Google | Gemini | Gemini Embedding 2 | 📝 | — | — | 2026年3月10日 |
 | 美国 | NVIDIA | Nemotron | Cosmos 3 | 🌐🤖 | 未公开 | 未公开 | 2026年3月10日（HF权重上传日） |
@@ -509,6 +515,8 @@
 | 美国 | OpenAI | GPT | GPT-5.4（gpt-5.4） | 🌐🧠🖥️ | 未公开 | 1050K | 2026年3月5日 |
 | 中国 | 阿里巴巴 | 通义千问 | Fun-ASR-Realtime | 🎤 | 未公开 | — | 2026年3月5日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3.5-2B | 📝 纯文本 | 2B | 262K | 2026年2月28日（HF权重上传日） |
+| 美国 | NVIDIA | Nemotron | Llama Nemotron Embed 1B v2（llama-nemotron-embed-1b-v2） | 📝 文本向量（RAG） | 1B | — | 2026年2月27日（build.nvidia.com Release Date） |
+| 美国 | NVIDIA | Nemotron | Llama Nemotron Rerank 1B v2（llama-nemotron-rerank-1b-v2） | 📝 文本重排序（RAG） | 1B | — | 2026年2月27日（build.nvidia.com Release Date） |
 | 美国 | NVIDIA | Nemotron | Isaac GR00T N1.7 | 🤖 | 未公开 | 未公开 | 2026年2月25日（HF权重上传日） |
 | 中国 | 商汤科技 | 日日新 | ConsistCompose-BAGEL-7B-MoT | 🌐 | 15B MoE | 未公开 | 2026年2月25日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3.5-122b-a10b | 📝 | 122B MoE/10B激活 | 262K | 2026年2月25日 |
@@ -524,7 +532,9 @@
 | 中国 | 智谱AI | GLM | GLM-5 | 📝 | 未公开 | 200K（128K输出） | 2026年2月12日 |
 | 中国 | 蚂蚁集团 | Ling | Ling-2.5-1T 🆕 | 📝🧠💻 文本+推理+代码MoE | 1T MoE/63B激活 | 256K→1M | 2026年2月11日 |
 | 中国 | 腾讯 | 混元 | HY-Vision-2.0-instruct | 👁️📝 | 406B MoE/32B激活 | 28K输入/16K输出 | 2026年2月11日 |
+| 中国 | 科大讯飞 | 星火 | 星火深度推理X2 | 🧠 | 未公开 | 未公开 | 2026年2月11日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen3-TTS | 🎤 | — | — | 2026年2月10日 |
+| 美国 | NVIDIA | Nemotron | Llama Nemotron Embed VL 1B v2（llama-nemotron-embed-vl-1b-v2） | 📝 多模态向量（RAG） | 1B | — | 2026年2月10日（build.nvidia.com Release Date；HF 权重 2025-12-18） |
 | 中国 | 百川智能 | Baichuan | Baichuan-M3-235B | 📝 | 235B | 32K | 2026年2月9日 |
 | 法国 | Mistral AI | Voxtral | Voxtral Mini Transcribe 2 | 🎤 | 未公开 | 未公开 | 2026年2月4日 |
 | 法国 | Mistral AI | Voxtral | Voxtral Mini Transcribe Realtime | 🎤 | 未公开 | 未公开 | 2026年2月4日 |
@@ -545,25 +555,18 @@
 | 中国 | 智谱AI | GLM | GLM-4.7-Flash | 📝 | 未公开 | 200K（128K输出） | 2026年1月19日 |
 | 美国 | OpenAI | GPT | GPT-Audio / GPT-Audio-mini | 🎤 | — | 128K | 2026年1月19日 |
 | 美国 | NVIDIA | Nemotron | Earth-2 | 🌐 | 未公开 | 未公开 | 2026年1月16日（HF权重上传日） |
-| 美国 | NVIDIA | Nemotron | Llama Nemotron RAG | 📝 | 未公开 | 未公开 | 2026年1月（官方未公布精确日） |
+| 中国 | 腾讯 | 混元 | HY-3D-3.1 🆕 | 🧊 3D生成 | — | — | 2026年1月16日（混元生3D 产品动态） |
 | 中国 | 智谱AI | GLM | GLM-4.7-FlashX | 📝 | 未公开 | 200K（128K输出） | 2026年1月（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-Image | 🖼️ | — | — | 2026年1月14日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-SI-1.3-InternVL3-8B | 👁️📝 视觉+文本 | 8B | 未公开 | 2026年1月8日 |
-| 中国 | 腾讯 | 混元 | Hy-MT3-Pro（hy-mt3-pro）🆕 | 📝 翻译 | 未公开 | 8K（4K输入/4K输出） | 2026年（待确认） |
-| 中国 | 腾讯 | 混元 | HY-3D-3.6（hy-3d-3.6）🆕 | 🧊 3D生成 | — | — | 2026年（待确认） |
-| 中国 | 腾讯 | 混元 | HY-3D-3.1 🆕 | 🧊 3D生成 | — | — | 2026年（官方未公布精确日） |
-| 中国 | 字节跳动 | 豆包 | Doubao-音频生成-1.0 | 🎤 | — | — | 2026年（官方未公布精确日） |
-| 中国 | 字节跳动 | 豆包 | Doubao-实时语音交互 | 🎤 | — | — | 2026年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-4.7 | 📝 | 未公开 | 200K（128K输出） | 2025年12月22日 |
 | 中国 | MiniMax | M系列 | MiniMax-M2.1 / M2.1-highspeed | 📝 | 未公开 | 未公开 | 2025年12月22日 |
 | 法国 | Mistral AI | OCR | OCR 3 | 👁️ | 未公开 | 未公开 | 2025年12月18日 |
 | 美国 | Google | Gemini | Gemini 3 Flash（Preview） | 🌐🧠 | 未公开 | 未公开 | 2025年12月17日（OpenRouter上架日） |
 | 中国 | 腾讯 | 混元 | Tencent HY Vision 1.5 Instruct | 👁️📝 | 未公开 | 未公开 | 2025年12月17日（腾讯云官方） |
 | 中国 | 阿里巴巴 | 万相 | Wan2.6-T2I | 🖼️ | — | — | 2025年12月15日 |
-| 中国 | 科大讯飞 | 星火 | 星火V5.0 | 🌐🧠💻 | 未公开 | 未公开 | 2025年12月（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 星火深度推理模型 | 🧠 | 未公开 | 未公开 | 2025年12月（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 科技文献大模型 | 📝 | 未公开 | 未公开 | 2025年12月（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 星火大模型V5.0 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 未公开 | 2025年12月（官方未公布精确日） |
+| 中国 | 科大讯飞 | 星火 | 星火V5.0 | 🌐🧠💻 | 未公开 | 未公开 | 2025年12月（官方未公布精确日；待核：投资者记录显示 V5.0 截至次年年中仍未发布） |
+| 中国 | 科大讯飞 | 星火 | 星火大模型V5.0 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 未公开 | 2025年12月（官方未公布精确日；待核：投资者记录显示 V5.0 截至次年年中仍未发布） |
 | 美国 | NVIDIA | Nemotron | Cosmos Policy | 🤖 | 未公开 | 未公开 | 2025年12月14日（HF权重上传日） |
 | 美国 | NVIDIA | Nemotron | Nemotron 3 Nano（30B/3B） | 📝🧠 | 30B MoE/3B激活 | 1M | 2025年12月14日（OpenRouter上架日） |
 | 美国 | NVIDIA | Nemotron | Cosmos Reason 2 | 🧠🤖 | 未公开 | 未公开 | 2025年12月12日（HF权重上传日） |
@@ -603,8 +606,6 @@
 | 中国 | 阿里巴巴 | 通义千问 | qwen3-vl-32b-instruct / 30b-a3b / 8b | 👁️📝 | 32B/30B MoE/8B | 262K/256K | 2025年10月21日 |
 | 中国 | DeepSeek | DeepSeek | DeepSeek-OCR | 👁️📝 | 3B | — | 2025年10月17日 |
 | 美国 | Google | Veo | Veo 3.1（Preview） | 🎬 | — | — | 2025年10月15日 |
-| 中国 | 小米 | MiMo | MiMo-V2-Omni | 🌐 | 未公开 | 未公开 | 2025年10月（官方未公布精确日） |
-| 中国 | 腾讯 | 混元 | Hunyuan-turbos-vision | 👁️📝 视觉+文本 | 未公开 | 未公开 | 2025年10月（官方未公布精确日） |
 | 美国 | OpenAI | GPT Image | GPT Image 2 | 🖼️ | — | — | 2025年10月14日 |
 | 美国 | OpenAI | GPT | GPT-5-codex / GPT-5-image / GPT-5-image-mini | 🌐🧠🖥️ | 未公开 | 400K | 2025年10月14日 |
 | 中国 | 腾讯 | 混元 | Hunyuan-translation | 📝 纯文本（翻译） | 未公开 | 未公开 | 2025年10月14日（腾讯云官方） |
@@ -678,8 +679,7 @@
 | 中国 | 智谱AI | GLM | Vidu Q1 | 🎬 | — | — | 2025年6月18日 |
 | 中国 | 月之暗面 | Kimi | Kimi-Dev | 💻 | 72B | 未公开 | 2025年6月16日 |
 | 中国 | MiniMax | M系列 | MiniMax-M1 | 📝 | 未公开 | 未公开 | 2025年6月16日 |
-| 中国 | 字节跳动 | 豆包 | Doubao-pro 2.0 | 📝 纯文本 | 未公开 | 128K | 2025年6月（官方未公布精确日） |
-| 中国 | 腾讯 | 混元 | Hunyuan-Video | 🎬 | — | — | 2025年6月（官方未公布精确日） |
+| 中国 | 字节跳动 | 豆包 | Doubao-pro 2.0 | 📝 纯文本 | 未公开 | 128K | 2025年6月（⚠️ 官方模型列表无此名称，疑为「豆包大模型 1.6」之误，待核对） |
 | 中国 | 字节跳动 | 豆包 | Seedance 1.0 | 🎬 | — | — | 2025年6月11日（官方发布） |
 | 美国 | OpenAI | o系列 | o3-pro | 🧠 | 未公开 | 200K | 2025年6月10日 |
 | 中国 | 腾讯 | 混元 | Hunyuan-translation-lite | 📝 | 未公开 | 未公开 | 2025年6月6日（腾讯云官方） |
@@ -737,6 +737,7 @@
 | 中国 | 智谱AI | GLM | GLM-Z1 | 🧠 | 未公开 | 128K | 2025年4月14日 |
 | 中国 | 月之暗面 | Kimi | Kimi-VL-A3B-Instruct | 👁️📝 | 16B MoE/3B激活 | 128K | 2025年4月9日 |
 | 中国 | 月之暗面 | Kimi | Kimi-VL-A3B-Thinking | 👁️🧠 | 16B MoE/3B激活 | 128K | 2025年4月9日 |
+| 中国 | 腾讯 | 混元 | Hunyuan-turbos-vision | 👁️📝 视觉+文本 | 未公开 | 未公开 | 2025年4月7日（腾讯云产品动态） |
 | 中国 | 百川智能 | Baichuan | BaichuanMed-OCR-7B/72B | 👁️📝 | 8B/73B | 未公开 | 2025年4月7日 |
 | 美国 | Meta | Llama | Llama 4 Maverick（17B/400B MoE） | 🌐 | 400B/17B激活 | 1M | 2025年4月5日 |
 | 美国 | Meta | Llama | Llama 4 Scout（17B/109B MoE） | 🌐 | 109B/17B激活 | 10M | 2025年4月5日 |
@@ -746,7 +747,6 @@
 | 美国 | OpenAI | GPT-4o | GPT-4o Transcribe / mini Transcribe | 🎤 | — | — | 2025年3月20日 |
 | 美国 | OpenAI | o系列 | o1-pro | 🧠 | 未公开 | 200K | 2025年3月19日 |
 | 法国 | Mistral AI | Mistral | Mistral Small 3.1 | 📝 | 未公开 | 未公开 | 2025年3月17日（OpenRouter上架日） |
-| 中国 | 百度 | 文心一言 | 深度搜索（Deep Search） | 📝 | — | — | 2025年3月（官方未公布精确日） |
 | 美国 | OpenAI | GPT | GPT-4o search preview / mini | 🌐 | 未公开 | 128K | 2025年3月11日 |
 | 法国 | Mistral AI | OCR | OCR | 👁️ | — | — | 2025年3月6日 |
 | 中国 | 腾讯 | 混元 | 混元 Turbo S | 📝 | 560B MoE | 128K | 2025年2月27日 |
@@ -754,6 +754,7 @@
 | 中国 | 百川智能 | Baichuan | Baichuan-Audio-Base | 🎤 | 10B | — | 2025年2月24日 |
 | 美国 | Anthropic | Claude | Claude 3.7 Sonnet（claude-3-7-sonnet-20250219） | 🌐🖥️ | 未公开 | 200K | 2025年2月19日 |
 | 美国 | xAI | Grok | Grok-3 | 🧠🌐 | 未公开 | 128K | 2025年2月17日 |
+| 中国 | 百度 | 文心一言 | 深度搜索（Deep Search） | 📝 | — | — | 2025年2月13日（文心一言 V3.4.0 发版说明） |
 | 美国 | Google | Gemini | Gemini 2.0 Pro | 🌐 | 未公开 | 2M | 2025年2月5日 |
 | 美国 | Google | Gemini | Gemini 2.0 Flash（GA） | 🌐 | 未公开 | 1M | 2025年2月5日 |
 | 美国 | OpenAI | o系列 | o3-mini（o3-mini-2025-01-31） | 🧠💻 | 未公开 | 200K | 2025年1月31日 |
@@ -766,27 +767,31 @@
 | 中国 | 百川智能 | Baichuan | Baichuan-Omni-1.5 | 🌐🎤 | 7B | 未公开 | 2025年1月23日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-1.5-pro | 📝 | 未公开 | 128K | 2025年1月22日（官方发布） |
 | 中国 | 字节跳动 | 豆包 | Doubao-1.5-lite | 📝 | 未公开 | 128K | 2025年1月22日（官方发布） |
+| 中国 | 字节跳动 | 豆包 | Doubao-pro 1.5 | 📝 纯文本 | 未公开 | 128K | 2025年1月22日（官方发布，即 Doubao-1.5-pro） |
+| 中国 | 字节跳动 | 豆包 | Doubao-实时语音交互（doubao-realtime） | 🎤 | — | — | 2025年1月20日（Seed 官方博客） |
 | 中国 | DeepSeek | DeepSeek | R1 | 🧠 | 671B MoE/37B激活 | 160K | 2025年1月20日 |
 | 中国 | DeepSeek | DeepSeek | deepseek-reasoner | 🧠 | — | — | 🔄 2025年1月20日（随 DeepSeek-R1 上线）（⚠️ **2026年7月24日已弃用，迁移至 deepseek-v4-flash 思考模式**） |
-| 中国 | 月之暗面 | Kimi | k1.5 | 🧠 | 未公开 | 200万字 | 2025年1月19日 |
+| 中国 | 月之暗面 | Kimi | k1.5 | 🧠 | 未公开 | 200万字 | 2025年1月20日（官方研究博客；原记 1月19日为 GitHub 仓库创建时间） |
+| 中国 | 科大讯飞 | 星火 | 星火深度推理模型（星火X1） | 🧠 | 未公开 | 未公开 | 2025年1月15日 |
 | 中国 | MiniMax | MiniMax-01 | MiniMax-01（456B MoE） | 📝 | 456B MoE/45.9B激活 | 4M | 2025年1月15日 |
-| 中国 | 科大讯飞 | 星火 | 星火深度推理X2 | 🧠 | 未公开 | 未公开 | 2025年（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 科技文献大模型（kjwx） | 📝 | 未公开 | 未公开 | 2025年（官方未公布精确日） |
+| 中国 | 智谱AI | GLM | GLM-Realtime | 🌐🎤 | — | — | 2025年（官方未公布精确日，官方发版记录无该条目；官方 Realtime SDK 首次提交 2025-01-26，佐证功能此前已上线） |
+| 中国 | MiniMax | image | image-01-live | 🖼️ | — | — | 2025年（官方未公布精确日；Image-01 之后推出，官方发版记录无该条目；原记 2024年无依据） |
 | 中国 | DeepSeek | DeepSeek | V3（671B/37B MoE） | 📝 | 671B MoE/37B激活 | 128K | 2024年12月26日 |
 | 中国 | DeepSeek | DeepSeek | deepseek-chat | 📝 | — | — | 2024年12月26日（API别名，指向 DeepSeek-V3）（⚠️ **2026年7月24日已弃用，迁移至 deepseek-v4-flash 非思考模式**） |
 | 中国 | 阿里巴巴 | 通义千问 | QVQ-72B | 👁️🧠 | 72B | 128K | 2024年12月24日 |
 | 美国 | OpenAI | o系列 | o1（o1-2024-12-17） | 🧠 | 未公开 | 200K | 2024年12月17日 |
-| 中国 | 字节跳动 | 豆包 | Doubao-pro 1.5 | 📝 纯文本 | 未公开 | 128K | 2024年12月（官方未公布精确日） |
+| 中国 | 月之暗面 | Kimi | Kimi k1 系列（视觉思考模型） | 🧠👁️ 推理+视觉 | 未公开 | 未公开 | 2024年12月16日（官方公众号通稿；原记 2024年11月为 k0-math 的月份） |
 | 美国 | Google | Gemini | Gemini 2.0 Flash（实验版） | 🌐 | 未公开 | 1M | 2024年12月11日 |
 | 美国 | OpenAI | Sora | Sora | 🎬 | — | — | 2024年12月9日 |
 | 美国 | Meta | Llama | Llama 3.3（70B） | 📝 | 70B | 128K | 2024年12月6日 |
+| 中国 | 腾讯 | 混元 | Hunyuan-Video | 🎬 | — | — | 2024年12月3日（开源发布，GitHub 仓库 2024-11-28 创建） |
 | 中国 | 阿里巴巴 | 通义千问 | QwQ-32B | 🧠 | 32B | 128K | 2024年11月28日 |
 | 中国 | DeepSeek | DeepSeek | R1-Lite | 🧠 | 未公开 | 128K | 2024年11月20日 |
-| 中国 | 月之暗面 | Kimi | Kimi k1系列 | 🧠 推理 | 未公开 | 未公开 | 2024年11月（官方未公布精确日） |
 | 法国 | Mistral AI | Pixtral | Pixtral Large（124B） | 👁️📝 | 124B | 128K | 2024年11月14日（HF权重上传日） |
 | 法国 | Mistral AI | Mistral | Mistral Large 2.1 | 📝 | 未公开 | 未公开 | 2024年11月14日（HF权重上传日） |
 | 中国 | 腾讯 | 混元 | Hunyuan-Large（389B MoE） | 📝 | 389B MoE/52B激活 | 256K | 2024年11月5日 |
 | 中国 | 百川智能 | Baichuan | Baichuan-4-Turbo | 📝 | 未公开 | 128K | 2024年10月31日 |
+| 中国 | 科大讯飞 | 星火 | 科技文献大模型（2.0） | 📝 | 未公开 | 未公开 | 2024年10月24日 |
 | 中国 | 智谱AI | GLM | GLM-4-Voice | 🎤 | — | — | 2024年10月24日 |
 | 中国 | 科大讯飞 | 星火 | V4.0 Ultra | 🌐🧠 | 未公开 | 32K | 2024年10月24日 |
 | 美国 | Anthropic | Claude | Claude 3.5 Haiku（claude-3-5-haiku-20241022） | 🌐 | 未公开 | 200K | 2024年10月22日 |
@@ -801,6 +806,7 @@
 | 中国 | 腾讯 | 混元 | 混元 Turbo | 📝 | 未公开 | 32K | 2024年9月5日 |
 | 中国 | DeepSeek | DeepSeek | V2.5 | 📝💻 | 236B MoE/21B激活 | 128K | 2024年9月5日（HF权重上传日） |
 | 中国 | 零一万物 | Yi | Yi-Coder（1.5B/9B） | 💻 代码 | 1.5B/9B | 128K | 2024年9月5日 |
+| 中国 | 腾讯 | 混元 | 混元-MoE | 📝 | MoE | 32K | 2024年9月5日（腾讯云产品动态：hunyuan-turbo） |
 | 中国 | MiniMax | video-01 | video-01 | 🎬 | — | — | 2024年8月31日 |
 | 中国 | MiniMax | Speech | Speech-01 | 🎤 | — | — | 2024年8月31日 |
 | 美国 | Google | Gemini | Gemini 1.5 Flash-8B | 🌐 | 8B | 1M | 2024年8月27日 |
@@ -811,8 +817,8 @@
 | 法国 | Mistral AI | Mistral | Mistral Large 2（123B） | 📝 | 123B | 128K | 2024年7月24日（HF权重上传日） |
 | 美国 | Meta | Llama | Llama 3.1（8B/70B/405B） | 📝 | 8B/70B/405B | 128K | 2024年7月23日 |
 | 美国 | OpenAI | GPT | GPT-4o mini | 🌐 | 未公开（推测8B） | 128K | 2024年7月18日 |
+| 中国 | 科大讯飞 | 星火 | 星火Pro-128K | 📝 | 未公开 | 131K | 2024年7月18日（官宣长上下文 API 开放） |
 | 法国 | Mistral AI | Mistral | Mistral Nemo 12B | 📝 | 12B | 未公开 | 2024年7月17日（HF权重上传日） |
-| 中国 | 腾讯 | 混元 | 混元-MoE | 📝 | MoE | 32K | 2024年7月（官方未公布精确日） |
 | 中国 | 商汤科技 | 日日新 | SenseNova 5.5（日日新5.5） | 🌐 | 未公开 | 未公开 | 2024年7月5日 |
 | 中国 | 智谱AI | GLM | CodeGeeX-4 | 💻 | 未公开 | 128K | 2024年7月3日 |
 | 中国 | 百度 | 文心一言 | 文心4.0 Turbo | 🌐 | 未公开 | 128K | 2024年6月28日（千帆更新记录明确首次发布） |
@@ -827,6 +833,7 @@
 | 中国 | 智谱AI | GLM | GLM-4V-9B | 👁️📝 视觉+文本 | 9B | 8K | 2024年6月5日 |
 | 法国 | Mistral AI | Codestral | Codestral（22B） | 💻📝 | 22B | 32K | 2024年5月29日（HF权重上传日） |
 | 中国 | 百川智能 | Baichuan | Baichuan 4 | 🌐 | 未公开 | 128K | 2024年5月22日 |
+| 中国 | 科大讯飞 | 星火 | 讯飞星火Lite | 📝 纯文本 | 未公开 | 未公开 | 2024年5月22日（Lite API 永久免费开放；上线日期未单列） |
 | 美国 | xAI | Grok | Grok-1.5 | 📝 | 未公开 | 128K | 2024年5月15日 |
 | 中国 | 字节跳动 | 豆包 | 豆包大模型系列（pro/lite/embedding/视觉） | 📝👁️ | 未公开 | 128K | 2024年5月15日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-pro | 📝 纯文本 | 未公开 | 128K | 2024年5月15日 |
@@ -835,7 +842,7 @@
 | 中国 | 字节跳动 | 豆包 | Doubao-视觉理解模型 | 👁️ 视觉理解 | 未公开 | 128K | 2024年5月15日 |
 | 中国 | DeepSeek | DeepSeek | V2-Lite | 📝 | 15.7B MoE/2.4B激活 | 32K | 2024年5月15日（HF权重上传日） |
 | 中国 | 字节跳动 | 豆包 | Doubao-pro 128k | 📝 纯文本 | 未公开 | 128K | 2024年5月15日（火山引擎FORCE发布） |
-| 中国 | 腾讯 | 混元 | 混元升级版 / Hunyuan-DiT | 📝 / 🖼️ | 未公开 | 32K | 2024年5月（官方未公布精确日） |
+| 中国 | 腾讯 | 混元 | Hunyuan-DiT | 🖼️ | — | — | 2024年5月（GitHub 仓库 2024-05-10 创建，官方发布日未单列） |
 | 美国 | Google | Gemini | Gemini 1.5 Flash | 🌐 | 未公开 | 1M | 2024年5月14日 |
 | 中国 | 零一万物 | Yi | Yi-Large | 📝 | 未公开 | 128K | 2024年5月13日 |
 | 中国 | 零一万物 | Yi | Yi-1.5系列（6B/9B/34B） | 📝 | 6B/9B/34B | 4K（200K为单独变体） | 2024年5月13日 |
@@ -844,7 +851,9 @@
 | 中国 | 零一万物 | Yi | Yi-Spark | 📝 | 未公开 | 未公开 | 2024年5月13日 |
 | 中国 | 字节跳动 | 豆包 | 即梦（Jimeng） | 🖼️🎬 文生图+视频 | — | AI图像/视频生成 | 2024年5月9日 |
 | 中国 | DeepSeek | DeepSeek | V2（236B/21B MoE） | 📝 | 236B MoE/21B激活 | 128K | 2024年5月6日 |
+| 中国 | 腾讯 | 混元 | Hunyuan-lite | 📝 | 未公开 | 256K（2024-05-22 起） | 2024年4月25日（腾讯云产品动态） |
 | 中国 | 商汤科技 | 日日新 | SenseNova 5.0（日日新5.0） | 🌐 | 未公开 | 未公开 | 2024年4月23日 |
+| 中国 | 腾讯 | 混元 | 混元升级版 | 📝 | 未公开 | 32K | 2024年4月22日（腾讯云产品动态：hunyuan-pro 上下文 16K→32K） |
 | 美国 | Meta | Llama | Llama 3（8B/70B） | 📝 | 8B/70B | 8K | 2024年4月18日 |
 | 中国 | MiniMax | abab | abab 6.5系列 | 📝 | 未公开 | 128K | 2024年4月17日 |
 | 中国 | MiniMax | abab | abab 6.5 / 6.5s / 6.5t | 📝 纯文本 | 未公开 | 128K | 2024年4月17日 |
@@ -874,11 +883,7 @@
 | 中国 | 智谱AI | GLM | CogVideoX-Flash | 🎬 | — | — | 2024年（免费）（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | Embedding-3 | 📝 | — | — | 2024年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | Rerank | 📝 | — | — | 2024年（官方未公布精确日） |
-| 中国 | MiniMax | image | image-01-live | 🖼️ | — | — | 2024年（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 星火Pro-128K | 📝 | 未公开 | 131K | 2024年（官方未公布精确日） |
-| 中国 | 腾讯 | 混元 | Hunyuan-lite | 📝 | 未公开 | 未公开 | 2024年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-4-Plus / GLM-4V-Plus | 📝 / 👁️📝 | 未公开 | 128K | 2024年（官方未公布精确日） |
-| 中国 | 科大讯飞 | 星火 | 讯飞星火Lite | 📝 纯文本 | 未公开 | 未公开 | 2024年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-4-Long | 📝 纯文本 | 未公开 | 1M（4K输出） | 2024年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-4-Plus | 📝 纯文本 | 未公开 | 128K | 2024年（官方未公布精确日） |
 | 中国 | 智谱AI | GLM | GLM-4V | 👁️📝 视觉+文本 | 未公开 | 未公开 | 2024年（官方未公布精确日） |
@@ -903,6 +908,7 @@
 | 中国 | 阿里巴巴 | 通义千问 | 通义千问2.0 | 📝 | 未公开 | 32K | 2023年10月31日 |
 | 中国 | 百川智能 | Baichuan | Baichuan2-192K | 📝 | 13B | 192K | 2023年10月30日 |
 | 中国 | 智谱AI | ChatGLM | ChatGLM3 | 📝💻 | 6B | 128K | 2023年10月27日 |
+| 中国 | 科大讯飞 | 星火 | 科技文献大模型（kjwx，1.0） | 📝 | 未公开 | 未公开 | 2023年10月24日（随星火V3.0发布） |
 | 中国 | 科大讯飞 | 星火 | V3.0 | 🌐 | 未公开 | 32K | 2023年10月24日 |
 | 美国 | OpenAI | DALL·E | DALL·E 3 | 🖼️ | — | — | 2023年10月19日 |
 | 中国 | 百度 | 文心一言 | 文心大模型4.0 | 🌐 多模态 | 未公开 | 128K | 2023年10月17日 |
