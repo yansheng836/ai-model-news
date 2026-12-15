@@ -43,7 +43,7 @@
 | Claude Haiku 4.5（claude-haiku-4-5-20251001） | 2025年10月1日 | 🌐🧠 多模态+推理 | 未公开 | 200K | 支持Extended Thinking，知识截止2025年2月 |
 | Claude Instant 1.2 | 2023年中 | 📝 纯文本 | 未公开 | 100K | 快速轻量版 |
 | Claude Mythos 5.1（claude-mythos-5-1）🆕 | 2026年9月1日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 仅限通过Anthropic验证计划（如Cyber Verification Program）的组织使用，规格与定价同Fable 5.1（$10/$50 MTok，缓存读$0.25），知识截止2026年6月 |
-| Claude Mythos 5.2（claude-mythos-5-2）🆕 | 待确认 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | Fable 5.2的安全验证版，仅限通过Anthropic验证计划（如Cyber Verification Program）的组织使用，规格与定价同Fable 5.2（$8/$40 MTok，缓存读$0.20）；发版日期待确认（官方文档未单列精确日，据同为 Fable 5.2 安全验证版推断） |
+| Claude Mythos 5.2（claude-mythos-5-2）🆕 | 2026年11月9日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | Fable 5.2的安全验证版，仅限通过Anthropic验证计划（如Cyber Verification Program）的组织使用，规格与定价同Fable 5.2（$8/$40 MTok，缓存读$0.20），退役不早于2027年11月9日；官方模型页确认与Fable 5.2同日发布 |
 | Claude Mythos 5（claude-mythos-5） | 2026年6月9日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 1M | 仅限Project Glasswing邀请用户（⚠️ 6月12日曾短暂暂停，已恢复） |
 | Claude Mythos Preview（claude-mythos-preview） | 2026年4月7日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 200K | 研究预览模型，⚠️ 已弃用（2026年6月9日，退役日期待公布），迁移至claude-mythos-5 |
 | Claude Opus 4.1（claude-opus-4-1-20250805） | 2025年8月5日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，$15/$75 MTok，⚠️ 已弃用（2026-06-05），⛔ **2026年8月5日已退役**，推荐替代claude-opus-4-8 |
@@ -172,7 +172,7 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 
 #### Claude Mythos 5.2（claude-mythos-5-2）
 
-- **发布时间**：待确认（官方文档未单列精确日；据同为 Fable 5.2 安全验证版的既有规律推断，预计与 Fable 5.2 同日即 2026年11月9日）
+- **发布时间**：2026年11月9日（官方模型页 https://platform.claude.com/docs/zh-CN/models/mythos-5-2/overview 明确标注「Released November 9, 2026」，与 Fable 5.2 同日；官方公告称两者为同一底层模型）
 - **定位**：Claude Fable 5.2 的安全验证版，仅限通过 Anthropic 验证计划（如 Cyber Verification Program）的组织使用，规格与定价与 Fable 5.2 完全相同
 - **定价**：$8/$40 MTok，5m缓存写$10、1h缓存写$16、缓存读$0.20；Batch API 5折
 - **规格**：1M上下文，128K最大输出，支持文本+图像+文件输入
