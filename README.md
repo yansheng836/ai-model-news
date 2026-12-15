@@ -156,16 +156,18 @@
 
 | 厂商 | 文档地址 | 状态 |
 |------|------|------|
-| Anthropic | `platform.claude.com/docs` | ✅ 已验证可用 |
-| OpenAI | `platform.openai.com/docs/models` | ⚠️ 待验证 |
-| Google Gemini | `ai.google.dev/gemini-api/docs/models` | ⚠️ 待验证 |
-| Meta Llama | `llama.meta.com` 或 GitHub | ⚠️ 待验证 |
-| xAI Grok | `docs.x.ai/docs/models` | ⚠️ 待验证 |
-| Mistral | `docs.mistral.ai/getting-started/models/` | ⚠️ 待验证 |
-| DeepSeek | `platform.deepseek.com/api-docs` | ⚠️ 待验证 |
-| 阿里通义千问 | `help.aliyun.com/zh/model-studio/getting-started/models` | ⚠️ 待验证 |
-| 百度文心 | `cloud.baidu.com/doc/WENXINWORKSHOP/s/clntwmv7t` | ⚠️ 待验证 |
-| 智谱AI | `open.bigmodel.cn/dev/api` | ✅ 已验证可用 |
+| Anthropic | `platform.claude.com/docs/zh-CN/models/overview` · 英文 `…/docs/en/models/overview` | ✅ 可用，含模型列表/定价/上下文；弃用时间表 `…/docs/zh-CN/about-claude/model-deprecations` |
+| OpenAI | `developers.openai.com/api/docs/models` | ✅ 可用，含 GPT-6 系列（`platform.openai.com/docs/models` 已 302 至此） |
+| Google Gemini | `docs.cloud.google.com/gemini/platform/models/google-models` | ✅ 可用，含 Gemini 4 Neon/Hydrogen/Carbon/Argon 等型号导航与各型号子页 |
+| Meta Llama | `dev.meta.ai/docs/models` | ✅ 可用，含 Muse Wonder 系列、上下文与定价（`llama.com` / `llama.meta.com` 均 302 至此） |
+| xAI Grok | `docs.grok.com/developers/models` · 纯文本版 `…/models.md` | ✅ 可用，含 Grok 4.x 上下文/定价/别名规则（`docs.x.ai` 已迁移至此） |
+| Mistral | `docs.mistral.ai/models` | ✅ 可用，含模型列表与弃用/退役生命周期 |
+| DeepSeek | `api-docs.deepseek.com/zh-cn/quick_start/pricing` · 更新日志 `…/zh-cn/updates` | ✅ 可用，含 DeepSeek-V4.1-Flash-1214 等当前模型 |
+| 阿里通义千问 | `help.aliyun.com/zh/model-studio/models` | ✅ 可用，须带浏览器 UA；含 Qwen4-Max / Qwen3.8-Omni-Flash 等 |
+| 百度文心 | `cloud.baidu.com/doc/qianfan/s/rmh4stp0j` | ✅ 可用，模型列表含 ERNIE 5.5-Flash-Preview / ERNIE 5.1（页内更新 2026-12-14） |
+| 智谱AI | `docs.bigmodel.cn/cn/guide/start/model-overview` · 发版记录 `docs.z.ai/release-notes/new-released` | ✅ 可用，含 GLM 系列全量模型与上线日期 |
+
+> 上表全部地址于 **2026年12月15日** 逐一直连验证（200 且有正文）。其余厂商（腾讯、字节、华为、小米、MiniMax、月之暗面、科大讯飞、百川、零一万物、商汤等）的已验证数据源见 [CLAUDE.md](CLAUDE.md) 的「Official Documentation URLs」表。
 
 ### 更新流程
 

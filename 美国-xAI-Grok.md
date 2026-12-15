@@ -112,7 +112,7 @@ xAI在图像和视频生成领域布局：
 
 - **2026年5月15日**：xAI进行了模型退役(Model Retirement)，旧版Grok模型已停止服务
 - 用户需迁移到 Grok 4.3 或 Grok Build 0.1
-- 详见官方迁移指南：https://docs.x.ai/docs/guides/model-retirement-on-may-15
+- 详见官方迁移指南：https://docs.grok.com/developers/migration/may-15-retirement
 
 ### 定价体系（当前模型）
 

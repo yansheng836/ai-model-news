@@ -14,7 +14,7 @@
 
 ## 模型总览
 
-> 数据来源：[BigModel 开放平台](https://open.bigmodel.cn/pricing) + [Z.AI 发版记录](https://docs.z.ai/release-notes/new-released) + [BigModel 模型与产品发布记录](https://docs.bigmodel.cn/cn/update/new-releases) + OpenRouter，更新于 2026年12月
+> 数据来源：[BigModel 模型概览](https://docs.bigmodel.cn/cn/guide/start/model-overview) + [BigModel 定价](https://docs.bigmodel.cn/cn/guide/start/pricing) + [Z.AI 发版记录](https://docs.z.ai/release-notes/new-released) + [BigModel 模型与产品发布记录](https://docs.bigmodel.cn/cn/update/new-releases) + OpenRouter，更新于 2026年12月
 
 ### 旗舰模型（GLM-5系列）
 

@@ -215,13 +215,13 @@ process.stdin.on('end', () => {
 | Vendor | URL | Status | 备注 |
 |------|------|------|------|
 | **OpenRouter** | `https://openrouter.ai/api/v1/models` | ✅ Verified | **跨厂商统一API**，340+模型，含上下文/定价/模型ID，适合交叉验证 |
-| **Anthropic** | `https://platform.claude.com/docs/en/docs/about-claude/models` | ✅ Verified | 完整模型列表，含定价、上下文、弃用信息 |
-| **Anthropic（中文）** | `https://platform.claude.com/docs/zh-CN/about-claude/models/overview` | ✅ Verified | 中文版模型概述，含Fable 5/Mythos 5/Opus 4.8详细参数 |
+| **Anthropic** | `https://platform.claude.com/docs/en/models/overview` | ✅ Verified | 完整模型列表，含定价、上下文、弃用信息 |
+| **Anthropic（中文）** | `https://platform.claude.com/docs/zh-CN/models/overview` | ✅ Verified | 中文版模型概述，含Fable 5/Mythos 5/Opus 4.8详细参数 |
 | **Anthropic弃用** | `https://platform.claude.com/docs/zh-CN/about-claude/model-deprecations` | ✅ Verified | 模型弃用/停用时间表，含所有历史弃用记录和替代方案 |
-| **OpenAI** | `https://developers.openai.com/api/docs/models` | ✅ Verified | 重定向后可用，含GPT-5.5/5.4/o系列 |
-| **Google Gemini** | `https://ai.google.dev/gemini-api/docs/models` | ✅ Verified | 完整模型列表含Gemini 3系列、Veo、Lyria |
-| **xAI Grok** | `https://docs.x.ai/docs/models` | ✅ Verified | 完整模型列表含grok-4.3、图像/视频/语音模型 |
-| **Mistral** | `https://docs.mistral.ai/getting-started/models/` | ✅ Verified | 完整模型列表含生命周期（弃用/退役日期） |
+| **OpenAI** | `https://developers.openai.com/api/docs/models` | ✅ Verified | 重定向后可用，含GPT-6/5系列与o系列 |
+| **Google Gemini** | `https://docs.cloud.google.com/gemini/platform/models/google-models` | ✅ Verified | 2026-12-15 复核：`ai.google.dev` 已改为 OAuth 登录墙不可直连，改用 Gemini 平台文档；含 Gemini 4 Neon/Hydrogen/Carbon/Argon 型号导航 |
+| **Mistral** | `https://docs.mistral.ai/models` | ✅ Verified | 完整模型列表含生命周期（弃用/退役日期） |
+| **阿里通义千问模型列表** | `https://help.aliyun.com/zh/model-studio/models` | ✅ Verified（须带浏览器 UA） | 完整模型列表（Qwen4-Max / Qwen3.8-Omni-Flash 等）；原 `.../getting-started/models` 已 302 至此 |
 | **Meta Llama** | `https://huggingface.co/meta-llama` | ✅ Verified | HuggingFace页面比developer.meta.com更完整 |
 | **DeepSeek** | `https://github.com/deepseek-ai/DeepSeek-V3` | ✅ Verified | V3详情，含架构、训练成本 |
 | **DeepSeek** | `https://huggingface.co/deepseek-ai` | ✅ Verified | 87个模型，含V4/V3.2/OCR参数确认 |
