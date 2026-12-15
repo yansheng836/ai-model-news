@@ -17,7 +17,7 @@
     "backoff_seconds": [30, 120]
   },
   "limits": {
-    "max_changed_files": 8,
+    "max_changed_files": 9,
     "max_added_rows": 30
   }
 }

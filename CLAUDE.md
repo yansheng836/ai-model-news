@@ -149,7 +149,7 @@ Examples:
 - All content is written in **Chinese (简体中文)**.
 - When adding a new company, also add its release entries to the timeline table in `README.md`.
 - Keep data up to date — the AI model field iterates very fast.
-- Update the ⚠️ data cutoff notice in README.md when refreshing data.
+- 刷新数据时，更新 `UPDATE_LOG.md` 顶部的 ⚠️ 数据说明和更新摘要，不在 `README.md` 中添加维护记录。
 
 ## Data Update Strategy (数据更新策略)
 
@@ -323,7 +323,7 @@ process.stdin.on('end', () => {
 2. Parse the model list, extract: model name, API ID, release date, context window, pricing, capabilities
 3. Update the per-company markdown file with new models
 4. Add new entries to the README.md timeline table
-5. Update the ⚠️ data cutoff notice in README.md
+5. 更新 `UPDATE_LOG.md` 顶部的 ⚠️ 数据说明和更新摘要。
 6. If `WebFetch` fails for a vendor, try alternative URLs (GitHub repos, blog posts, Wikipedia)
 7. Mark URL status in the table above after verification
 

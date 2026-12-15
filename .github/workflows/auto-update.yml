@@ -172,6 +172,7 @@ jobs:
           labels: auto-update
           add-paths: |
             README.md
+            UPDATE_LOG.md
             中国-*.md
             美国-*.md
             法国-*.md

@@ -171,7 +171,7 @@ node scripts/ci/validate_run.js                    # 用默认路径校验最近
     "backoff_seconds": [30, 120]
   },
   "limits": {
-    "max_changed_files": 8,
+    "max_changed_files": 9,
     "max_added_rows": 30
   }
 }
@@ -274,7 +274,7 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 4. 每条新增/变更必须给出 `source` URL，写进运行报告
 5. 日期必须精确到日或月；无法确认时写 `未公开` 或 `待确认`，禁止编造
 6. 结束时运行 `node scripts/sort_timeline.js`
-7. 有更新时同步更新 README 顶部的 ⚠️ 数据说明
+7. 有更新时同步更新 `UPDATE_LOG.md` 顶部的 ⚠️ 数据说明与更新摘要
 8. 把变更摘要写入 `.auto-update/report.json`（已 gitignore）
 
 ### 6.5 运行报告
@@ -354,9 +354,9 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 |------|------|
 | 时间线顺序 | `node scripts/sort_timeline.js --check` 返回 0 |
 | 日期格式 | 新增行日期匹配 `YYYY年MM月DD日` 或 `YYYY年MM月` |
-| 变更文件范围 | 只允许本组厂商文件 + `README.md` |
+| 变更文件范围 | 只允许本组厂商文件 + `README.md` + `UPDATE_LOG.md` |
 | 新增文件 | 不允许出现新的根目录 md（除非显式加入分组） |
-| 变更规模 | 新增时间线行数 ≤ 30，变更文件数 ≤ 8 |
+| 变更规模 | 新增时间线行数 ≤ 30，变更文件数 ≤ 9（最多 7 个分组厂商文件、时间线与更新记录） |
 | 来源 | 每条 change 必须有 `http(s)://` 来源 |
 | 报告结构 | `report.json` 必须符合约定 schema |
 | 重复检测 | README 新增行不得与已有条目或本次其他新增行重复 |

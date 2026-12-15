@@ -11,7 +11,7 @@
  * 校验项：
  *   - 运行报告存在且结构合法
  *   - 每条变更都有来源 URL、日期精确到月/日
- *   - 只修改了本组厂商文件与 README.md
+ *   - 只修改了本组厂商文件、README.md 与 UPDATE_LOG.md
  *   - 没有新增未跟踪文件
  *   - 变更文件数与 README 新增行数未超限
  *   - README 新增行没有重复
@@ -103,7 +103,7 @@ function checkReport(report, context, limits) {
 
 function checkGit(context, limits) {
   const errors = [];
-  const allowedFiles = new Set([...context.files, 'README.md']);
+  const allowedFiles = new Set([...context.files, 'README.md', 'UPDATE_LOG.md']);
 
   const changed = git(['diff', '--name-only', 'HEAD'])
     .split('\n')
@@ -201,7 +201,7 @@ function main() {
     process.exit(1);
   }
 
-  const limits = config.limits || { max_changed_files: 8, max_added_rows: 30 };
+  const limits = config.limits || { max_changed_files: 9, max_added_rows: 30 };
   allErrors.push(...checkReport(report, context, limits));
 
   const gitResult = checkGit(context, limits);
