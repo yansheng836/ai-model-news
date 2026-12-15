@@ -16,11 +16,14 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Clipstral（Mistral Multimodal Embed）🆕 | 2026年11月30日 | 👁️📝 多模态嵌入（图像/视频/多语言文本） | 1.24B（视觉 ViT 409M + 视频时空编码器 50M + 文本编码器 783M） | 未公开 | 开源权重（Apache 2.0），把图像、视频与多语言文本嵌入同一空间；原生分辨率/宽高比与任意长度文本，零样本图文与视频检索、分类在 ≤4B 开源模型中领先 |
 | Codestral 2508 | 2025年8月1日 | 💻 代码 | 未公开 | 256K | 代码补全，$0.30/$0.90 MTok |
 | Codestral Embed | 2025年5月28日 | 💻 代码嵌入 | 未公开 | 未公开 | 代码表示提取 |
 | Codestral（22B） | 2024年5月29日（HF权重上传日） | 💻📝 代码+文本 | 22B | 32K | 编程专用模型 |
+| Crashtral（Mistral Crash Dynamics）🆕 | 2026年12月3日 | 🔮 物理 foundation model（车辆碰撞动力学） | 未公开 | — | Forged 家族首个物理基础模型（早期预览），秒级预测正面碰撞下整车结构形变轨迹，跨车型泛化碰撞物理，毫米级精度；权重计划 2027年1月 开放发布（HuggingFace） |
 | Devstral | 2025年5月12日（HF权重上传日） | 💻 代码 | 未公开 | 未公开 | 编程Agent专用 |
 | Devstral 2 | 2025年12月9日 | 💻 代码 | 未公开 | 未公开 | 软件工程任务 |
+| Le Chonk 🆕 | 2026年10月29日 | 💻🧠 代码+安全（Agentic Coding / Cybersecurity） | 未公开 | 未公开 | 开放权重模型，面向智能体编程与网络安全防御场景，官方称将开放模型前沿推进到 agentic coding 与 cybersecurity；配套产品为 Le Chonk Studio |
 | Leanstral | 2026年3月16日 | 📝 实验模型 | 未公开 | 未公开 | Labs实验模型，⏰ 2026年6月30日退役，替代 Leanstral 1.5 |
 | Leanstral 1.5 | 2026年7月2日 | 📝 实验模型 | 未公开 | 未公开 | Labs实验模型（定理证明），⏰ 2026年9月30日退役 |
 | Magistral Medium 1.0 | 2025年6月4日（HF权重上传日） | 🧠 推理 | 未公开 | 未公开 | 推理模型 |
@@ -151,6 +154,27 @@ Mistral首个时间序列基础模型（TSFM）家族，四个规模：5M/28M/12
 - 209M 旗舰以三分之二的参数量登顶 GIFT-Eval、TIME、fev-bench（此前SOTA），单检查点无集成
 - CPU 即可推理：5M 约 10ms，209M 约 140ms（提前一天预测）
 - Modified MIT 许可，GitHub/HuggingFace 开放，Mistral Forge 零样本开箱推理，支持本地/VPC/气隙部署
+
+### Clipstral / Mistral Multimodal Embed（2026年11月30日）🆕
+
+Mistral Multimodal Embed（昵称 **Clipstral**）：1.24B 参数（409M 视觉 Transformer + 50M 视频时空编码器 + 783M 文本编码器）的开放权重多模态嵌入模型，把图像、视频与多语言文本嵌入同一向量空间（来源：`mistral.ai/news/mistral-multimodal-embed`，2026年11月30日）：
+- 以原生分辨率与宽高比处理图像和视频，支持任意长度多语言文本；在 ≤4B 开源多模态模型中图像与视频检索、分类最强
+- 统一协议下与 14 个开源编码器对比（37 项基准：图像检索/图像分类/视频检索/视频分类）；更大模型中仅 Qwen3-VL-Embedding（8B）与 PE-Core-G（图像分类）超过它
+- 权重与推理代码以 Apache 2.0 发布在 HuggingFace，附技术报告；面向搜索、分类、去重与数据集策展
+- 与 Timestral（时序）、Crashtral（碰撞物理）同属 Mistral 面向企业专业领域的模型家族
+
+### Le Chonk（2026年10月29日）🆕
+
+开放权重模型，面向 **agentic coding 与网络安全防御**（"Built for Coders, Trusted by Defenders"，来源：`mistral.ai/news` 列表页，2026年10月29日）：官方称该模型将开放模型的前沿推进到智能体编程与网络安全场景；配套产品 **Le Chonk Studio** 见另一篇博文《Le Chonk brings the brains. Studio puts it to work.》（11月5日），用于更快构建和部署企业级 Agent、工作流与应用。
+
+### Crashtral / Mistral Crash Dynamics（2026年12月3日）🆕
+
+Mistral 首个**物理基础模型**，Forged 模型家族（与 Timestral、Clipstral 并列）的新成员（来源：`mistral.ai/news/mistral-crash-dynamics`，2026年12月3日）：
+- 预测正面碰撞场景下**整车碰撞轨迹**与结构形变，可跨车型泛化碰撞物理，形变预测达到毫米级精度
+- 把 LLM 式的 scaling law 引入整车碰撞仿真：单一预训练模型可跨车型、跨仿真保真度泛化，且能力随规模提升
+- 秒级给出碰撞预测，工程师可从一个预训练模型出发探索更多设计，再进入高保真仿真与物理样机验证
+- 当前为早期预览（Early Preview），客户与合作伙伴已开始用自有碰撞数据评估；**开放权重计划 2027年1月发布**（HuggingFace），发布后可通过 Mistral Forge 微调
+- 论文《为整车碰撞仿真引入 scaling law》同步公开
 
 ### OCR系列（文档理解）
 

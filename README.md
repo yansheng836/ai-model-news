@@ -6,7 +6,17 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年12月14日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年12月15日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（12月14日 → 12月15日）新增模型**：
+> - **DeepSeek**：DeepSeek-V4.1-Flash-1214（12月14日，性能–耗时帕累托改进，并行工具调用缩短端到端耗时，重点强化 Computer Use 长程任务：Terminal Bench 4.1 61.1、OSWorld V2.1 83.3；API 仍为 `deepseek-flash`，价格不变；NVIDIA GPU 与昇腾 950DT 联合训练）
+> - **Mistral**：Crashtral（Mistral Crash Dynamics，12月3日，Forged 家族首个物理基础模型，秒级预测整车碰撞结构形变，权重计划 2027年1月开放）、Clipstral（Mistral Multimodal Embed，11月30日，1.24B 开源多模态嵌入，Apache 2.0）、Le Chonk（10月29日，开放权重，agentic coding + 网络安全）
+>
+> **状态与退役变更**：
+> - **xAI**：`grok-build-0.1` 已于 **2026年11月19日** EOL 停止 API 服务（官方 release notes 确认），编程任务改用 Grok 4.7
+> - **Mistral**：GLM-5.4 已于 12月2日 day-zero 上架 Mistral Cloud（托管第三方模型，非自研）
+>
+> **校验结果**（12月15日复核）：OpenAI（12月11日后无新模型，12月14日发布 Skydive 界面为产品非模型）、Anthropic（最新仍为 Fable 5.2，平台更新截至 12月14日，11月30日 Sonnet 4.5 已按计划退役）、Google（12月14日 Gemini Live 升级为产品功能非新模型）、Meta（Muse 系列无新增）、小米、商汤（官网仍为 6.8 Flash Lite / U1.5 Lite）、Kimi（K3.1 Pro）、智谱（GLM-5.4 为最新）、MiniMax（M4/MIM 为最新）、华为盘古、科大讯飞、腾讯混元（TokenHub 12月14日复核 Hy4 preview 已下线）、零一万物、快手经复核无新模型；字节豆包（方舟 12月公告仍为 glm-5-4-261123 / seed-audio-1.5 / seedance-2.5-flash 等，均已收录）。
 >
 > **本次更新（11月27日 → 12月14日）新增模型**：
 > - **OpenAI**：GPT-6.3 Astra（12月11日，首次原生理解音频/视频，持久模式 Persistent mode，1050K/128K，$8/$40）
@@ -214,6 +224,7 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | DeepSeek | DeepSeek | DeepSeek-V4.1-Flash-1214（deepseek-v4.1-flash-1214）🆕 | 🌐🧠🖥️ 多模态（图像理解）+推理+电脑操作 | 未公开 | 1M（384K输出） | 2026年12月14日 |
 | 中国 | MiniMax | MiniMax | MiniMax-Internal-Model（MIM）🆕 | 🧠 推理（受控访问） | 未公开 | 未公开 | 2026年12月11日 |
 | 中国 | 商汤科技 | SenseNova | SenseNova-Realita V1.0（sensenova/SenseNova-Realita-V1.0）🆕 | 🎬🎤 数字人视频生成 | 未公开 | — | 2026年12月11日 |
 | 中国 | 商汤科技 | SenseNova | MT-Forcing（sensenova/MT-Forcing）🆕 | 🖼️ 多轮图像编辑 | 18B MoE | 未公开 | 2026年12月11日 |
@@ -226,12 +237,14 @@
 | 美国 | NVIDIA | Nemotron | Nemotron 3.5 Bolt E2B 2GB 🆕 | 📝🧠 纯文本+推理 | 5B（2B有效）+2GB NVFP4 | 64K | 2026年12月4日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen4-35B-A3B（qwen4-35b-a3b）🆕 | 🌐🧠💻 多模态+推理+代码 | 35B MoE/3B激活 | 1M（128K输出） | 2026年12月4日 |
 | 中国 | MiniMax | MiniMax | MiniMax-M4 🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 2.74T MoE（66B激活） | 1M | 2026年12月3日 |
+| 法国 | Mistral AI | Crashtral | Crashtral（Mistral Crash Dynamics）🆕 | 🔮 物理基础模型（碰撞动力学） | 未公开 | — | 2026年12月3日 |
 | 美国 | Google | Gemini | Gemini 4 Live 🆕 | 🎤🧠 语音+推理 | 未公开（厂商未公开） | 未公开 | 2026年12月2日 |
 | 美国 | Google | Gemini | Gemini 4 Live Translate 🆕 | 🎤 语音翻译 | 未公开（厂商未公开） | 未公开 | 2026年12月2日 |
 | 美国 | NVIDIA | Alpamayo | Alpamayo 2 Edge for Robotics 🆕 | 🌐🤖 视觉-语言-动作 | 2.6B | 未公开 | 2026年12月1日 |
 | 中国 | 商汤科技 | SenseNova | SenseNova-RoboRSI-9B（sensenova/SenseNova-RoboRSI-9B）🆕 | 👁️🧠 视觉理解+具身推理 | 9B（基于Qwen3.5） | 未公开 | 2026年11月30日 |
 | 中国 | 阶跃星辰 | Step | Step 5（step-5）🆕 | 🌐🧠💻 多模态+推理+代码 | 600B MoE/27B激活 | 1M（64K输出） | 2026年11月30日 |
 | 美国 | NVIDIA | Nemotron | Nemotron 3.5 Rerank-1B 🆕 | 📝 重排序（多语言+多模态） | 1.55B | 32K | 2026年11月30日 |
+| 法国 | Mistral AI | Clipstral | Clipstral（Mistral Multimodal Embed）🆕 | 👁️📝 多模态嵌入 | 1.24B | 未公开 | 2026年11月30日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seed-Audio-1.5（doubao-seed-audio-1-5-261128）🆕 | 🎤 音频生成 | 未公开 | 未公开 | 2026年11月28日 |
 | 中国 | 腾讯 | 混元 | HY-3D-3.6（hy-3d-3.6）🆕 | 🧊 3D生成 | — | — | 2026年11月27日（TokenHub 产品动态） |
 | 中国 | 蚂蚁集团 | LingSante | LingSante 3.1 Air VL（inclusionai/lingsante-3.1-air-vl）🆕 | 👁️🌐🧠 医学视觉语言+推理 MoE | 124B（5.5B 激活） | 131K | 2026年11月26日 |
@@ -266,6 +279,7 @@
 | 中国 | 蚂蚁集团 | Ling | Ling 3.2 Flash（ling-3.2-flash）🆕 | 👁️🌐🧠 原生多模态+推理 MoE | 560B（25B 激活） | 1M | 2026年11月5日 |
 | 中国 | 腾讯 | 混元 | Tencent HY4（tencent/hy4）🆕 | 🌐🧠💻 多模态（文本+图像）+推理+代码 | 未公开（预览版 770B MoE/49B 激活） | 1M（64K输出） | 2026年11月4日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-Loop-9B-Preview（sensenova/SenseNova-Loop-9B-Preview）🆕 | 🌐👁️🧠💻 多模态+视觉+推理+代码 | ~9B（推理时~14.6B） | 256K | 2026年10月30日 |
+| 法国 | Mistral AI | Le Chonk | Le Chonk 🆕 | 💻🧠 代码+安全（开放权重） | 未公开 | 未公开 | 2026年10月29日 |
 | 中国 | 字节跳动 | 豆包 | Doubao Seedream 5.5（doubao-seedream-5-5-261028）🆕 | 🖼️ 文生图+图片编辑 | — | — | 2026年10月28日 |
 | 美国 | OpenAI | GPT | GPT-6.1 Terra（gpt-6.1-terra）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年10月26日 |
 | 美国 | OpenAI | GPT | GPT-6.1 Terra Pro（gpt-6.1-terra-pro）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年10月26日 |
@@ -421,7 +435,7 @@
 | 美国 | Google | Gemini | Gemini 3 Pro Image / 3.1 Flash Image | 🖼️ | — | 65K/131K | 2026年5月28日 |
 | 中国 | 阿里巴巴 | 通义千问 | qwen3.7-max | 🌐🧠💻 | 未公开 | 1M | 2026年5月21日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen-Image-Bench | 👁️📝 | 27B | 未公开 | 2026年5月21日（HF权重上传日） |
-| 美国 | xAI | Grok | Grok Build 0.1 | 💻🧠 | 未公开 | 256K | 2026年5月20日 |
+| 美国 | xAI | Grok | Grok Build 0.1 | 💻🧠 | 未公开 | 256K | 2026年5月20日（⚠️ 2026年11月19日 EOL 停止 API 服务） |
 | 美国 | Google | Gemini | Gemini 3.5 Flash（Stable） | 🌐🧠💻🖥️ | 未公开 | 未公开 | 2026年5月19日 |
 | 美国 | Google | Gemini | Gemini 3.1 Pro（Preview） | 🌐🧠💻🖥️ | 未公开 | 未公开 | 2026年5月19日 |
 | 中国 | 腾讯 | 混元 | Hy-MT2-7B | 📝 翻译 | 7B | 4K | 2026年5月19日 |

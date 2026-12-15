@@ -278,6 +278,14 @@ process.stdin.on('end', () => {
 | **百度千帆模型更新记录** | `https://cloud.baidu.com/doc/qianfan/s/Kmh4stnjp` | ✅ Verified | 模型更新记录（2026-09-16更新） |
 | **百度千帆退役机制** | `https://cloud.baidu.com/doc/qianfan/s/zmh4stou3` | ✅ Verified | 模型版本升级及退役机制（ERNIE全系退役时间表） |
 | **华为盘古（复核）** | `https://www.huaweicloud.com/product/pangu/nlp.html` | ❌ 混淆JS+EdgeOne | 2026年10月复核：raw HTML为混淆JS，浏览器被安全验证拦截，无法抓取 |
+| **xAI 模型与定价（新域名）** | `https://docs.grok.com/developers/models.md` | ✅ Verified | 2026-12-15 复核：docs.x.ai 已迁移至 docs.grok.com，含 Grok 4.7 上下文/定价/别名规则 |
+| **xAI 发版日志** | `https://docs.grok.com/developers/release-notes.md` | ✅ Verified | 模型上线/弃用/EOL 日期（如 grok-build-0.1 于 2026-11-19 EOL） |
+| **xAI 文档索引** | `https://docs.grok.com/llms.txt` | ✅ Verified | 文档全量索引（docs.x.ai/llms.txt 可达，可作为入口） |
+| **智谱AI 发布记录** | `https://docs.bigmodel.cn/cn/update/new-releases.md` | ✅ Verified | docs.z.ai 不可达时的替代源，含模型上线日期与能力说明（GLM-5.4：2026-12-02） |
+| **OpenAI 模型列表（备用）** | `https://platform.openai.com/docs/models` | ✅ Verified | developers.openai.com 返回 403 时的可用镜像，含 GPT-6.3 Astra 等旗舰规格 |
+| **Meta Muse 模型页** | `https://dev.meta.ai/models` | ✅ Verified | llama.com 重定向至 dev.meta.ai；含 Muse Wonder/Spark/Ember/Glimmer 系列 |
+| **Google 官方博客 RSS** | `https://blog.google/rss/` | ✅ Verified | 含 pubDate 与摘要，用于判断当日是否有新模型/产品（Gemini Live 升级等） |
+| **DeepSeek 更新日志** | `https://api-docs.deepseek.com/zh-cn/updates` | ✅ Verified | 版本快照发布与基准（DeepSeek-V4.1-Flash-1214：2026-12-14） |
 
 ### 备用数据源（当官方文档不可用时）
 

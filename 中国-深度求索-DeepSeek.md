@@ -18,6 +18,7 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| DeepSeek-V4.1-Flash-1214 🆕 | 2026年12月14日 | 🌐🧠🖥️ 多模态（支持图像理解）+推理+电脑操作 | 未公开 | 未公开 | 1M（384K输出） | 最新快照，Agent 能力全面提升，重点强化 Computer Use 长程复杂任务与并行工具调用；API 模型名仍为 `deepseek-flash` |
 | DeepSeek-V4.1-Flash-1017 🆕 | 2026年10月17日 | 🌐🧠 多模态（支持图像理解）+推理 | 552B MoE（每token激活8-16B：输入8B/输出16B） | 未公开 | 1M（384K输出） | 最新快照，DeepSWE v1.1等基准较9月版提升、输出更短，面向端到端项目开发（游戏/3D建模）；API 模型名 `deepseek-flash` |
 | DeepSeek-V4.1-Flash-1017-经济版 🆕 | 2026年10月17日 | 🌐🧠 多模态（支持图像理解）+推理 | 552B MoE | 未公开 | 1M（384K输出） | 经济版与标准版权重完全一致、能力相同，价格更低、生成速度略慢（火山方舟：输入0.8/1.6、输出3.2/6.4元/M tokens 空闲/高峰）；模型ID `deepseek-v4-1-flash-economy-261017` |
 | DeepSeek-V4.1-Flash | 2026年9月10日 | 🌐🧠 多模态（支持图像理解）+推理 | 官方未公开 | 未公开 | 1M（384K输出） | V4 Flash新一代版本，全面超越V4 Pro（性能/费用/速度），支持思考/非思考切换，JSON Output/Tool Calls/Responses API |
@@ -96,6 +97,7 @@ V3的重大升级版本，685B参数MoE架构。2025年12月1日发布，包含�
 ### DeepSeek-V4系列（2026年）
 
 最新一代模型家族：
+- **DeepSeek-V4.1-Flash-1214**（2026年12月14日）：V4.1-Flash 的 12 月快照，官方称为「性能–耗时帕累托改进」：在总输出长度与前代相近的情况下，借助并行工具调用显著减少等待工具返回的次数与时间，缩短端到端任务耗时。相比 1017 版基准提升至 Terminal Bench 4.1 61.1、Terminal Bench Science 0.1 46.5、SWE-sweep 13.1、OSWorld V2.1 83.3（官方无网子集 82 题）、THU-ResearchMath 65.7（清华 65 道研究级数学题私有测试集）。重点强化**自动电脑操作（Computer Use）**：在 Agent 框架中可后台操作电脑、读取屏幕信息并完成长程任务，可在 DeepSeek Harness、Codex、Claude Code、OpenCode 等框架调用，并适配 DSH CUA、Trycua、Codex CUA 等 Computer Use 后端；同时增强从零构建完整项目（含 3D 建模与视频动态场景重建）与自我改进（算子编写、基础设施/框架设计）能力。官方称模型通过 NVIDIA GPU 与昇腾 950DT 联合训练；网页端、APP 与 API 已同步切换，调用参数与价格不变（仍使用 `deepseek-flash`）
 - **DeepSeek-V4.1-Flash-1017**（2026年10月17日）：V4.1-Flash 的 10 月快照，官方称为性能与成本的帕累托改进：基准更强、任务完成更快、输出更短。重点优化端到端项目开发（从游戏到 3D 建模），并针对 DeepSeek Harness、腾讯 CodeBuddy / WorkBuddy 等 Agent 工具适配。上下文 1M，最大输出 384K，支持图像理解。API 模型名为 `deepseek-flash`（旧名 `deepseek-v4-flash` 仍可调用并路由至此）。定价（元/百万 tokens，空闲/高峰）：缓存命中 0.02/0.04，缓存未命中 1/2，输出 4/8；OpenRouter 为 $0.15/$0.60。火山方舟同步上架 **deepseek-v4-1-flash-economy-261017 经济版**（2026年10月17日）：与标准版权重完全一致、能力相同，价格更低、生成速度略慢（方舟定价：输入 0.8/1.6、输出 3.2/6.4 元/百万 tokens 空闲/高峰）。⚠️ 火山方舟文档确认 V4.1-Flash 架构为 552B 总参数 MoE，每 token 激活 8-16B（输入 8B / 输出 16B），KV Cache 压缩至上一代 HBM 的 1/4、SSD 的 1/8
 - **DeepSeek-V4.1-Flash**（2026年9月10日）：V4 Flash 系列的新一代版本，全面超越 V4 Pro（性能、费用、速度、总用时）。支持图像理解，支持思考/非思考切换（默认思考）。上下文1M，最大输出384K。支持 JSON Output、Tool Calls、Responses API、Anthropic API、前缀续写（Beta）、FIM（Beta）。参数规模官方未披露。
 - **DeepSeek-V4-Pro**：862B参数MoE架构旗舰模型，最强能力。上下文1M，最大输出384K。⚠️ **定价更新（2026年10月24日核查）**：2026年8月17日起采用峰谷定价，当前官方定价页为——缓存命中 0.15/0.30元、缓存未命中 4.5/9.0元、输出 13.5/27.0元 每百万 tokens（空闲/高峰时段，高峰为北京时周一至周五9:00-12:00、14:00-18:00），此前的 0.025/3.00/6.00 元已不再适用。后续推出 **DeepSeek-V4-Pro-0813**（2026年8月12日）GA版本，OpenRouter 模型 ID 为 `deepseek/deepseek-v4-pro-0813`。DeepSeek 于 2026年9月10日公告：应广大用户需求，2026年9月14日之后继续提供 V4 Pro 的 API 调用服务，计费方式保持不变（原计划的退役并路由至 V4.1-Flash 已撤销），API 定价页当前仍列有 `deepseek-v4-pro`。OpenRouter Pro 家族的 `~deepseek/deepseek-pro-latest` 别名始终指向 Pro 家族最新模型
