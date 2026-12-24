@@ -52,6 +52,13 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | 腾讯 | 混元 | Hy4.1 flash（hy4.1-flash）🆕 | 👁️🌐🧠 文本+图像+推理 | 220B（155.5B 主干 + 63.5B Engram） | 1M（1,048,576） | 2026年12月22日 |
+| 中国 | 腾讯 | 混元 | Hy-Image-3.5（hy-image-v3.5）🆕 | 🖼️ 文生图 | — | — | 2026年12月17日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seed-2.2-Turbo（doubao-seed-2-2-turbo-261215）🆕 | 🌐🧠 多模态+推理 | 未公开 | 未公开 | 2026年12月15日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seedance-2.6（doubao-seedance-2-6-261215）🆕 | 🎬 文生视频 | — | — | 2026年12月15日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seedance-2.6-flash（doubao-seedance-2-6-flash-261215）🆕 | 🎬 文生视频 | — | — | 2026年12月15日 |
+| 中国 | 字节跳动 | 豆包 | Doubao-Seed-World-1.0-Preview（doubao-seed-world-1-0-preview-261215）🆕 | 🎬🌐 实时交互世界模型（邀测） | — | — | 2026年12月15日 |
+| 中国 | 字节跳动 | 豆包 | Coze-2.2-Turbo（coze-2-2-turbo-261215）🆕 | 🧠💻 推理+代码 | 未公开 | 未公开 | 2026年12月15日 |
 | 中国 | DeepSeek | DeepSeek | DeepSeek-V4.1-Flash-1214（deepseek-v4.1-flash-1214）🆕 | 🌐🧠🖥️ 多模态（图像理解）+推理+电脑操作 | 未公开 | 1M（384K输出） | 2026年12月14日 |
 | 中国 | MiniMax | MiniMax | MiniMax-Internal-Model（MIM）🆕 | 🧠 推理（受控访问） | 未公开 | 未公开 | 2026年12月11日 |
 | 中国 | 商汤科技 | SenseNova | SenseNova-Realita V1.0（sensenova/SenseNova-Realita-V1.0）🆕 | 🎬🎤 数字人视频生成 | 未公开 | — | 2026年12月11日 |
