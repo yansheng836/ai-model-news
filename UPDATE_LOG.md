@@ -6,7 +6,16 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年12月15日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年12月24日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（12月15日 → 12月24日）新增模型**：
+> - **字节跳动**：Doubao-Seedance-2.6 / Doubao-Seedance-2.6-flash（12月15日，Seedance 新一代视频生成模型及轻量版）、Doubao-Seed-2.2-Turbo（12月15日，Seed 系列新一代，通用 Agent/办公/多模态升级）、Doubao-Seed-World-1.0-Preview（12月15日，实时交互世界模型，邀测）、Coze-2.2-Turbo（12月15日，Coze 系列首款企业生产场景模型）；Doubao-Seed-Evolving 于 2026年12月更新新增音频输入（官方未公布精确日）
+> - **腾讯混元**：Hy4.1 flash（12月22日，开源权重 220B/11.3B 激活，1M，OSWorld 2.1 74.9%，维持 Hy4 flash 定价 $0.035/$0.1405）、Hy-Image-3.5 正式版（12月17日 TokenHub 新增支持，文生图/图生图标准图+透明图）
+>
+> **状态与退役变更**：
+> - **腾讯混元**：Hy4 随 Hy4.1 flash 发布同步静默更新，缓解过度思考问题并提升 token 效率（价格不变）
+>
+> **校验结果**（12月24日复核）：DeepSeek（官方更新日志最新仍为 12月14日 V4.1-Flash-1214）、阿里巴巴 Qwen（模型列表/GitHub/HuggingFace/OpenRouter 最新为 12月4日 Qwen4-35B-A3B）、百度千帆（模型列表与模型更新记录均更新至 12月14日）、华为盘古（盘古NLP 产品页仍为 N1/N2/N4 三系列）经复核无新模型。
 >
 > **本次更新（12月14日 → 12月15日）新增模型**：
 > - **DeepSeek**：DeepSeek-V4.1-Flash-1214（12月14日，性能–耗时帕累托改进，并行工具调用缩短端到端耗时，重点强化 Computer Use 长程任务：Terminal Bench 4.1 61.1、OSWorld V2.1 83.3；API 仍为 `deepseek-flash`，价格不变；NVIDIA GPU 与昇腾 950DT 联合训练）
