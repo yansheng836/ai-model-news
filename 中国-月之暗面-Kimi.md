@@ -20,6 +20,7 @@
 |------|------|------|------|------|------|------|
 | Kimi K3.1 Pro（kimi-k3.1-pro）🆕 | 2026年10月24日 | 🌐🧠💻 多模态+推理+代码 | 3T级（开源权重，已于2026年11月2日上传HuggingFace） | 未公开 | 1M | K3.1系列首个模型，Kimi迄今最强旗舰；基于K3加大后训练算力，原生视觉理解（图像/视频），编程/3D创作/金融研究与建模显著提升；¥13输入/¥68输出，缓存命中¥1.30 |
 | Kimi K3.1 Pro Highspeed（kimi-k3.1-pro-highspeed）🆕 | 2026年10月24日 | 🌐🧠💻 多模态+推理+代码 | 3T级 | 未公开 | 1M | K3.1 Pro高速版，同等智能，速度约2–3倍；¥26输入/¥136输出，缓存命中¥1.30 |
+| Kimi K3.2 Flash（kimi-k3.2-flash）🆕 | 待确认 | 🌐🧠💻 多模态+推理+代码 | 未公开 | 未公开 | 1M | Kimi 首个 Flash 模型，主打高吞吐/低延迟，原生图像与视频输入，支持五档 reasoning effort；⚠️ API 开放平台暂未开放（需联系销售） |
 | K2 Thinking | 2025年11月6日 | 🧠 推理 | 未公开 | 未公开 | 未公开 | 推理模型 |
 | Kimi 升级版 | 2024年3月18日 | 📝 纯文本 | 未公开 | 未公开 | 200万字 | 超长上下文窗口 |
 | Kimi Chat | 2023年10月9日 | 📝 纯文本 | 未公开 | 未公开 | 20万字 | 首次亮相，超长上下文 |
@@ -93,6 +94,16 @@ Kimi K3.1 系列的首个模型，也是迄今能力最强的旗舰模型：
 - **Kimi K3.1 Pro Highspeed**（`kimi-k3.1-pro-highspeed`）：同等智能与 1M 上下文，速度约为 K3.1 Pro 的 2–3 倍；输入 ¥26/MTok，输出 ¥136/MTok
 - API ID：`kimi-k3.1-pro`、`kimi-k3.1-pro-highspeed`
 - ⚠️ OpenRouter 于 2026年11月30日 新增别名 `~moonshotai/kimi-pro-latest`（自动指向 Kimi Pro 家族最新模型），其定价（$0.23/$8.1 MTok）与 1M 上下文均与 `moonshotai/kimi-k3.1-pro` 完全一致，**并非新模型发布**；官方模型列表（2026-12-14 核查）仍仅 `kimi-k3.1-pro` / `kimi-k3.1-pro-highspeed` / `kimi-k3` 三个在售模型
+
+### Kimi K3.2 Flash（发布日期待确认）
+
+Kimi 首个 Flash 模型，定位速度、成本与性能平衡，面向日常高频与低延迟任务（来源：[Kimi K3.2 Flash 文档](https://platform.kimi.ai/docs/guide/kimi-k3-2-flash-quickstart)、[模型定价](https://platform.kimi.ai/docs/pricing/chat.md)，2026年12月25日核查）：
+
+- 1M tokens 上下文窗口，原生支持图像与视频输入；思考模式常开，`reasoning_effort` 支持 low / medium / high / xhigh / max（默认 max）
+- 与 K3.1 Pro 分工配合：K3.1 Pro 更适合复杂规划与代码审查，K3.2 Flash 适合高吞吐、低延迟执行，可作为 K3.1 Pro 的并行子代理（subagent）
+- 基准：APEX-Agents 76.2、AutomationBench-AA 76.0、GDP.pdf v1.1-AA 49.0、SWE-sweep 13.8、Kimi Coding Bench 3.3b 74.0、GPQA-Diamond 93.2、MMMU-Pro 83.9、OSWorld v2.1 82.1
+- 定价：国内输入 ¥2.00 / 输出 ¥8.00 / 缓存命中 ¥0.04 每 MTok；海外输入 $0.30 / 输出 $1.20 / 缓存命中 $0.006 每 MTok（全 1M 上下文统一单价）
+- ⚠️ 截至 2026年12月25日，`kimi-k3.2-flash` 暂未上线 Kimi API 开放平台，需联系销售获取访问；官方文档与平台更新日志均未公布具体发布日期
 
 ### ⚠️ 模型退役通知
 
