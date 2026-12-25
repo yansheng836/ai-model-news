@@ -18,6 +18,8 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 激活参数 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|------|
+| dots.scribe（dots-studio/dots.scribe）🆕 | 2026年12月17日 | 🎤 | 30B（MoE，基于 Qwen3-Omni-30B-A3B-Instruct 微调） | 3B | 64K（65,536 tokens；默认 40,960） | 多说话人 ASR + 说话人分离，主打重叠语音高召回（CHiME-8 NOTSOFAR-1 SOR@0.6s 91.90%、DER 5.43%），中英粤及语码切换，Apache 2.0；含 BF16（约 63.5GB）与 FP8（约 34.5GB）权重 |
+| dots.scribe-mini 🆕 | 2026年12月23日 | 🎤 | 约 2.35B（含音频编码器，基于 Qwen3-ASR-1.7B 蒸馏） | — | 81,920 | 轻量多说话人会议转写，输出说话人/起止时间/文本，六组双语会议 cpWER/cpCER 14.88%、DER 6.26%，Apache 2.0，BF16 约 4.70GB |
 | dots.llm1.base（rednote-hilab 组织） | 2026年10月6日 | 📝 | 142B（MoE，128专家） | 14B | 32K（可扩展） | 2025年5月已发布的 dots.llm1 基座（base）模型由 `rednote-hilab` 组织新增开源托管，非新模型 |
 | dots3-note-preview | 2026年8月9日 | 📝🧠 | 280B（MoE，256专家） | 16B | 512K | dots3 家族最轻量的开源 MoE 预览版，每 token 激活 8 专家（另有 FP8 版） |
 | dots.tts 系列 | 2026年6月3日起 | 🎤 | 未公开 | 未公开 | — | 文本转语音系列（soar / base / mf 多个版本），支持语音编辑 |
@@ -27,6 +29,14 @@
 | dots.llm1 | 2025年5月14日 | 📝 | 142B（MoE，128专家） | 14B | 32K（可扩展） | 小红书首个开源大语言模型，无合成数据训练（base + inst 双版本） |
 
 ## 模型详细介绍
+
+### dots.scribe 系列（2026年12月）
+
+小红书 hi lab / dots studio 的多说话人语音识别（ASR + 说话人分离）模型系列，Apache 2.0 开源（来源：[dots.scribe 模型卡](https://huggingface.co/dots-studio/dots.scribe)、[dots.scribe-mini 模型卡](https://huggingface.co/dots-studio/dots.scribe-mini)、[GitHub 仓库](https://github.com/studio-dots-ai/dots.scribe)，HuggingFace 上传日 / 仓库创建日均为 2026年12月17日；官方模型卡未单独公布另一个发布公告日）：
+
+- **dots.scribe**（2026年12月17日）：30B MoE（3B 激活），基于 `Qwen/Qwen3-Omni-30B-A3B-Instruct` 经 SFT + RL 微调，采用 Qwen3-Omni MoE Thinker 架构，音频输入（单声道 16kHz）、文本输出。核心是重叠语音检测：在盲测单通道 CHiME-8 NOTSOFAR-1（160 场）上持续重叠召回率 SOR@0.6s 达 **91.90%**、DER@0.25s **5.43%**、tcp@5s 23.25%；六组双语会议（AMI、AliMeeting、AISHELL-4，2,359 段）SOR@0.6s 84.57%、DER 6.28%。支持中/英/粤及语码切换，一次输出说话人、起止时间与文本（JSON / RTTM / SRT / VTT），单次默认最长 20 分钟。64K（65,536）token 上下文，BF16 权重约 63.5GB、FP8 权重（dots.scribe-fp8）约 34.5GB，均为 Apache 2.0。
+- **dots.scribe-mini**（2026年12月23日）：约 2.35B（含音频编码器），基于 `Qwen/Qwen3-ASR-1.7B` 从 dots.scribe 30B 蒸馏，并沿用 30B 的强化学习方法训练。六组双语会议平均 cpWER/cpCER **14.88%**、DER **6.26%**（DER 为四模型最低）、重叠 F1 77.10%；NOTSOFAR-1 上 SOR@0.6s 93.02%、cpWER 24.67%、DER 6.26%。81,920 token 上下文，BF16 权重约 4.70GB；speech.cpp 支持单次最长 20 分钟，离线 vLLM 支持至 40 分钟。Apache 2.0。
+- 配套：dots.scribe 技术报告于 2026年12月22日发布（[arXiv:2612.37240](https://arxiv.org/pdf/2612.37240)）。
 
 ### dots.llm1（2025年5月14日）
 
