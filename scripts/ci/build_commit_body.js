@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 /**
- * 根据运行报告生成 PR 描述。
+ * 根据运行报告生成提交说明（作为自动更新提交的 commit message 正文）。
  *
  * 用法：
- *   node scripts/ci/build_pr_body.js \
+ *   node scripts/ci/build_commit_body.js \
  *     --report .auto-update/report.json \
  *     --context .auto-update/context.json \
- *     --output "$RUNNER_TEMP/pr-body.md"
+ *     --output "$RUNNER_TEMP/commit-body.md"
  */
 
 const fs = require('fs');
@@ -108,7 +108,6 @@ function main() {
   }
 
   const currentStat = diffStat('HEAD');
-  const cumulativeStat = diffStat('origin/main');
   if (currentStat) {
     lines.push('### 本次运行 Diff');
     lines.push('');
@@ -117,27 +116,11 @@ function main() {
     lines.push('```');
     lines.push('');
   }
-  if (cumulativeStat && cumulativeStat !== currentStat) {
-    lines.push('### PR 累计 Diff（含之前未合并的运行）');
-    lines.push('');
-    lines.push('```text');
-    lines.push(cumulativeStat);
-    lines.push('```');
-    lines.push('');
-  }
-
-  lines.push('### 审核清单');
-  lines.push('');
-  lines.push('- [ ] 新增条目的版本号与发版时间有来源支撑');
-  lines.push('- [ ] README 时间线顺序正确');
-  lines.push('- [ ] 没有编造或重复的数据');
-  lines.push('- [ ] 失败厂商是否需要人工补充');
-  lines.push('');
 
   const body = lines.join('\n');
   if (args.output) {
     fs.writeFileSync(args.output, body);
-    console.log(`PR 描述已写入：${args.output}`);
+    console.log(`提交说明已写入：${args.output}`);
   } else {
     process.stdout.write(body);
   }

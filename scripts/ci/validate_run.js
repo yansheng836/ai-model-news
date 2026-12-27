@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * 校验自动更新运行结果，决定是否允许创建 PR。
+ * 校验自动更新运行结果，决定是否允许提交到 main。
  *
  * 用法：
  *   node scripts/ci/validate_run.js \

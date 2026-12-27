@@ -55,7 +55,7 @@ node scripts/pick_vendors.js --group all   # 全量
 
 ### 自动更新 Workflow
 
-`.github/workflows/auto-update.yml` 每天北京时间 06:17 运行，按分组调用 Claude Code 检索并更新模型数据，校验通过后在 `auto-update` 分支创建/更新 PR。
+`.github/workflows/auto-update.yml` 每天北京时间 06:17 运行，按分组调用 Claude Code 检索并更新模型数据，校验通过后直接提交并推送到 `main` 分支（不再开 PR）。
 
 配套文件：
 - `.github/auto-update.config.json` — 非敏感参数（中转数量 `relays.max`、重试次数、预算、上限）
@@ -64,7 +64,7 @@ node scripts/pick_vendors.js --group all   # 全量
 - `scripts/ci/start-proxy.sh` — 启动 cc-switch daemon 托管代理并启用 claude 路由
 - `scripts/ci/run-claude.sh` — 带退避重试的 Claude 调用（代理启动后启用 failover，并打印每次尝试的用量）
 - `scripts/ci/validate_run.js` — 校验运行报告与变更范围
-- `scripts/ci/build_pr_body.js` — 生成 PR 描述
+- `scripts/ci/build_commit_body.js` — 生成提交说明（commit message 正文）
 
 **手动触发：** Actions → 「自动更新模型数据」→ Run workflow，可指定 `group=0..3/all` 与 `dry_run`。
 
@@ -79,7 +79,7 @@ node scripts/pick_vendors.js --group all   # 全量
 | `RELAY_${i}_MODEL` | Variable | ✅ | 主模型名 |
 | `RELAY_${i}_HAIKU_MODEL` | Variable | 可选 | 轻量模型名，默认同主模型 |
 
-至少配置 1 号，其余编号可缺省（缺省的编号会被跳过）；若某编号只配了部分变量则报错终止。此外需在仓库 Settings → Actions → General 中允许 GitHub Actions 创建 PR。
+至少配置 1 号，其余编号可缺省（缺省的编号会被跳过）；若某编号只配了部分变量则报错终止。
 
 > 说明：`claude.max_budget_usd` 默认 1000（视为不设上限）。每次尝试的用量会打印在日志与运行摘要中，据此再收敛该值。
 

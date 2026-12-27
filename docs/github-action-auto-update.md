@@ -12,10 +12,10 @@
 - **轮换**：每天只处理 6～7 家厂商，约 4 天覆盖一轮全量
 - **自动检索**：按 CLAUDE.md 的数据源优先级抓取官方文档与 OpenRouter API
 - **自动更新**：修改对应厂商 md 与 README 时间线表
-- **人工把关**：只开 PR，不直接改 `main`
+- **直接提交**：校验通过后直接提交并推送到 `main`（不再开 PR）
 - **限流容错**：单次 429、上游抖动、单厂商失败都不能让整轮任务白跑
 
-**非目标**：不自动合并 PR、不做全站爬虫、不替代人工判断数据真伪。
+**非目标**：不做全站爬虫、不替代人工判断数据真伪。
 
 ## 2. 结论速览
 
@@ -76,11 +76,10 @@ flowchart TD
     G -->|失败| H[重试最多 2 次<br/>指数退避]
     H --> F
     G -->|成功| I[校验：排序/日期/变更范围]
-    I -->|不通过| J[失败并上传日志<br/>不开 PR]
+    I -->|不通过| J[失败并上传日志<br/>不提交]
     I -->|通过| K{有文件变更?}
     K -->|否| L[结束：本轮无更新]
-    K -->|是| M[更新滚动分支<br/>创建/更新 PR]
-    M --> N[人工审核合并]
+    K -->|是| M[提交并推送到 main]
 ```
 
 ## 5. 组件与文件清单
@@ -105,7 +104,7 @@ scripts/
     ├── start-proxy.sh           # 启动本地代理并等待端口就绪
     ├── run-claude.sh            # 带退避重试的 Claude 调用
     ├── validate_run.js          # 运行结果校验
-    └── build_pr_body.js         # 由报告生成 PR 描述
+    └── build_commit_body.js     # 由报告生成提交说明
 ```
 
 每个组件职责单一，可独立运行验证：
@@ -117,7 +116,7 @@ scripts/
 | `start-proxy.sh` | 端口配置 | 可用的 `127.0.0.1:15721` |
 | `run-claude.sh` | 提示词、运行上下文 | Claude 运行日志、`report.json` |
 | `validate_run.js` | `report.json`、`context.json`、git diff | 通过/失败 + 原因 |
-| `build_pr_body.js` | `report.json`、`context.json` | PR 描述 Markdown |
+| `build_commit_body.js` | `report.json`、`context.json` | 提交说明 Markdown |
 
 本地可单独验证的脚本：
 
@@ -279,7 +278,7 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 
 ### 6.5 运行报告
 
-`.auto-update/report.json` 是校验与 PR 描述的唯一数据来源：
+`.auto-update/report.json` 是校验与提交说明的唯一数据来源：
 
 ```json
 {
@@ -304,20 +303,18 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 }
 ```
 
-### 6.6 PR 策略
+### 6.6 提交策略
 
-采用**单滚动分支 + 单个 PR，变更逐次累积**，避免每天堆积一个 PR，也避免后一轮覆盖前一轮未合并的成果：
+校验通过后**直接提交并推送到 `main`**，不再使用滚动分支与 PR：
 
-- 分支：`auto-update`
-- 每次运行先检查远端是否已有 `auto-update` 分支：
-  - 有：checkout 该分支并 `git merge origin/main`，在已有变更上继续累积
-  - 无：从 `main` 创建
-- 合并 `origin/main` 发生冲突时，直接失败并提示人工处理，不强行覆盖
-- 使用 `peter-evans/create-pull-request@v8` 提交并创建/更新 PR
-- 合并 PR 后删除分支，下一轮重新从 `main` 创建
-- PR 标题：`docs: 自动更新模型数据（2026-10-31，组 2）`
-- PR 标签：`auto-update`
-- PR 描述由 `build_pr_body.js` 生成：本次运行变更、失败厂商、本次 diff、PR 累计 diff
+- 校验（`validate_run.js`）任一项失败即中止，不提交，只上传日志
+- 无文件变更时正常退出，不产生空提交
+- 提交标题：`docs: 自动更新模型数据（2026-10-31，组 2）`
+- 提交正文由 `build_commit_body.js` 生成：本次运行变更、失败厂商、本次 diff
+- 推送被拒（`main` 在运行期间被推进）时 `git rebase origin/main` 后重试一次
+- 自动提交以 `github-actions[bot]` 身份落盘，commit 历史可追溯每次运行的来源与运行链接
+
+> 历史方案曾使用「滚动分支 `auto-update` + 单 PR 累积变更」，后因滚动分支与 `main` 的合并冲突频发（见 troubleshooting P10 及 12-24 前后的连续失败）改为直接提交。
 
 ## 7. 429 与故障容错
 
@@ -329,7 +326,7 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 | L4 模型降级 | `--fallback-model haiku` | 主模型不可用时降级 |
 | L5 workflow 重试 | `run-claude.sh` 最多 3 次，退避 30s/120s | 保留已有编辑，幂等续跑 |
 | L6 预算/超时 | `--max-budget-usd`、`--max-turns`、`timeout` | 防止单次运行失控 |
-| L7 结果校验 | 排序、日期、变更范围 | 校验不过则不开 PR，只留日志 |
+| L7 结果校验 | 排序、日期、变更范围 | 校验不过则不提交，只留日志 |
 
 ### 7.1 failover 触发条件与容量（据 cc-switch-cli v5.11.3 源码）
 
@@ -344,11 +341,11 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 - **幂等续跑**，不重置工作区：提示词要求「只补缺失/过时条目」，第二次运行会在第一次的成果上继续
 - 每次重试前检查代理是否存活，挂掉则重启
 - 每次重试前打印 `cc-switch failover show`，便于确认当前生效的 Provider 与队列状态
-- 最终只要有合法报告且校验通过，即使部分厂商失败也照常开 PR，并在 PR 描述里列出失败项
+- 最终只要有合法报告且校验通过，即使部分厂商失败也照常提交，并在提交说明里列出失败项
 
 ## 8. 数据质量校验
 
-`validate_run.js` 在开 PR 前执行，任一失败即中止：
+`validate_run.js` 在提交前执行，任一失败即中止：
 
 | 校验项 | 规则 |
 |------|------|
@@ -386,11 +383,11 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 | 中转对工具调用支持不一 | 可能出现 400/流式异常 | 启动前 `stream-check`，不通过则快速失败 |
 | 官网反爬 | 部分页面 403 | 按 CLAUDE.md 备用数据源降级 |
 | WebSearch 不可用 | 无法用服务端搜索 | 只用 WebFetch + OpenRouter API |
-| 模型幻觉 | 编造版本号/日期 | 来源必填 + 自动校验 + PR 人工审核 |
+| 模型幻觉 | 编造版本号/日期 | 来源必填 + 自动校验 + 提交后人工复核（`git show`） |
 | Actions 定时延迟 | 高峰期可能晚几分钟到几十分钟 | 分组按日期计算，不依赖精确触发时刻 |
-| 公开仓库 60 天无活动会停用定时任务 | 自动化静默停止 | PR 本身算仓库活动；另可每月手动触发一次 |
+| 公开仓库 60 天无活动会停用定时任务 | 自动化静默停止 | 自动提交本身算仓库活动；另可每月手动触发一次 |
 | Actions 单 job 上限 6 小时 | 长任务被强杀 | 分组 + `timeout-minutes: 60` |
-| 默认 `GITHUB_TOKEN` 可能无权建 PR | PR 步骤 403 | 仓库 Settings → Actions → General 勾选「Allow GitHub Actions to create and approve pull requests」，或改用 PAT |
+| `main` 分支保护 | 直接推送被拒 | 允许 `github-actions[bot]` 推送，或取消保护规则 |
 
 ## 11. 落地步骤
 
@@ -401,16 +398,16 @@ claude -p "$(cat "$RUNNER_TEMP/auto-update-prompt.md")" \
 5. 新增 `scripts/ci/` 下五个脚本，并把 `pick:vendors` / `check:vendors` / `validate:run` 加入 `package.json`
 6. 新增 `.github/workflows/auto-update.yml`
 7. 用 `workflow_dispatch` 指定 `group=0`、`dry_run=true` 手动跑一次
-8. 检查日志、报告、PR 内容；确认无误后启用 `on.schedule`
+8. 检查日志、报告、提交内容；确认无误后启用 `on.schedule`
 
 ### 验收标准
 
-- 手动触发能完成：装工具 → 起代理 → 跑 Claude → 校验 → 开 PR
-- 无更新时正常退出，不产生空 PR
-- 故意配置错误 Key 时：快速失败、上传日志、不开 PR
-- 排序校验失败时：不开 PR，日志能看到具体文件与行
+- 手动触发能完成：装工具 → 起代理 → 跑 Claude → 校验 → 提交到 `main`
+- 无更新时正常退出，不产生空提交
+- 故意配置错误 Key 时：快速失败、上传日志、不提交
+- 排序校验失败时：不提交，日志能看到具体文件与行
 - 分组覆盖检查通过（26 个厂商文件全覆盖、无重复）
-- PR 描述包含来源链接与失败厂商列表
+- 提交说明包含来源链接与失败厂商列表
 
 ## 12. 后续可选增强
 

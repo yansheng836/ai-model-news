@@ -12,15 +12,13 @@ on:
         default: 'auto'
         type: string
       dry_run:
-        description: '只运行，不创建 PR'
+        description: '只运行，不提交到 main'
         required: false
         default: false
         type: boolean
 
 permissions:
   contents: write
-  pull-requests: write
-  issues: write
 
 concurrency:
   group: auto-update
@@ -42,28 +40,8 @@ jobs:
       - name: 检出仓库
         uses: actions/checkout@v7.0.1
         with:
+          ref: main
           fetch-depth: 0
-
-      - name: 准备滚动分支
-        run: |
-          set -Eeuo pipefail
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin auto-update >/dev/null 2>&1; then
-            echo "检测到已有 auto-update 分支，在其基础上累积变更"
-            git fetch origin auto-update
-            git checkout -B auto-update origin/auto-update
-            if ! git merge --no-edit origin/main; then
-              echo "auto-update 分支与 main 冲突，请先手动处理" >&2
-              exit 1
-            fi
-          else
-            echo "创建新的 auto-update 分支"
-            git checkout -B auto-update
-            # 远端尚无 auto-update 分支，先推送占位以便 create-pull-request
-            # 能 resolve origin/auto-update（否则会报 "ambiguous argument"）
-            git push -u origin auto-update
-          fi
 
       - name: 安装 Node.js
         uses: actions/setup-node@v7.1.0
@@ -144,38 +122,38 @@ jobs:
             --context .auto-update/context.json \
             --config .github/auto-update.config.json
 
-      - name: 生成 PR 描述
+      - name: 生成提交说明
         if: ${{ steps.run-claude.outcome == 'success' }}
         run: |
-          node scripts/ci/build_pr_body.js \
+          node scripts/ci/build_commit_body.js \
             --report .auto-update/report.json \
             --context .auto-update/context.json \
-            --output "$RUNNER_TEMP/pr-body.md"
+            --output "$RUNNER_TEMP/commit-body.md"
 
-      - name: 确保 PR 标签存在
+      - name: 提交并推送到 main
         if: ${{ steps.run-claude.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) }}
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: gh label create auto-update --color 0e8a16 --description "自动更新 PR" --force
-
-      - name: 创建或更新 PR
-        if: ${{ steps.run-claude.outcome == 'success' && (github.event_name != 'workflow_dispatch' || inputs.dry_run == false) }}
-        uses: peter-evans/create-pull-request@v8.1.1
-        with:
-          token: ${{ secrets.GITHUB_TOKEN }}
-          base: main
-          branch: auto-update
-          delete-branch: true
-          title: 'docs: 自动更新模型数据（${{ steps.pick.outputs.date }}，组 ${{ steps.pick.outputs.group_id }}）'
-          commit-message: 'docs: 自动更新模型数据（${{ steps.pick.outputs.date }}，组 ${{ steps.pick.outputs.group_id }}）'
-          body-path: ${{ runner.temp }}/pr-body.md
-          labels: auto-update
-          add-paths: |
-            README.md
-            UPDATE_LOG.md
-            中国-*.md
-            美国-*.md
-            法国-*.md
+        run: |
+          set -Eeuo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md UPDATE_LOG.md 中国-*.md 美国-*.md 法国-*.md
+          if git diff --cached --quiet; then
+            echo "本次运行没有变更，跳过提交"
+            exit 0
+          fi
+          git commit \
+            -m "docs: 自动更新模型数据（${{ steps.pick.outputs.date }}，组 ${{ steps.pick.outputs.group_id }}）" \
+            -m "$(cat "$RUNNER_TEMP/commit-body.md")"
+          # main 在运行期间可能被推进，推送被拒时 rebase 后重试一次
+          if ! git push origin main; then
+            echo "推送被拒（main 已前进），rebase 后重试" >&2
+            git fetch origin main
+            git rebase origin/main
+            git push origin main
+          fi
+          {
+            echo "COMMIT_SHA=$(git rev-parse HEAD)"
+          } >> "$GITHUB_ENV"
 
       - name: 上传运行日志
         if: always()
@@ -189,7 +167,7 @@ jobs:
             ${{ runner.temp }}/claude-run.jsonl
             ${{ runner.temp }}/ccswitch-proxy.log
             ${{ runner.temp }}/auto-update-prompt.md
-            ${{ runner.temp }}/pr-body.md
+            ${{ runner.temp }}/commit-body.md
 
       - name: 输出运行摘要
         if: always()
@@ -200,4 +178,7 @@ jobs:
             echo "- 日期：${{ steps.pick.outputs.date }}"
             echo "- 分组：${{ steps.pick.outputs.group_name }}"
             echo "- Claude 步骤：${{ steps.run-claude.outcome || 'skipped' }}"
+            if [ -n "${COMMIT_SHA:-}" ]; then
+              echo "- 提交：[${COMMIT_SHA:0:7}](${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/commit/${COMMIT_SHA})"
+            fi
           } >> "$GITHUB_STEP_SUMMARY"

@@ -50,7 +50,7 @@
 - 不要修改已有条目的排版风格，不要重排整个文件
 - **除 `UPDATE_LOG.md` 顶部的数据说明与摘要外，只修改本组厂商的文件与 README 中属于本组的行**：不得删除、移动、修改其他厂商的已有行；README 行的删除/移动只能针对本组厂商的条目
 - **README 只允许新增本组厂商的行**：不得删除已有行，不得重新排序已有行
-- 不要执行任何 `git` 命令（提交与 PR 由 workflow 负责）
+- 不要执行任何 `git` 命令（提交到 main 由 workflow 负责）
 - 完成后运行 `node scripts/dedup_timeline.js` 对 README 时间线去重，再运行 `node scripts/sort_timeline.js` 排序
 
 ## 五、输出运行报告
