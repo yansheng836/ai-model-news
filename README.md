@@ -52,8 +52,25 @@
 
 | 国家 | 公司名 | 大模型名称 | 版本 | 功能属性 | 参数规模 | 上下文 | 发版时间 |
 |------|------|------|------|------|------|------|------|
+| 中国 | 小红书 | dots | dots.scribe-mini（dots-studio/dots.scribe-mini）🆕 | 🎤 语音识别（多说话人 ASR/说话人分离） | 约2.35B | 81,920 | 2026年12月23日 |
+| 美国 | NVIDIA | Nemotron | Nemotron-Labs Dory 2.0 4B 🆕 | 📝🧠 纯文本+推理 | 4B | 256K | 2026年12月22日 |
 | 中国 | 腾讯 | 混元 | Hy4.1 flash（hy4.1-flash）🆕 | 👁️🌐🧠 文本+图像+推理 | 220B（155.5B 主干 + 63.5B Engram） | 1M（1,048,576） | 2026年12月22日 |
+| 美国 | OpenAI | GPT-6 | GPT-6.2 Cyber（gpt-6.2-cyber）🆕 | 🧠 推理（网络安全） | 未公开（厂商未公开） | 1050K（922K输入/128K输出） | 2026年12月21日 |
+| 美国 | Anthropic | Claude | Claude Opus 5.6（claude-opus-5-6）🆕 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 2026年12月21日 |
+| 美国 | Anthropic | Claude | Claude Sonnet 5.6（claude-sonnet-5-6）🆕 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 2026年12月21日 |
+| 美国 | OpenAI | GPT-Live | GPT-Live-1.2（gpt-live-1.2）🆕 | 🎤 语音交互（含实时视频输入） | — | — | 2026年12月18日 |
+| 美国 | Google | Gemini | Gemini Helium（gemini-helium）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年12月18日 |
+| 美国 | Meta | Muse | Muse Glimmer 1.5 🆕 | 🌐🧠💻 多模态+推理+代码 | 30B（约29.6B稠密） | 1M+ | 2026年12月18日 |
+| 美国 | NVIDIA | Nemotron | Nemotron-Labs Cascade-3-30B-A3B 🆕 | 📝🧠 纯文本+推理 | 30B MoE（3B激活） | 1,048,576 | 2026年12月18日 |
+| 美国 | Meta | Muse | Muse Realtime Voice 🆕 | 🎤 语音交互 | 未公开（厂商未公开） | 未公开 | 2026年12月17日 |
+| 美国 | Google | Gemma | EmbeddingGemma for Biomedicine 🆕 | 📝 多模态嵌入 | 270M/440M/740M | 8,192 | 2026年12月17日 |
+| 中国 | 小红书 | dots | dots.scribe（dots-studio/dots.scribe）🆕 | 🎤 语音识别（多说话人 ASR/说话人分离） | 30B MoE/3B激活 | 64K | 2026年12月17日 |
 | 中国 | 腾讯 | 混元 | Hy-Image-3.5（hy-image-v3.5）🆕 | 🖼️ 文生图 | — | — | 2026年12月17日 |
+| 美国 | Google | Gemini | Gemini Live 1（gemini-live-1）🆕 | 🎤 语音交互 | 未公开（厂商未公开） | 未公开 | 2026年12月16日 |
+| 美国 | Google | Gemini | Gemini Live Duplex 1（gemini-live-duplex-1）🆕 | 🎤🌐 语音+多模态（全双工） | 未公开（厂商未公开） | 未公开 | 2026年12月16日 |
+| 美国 | Google | Lyria | Lyria 4（lyria-4）🆕 | 🎵 音乐生成 | — | — | 2026年12月15日 |
+| 美国 | Meta | Muse | Muse Image 2（muse-image-2.0）🆕 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 未公开 | 2026年12月15日 |
+| 美国 | Meta | Muse | Muse Video 2（muse-video-2.0）🆕 | 🎬 文生视频/视频编辑 | 未公开（厂商未公开） | 未公开 | 2026年12月15日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seed-2.2-Turbo（doubao-seed-2-2-turbo-261215）🆕 | 🌐🧠 多模态+推理 | 未公开 | 未公开 | 2026年12月15日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seedance-2.6（doubao-seedance-2-6-261215）🆕 | 🎬 文生视频 | — | — | 2026年12月15日 |
 | 中国 | 字节跳动 | 豆包 | Doubao-Seedance-2.6-flash（doubao-seedance-2-6-flash-261215）🆕 | 🎬 文生视频 | — | — | 2026年12月15日 |
@@ -89,6 +106,7 @@
 | 中国 | 智谱AI | GLM | GLM-5.4 🆕 | 🌐🧠💻 多模态+推理+代码 | 750B级 | 1M（128K输出） | 2026年11月23日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen-Audio-3.1-Live（qwen-audio-3.1-live）🆕 | 🎤 语音 | 未公开 | — | 2026年11月23日 |
 | 中国 | 阿里巴巴 | 通义千问 | Qwen-Audio-3.1-Captioner（qwen-audio-3.1-captioner）🆕 | 🎤 语音 | 未公开 | — | 2026年11月23日 |
+| 美国 | OpenAI | GPT-Live | GPT-Live-1.1（gpt-live-1.1）🆕 | 🎤 语音交互 | — | — | 2026年11月19日 |
 | 美国 | Google | Gemini | Genie 4 🆕 | 🎬🌐 文生视频+多模态（世界模型） | 未公开（厂商未公开） | 未公开 | 2026年11月19日 |
 | 美国 | Google | Gemini | Gemini 4 Neon（gemini-4-neon）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月18日 |
 | 美国 | OpenAI | GPT | GPT-6.2 Astra（gpt-6.2-astra）🆕 | 🌐🧠 多模态+推理 | 未公开（厂商未公开） | 1050K（128K输出） | 2026年11月17日 |
@@ -111,8 +129,11 @@
 | 美国 | Anthropic | Claude | Claude Fable 5.2（claude-fable-5.2）🆕 | 🌐🧠💻🖥️ 多模态+推理+代码+计算机操作 | 未公开（厂商未公开） | 1M（128K输出） | 2026年11月9日 |
 | 美国 | Meta | Muse | Muse Ember（meta/muse-ember）🆕 | 🌐🧠💻 多模态+推理+代码 | 未公开（厂商未公开） | 1,048,576 | 2026年11月9日 |
 | 美国 | Anthropic | Claude | Claude Mythos 5.2（claude-mythos-5-2）🆕 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 2026年11月9日（官方模型页：与 Fable 5.2 同日、同一底层模型） |
+| 美国 | OpenAI | GPT-6 | GPT-6 Cyber（gpt-6-cyber）🆕 | 🧠 推理（网络安全） | 未公开（厂商未公开） | 1050K（922K输入/128K输出） | 2026年11月5日 |
 | 美国 | Google | Gemini | Gemini Omni 1.2 Flash（gemini-omni-1.2-flash）🆕 | 🎬🌐 文生视频+多模态 | 未公开（厂商未公开） | 131,072 | 2026年11月5日 |
 | 中国 | 蚂蚁集团 | Ling | Ling 3.2 Flash（ling-3.2-flash）🆕 | 👁️🌐🧠 原生多模态+推理 MoE | 560B（25B 激活） | 1M | 2026年11月5日 |
+| 美国 | OpenAI | GPT-Image | GPT-Image-2.6 Sunburst（gpt-image-2.6-sunburst）🆕 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 未公开 | 2026年11月4日 |
+| 美国 | OpenAI | GPT-Image | GPT-Image-2.6 Flare（gpt-image-2.6-flare）🆕 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 未公开 | 2026年11月4日 |
 | 中国 | 腾讯 | 混元 | Tencent HY4（tencent/hy4）🆕 | 🌐🧠💻 多模态（文本+图像）+推理+代码 | 未公开（预览版 770B MoE/49B 激活） | 1M（64K输出） | 2026年11月4日 |
 | 中国 | 商汤科技 | 日日新 | SenseNova-Loop-9B-Preview（sensenova/SenseNova-Loop-9B-Preview）🆕 | 🌐👁️🧠💻 多模态+视觉+推理+代码 | ~9B（推理时~14.6B） | 256K | 2026年10月30日 |
 | 法国 | Mistral AI | Le Chonk | Le Chonk 🆕 | 💻🧠 代码+安全（开放权重） | 未公开 | 未公开 | 2026年10月29日 |

@@ -16,6 +16,11 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Gemini Helium（gemini-helium）🆕 | 2026年12月18日 | 🌐🧠💻 多模态（文本+图像+音频+视频+文件）+推理+代码 | 未公开（厂商未公开） | 1,048,576（长解码可至1M输出） | Gemini Hydrogen 继任者，面向高吞吐/并行子代理/编码/日常任务，新增 minimal 思考档，$1.50/$7.50 MTok（Batch 半价），Artificial Analysis 智能指数 55（xhigh），Fairwind 白名单的 Gemini Helium for cyber 变体于 2026年12月23日 GA |
+| Gemini Live Duplex 1（gemini-live-duplex-1）🆕 | 2026年12月16日 | 🎤🌐 语音+多模态（全双工音频-视频对话） | 未公开（厂商未公开） | 未公开 | 首个可同时看、听、说的全双工模型，共享对话轮次、容忍打断并主动插话，边说话边持续看视频，主要针对英语优化，2,000+音色，AA Speech-to-Speech #1、Full-Duplex-Bench v1.5 88.4% |
+| Gemini Live 1（gemini-live-1）🆕 | 2026年12月16日 | 🎤 语音交互（实时对话） | 未公开（厂商未公开） | 未公开 | 生产级实时语音对话模型，基于 Gemini 4 Live 基础升级，70+语言、2,000+音色，支持实时视频与屏幕理解，Sierra Tau-Bench 3.0 Voice 88.0%，AA Speech-to-Speech #3 |
+| EmbeddingGemma for Biomedicine 🆕 | 2026年12月17日 | 📝 多模态嵌入 | 270M（文本）/440M（文本+图像）/740M（统一） | 8,192 | 基于 Gemma 4 的开放多模态生物医学嵌入模型，覆盖医学图像/临床文本/单细胞基因表达，768 维共享空间，HAI-DEF 许可 |
+| Lyria 4（lyria-4）🆕 | 2026年12月15日（OpenRouter上架日） | 🎵 音乐生成 | — | — | 全长歌曲生成（约45秒-5分钟），48kHz 立体声 MP3/WAV，支持纯器乐参考与多轮编辑（局部重绘/续写/歌词翻译/翻唱），SynthID+C2PA，$0.10/首 |
 | Gemini Transcribe Live 1 🆕 | 2026年12月10日 | 🎤 语音识别（流式） | 未公开（厂商未公开） | 未公开 | Gemini Audio 新命名体系，流式实时转写，覆盖88种语言，面向语音Agent与嘈杂8kHz电话音频，强化短句/字母数字识别，流式WER 2.6%（Voice Arena 流式#1） |
 | Gemini Transcribe 1 🆕 | 2026年12月10日 | 🎤 语音识别 | 未公开（厂商未公开） | 未公开 | Gemini Audio 新命名体系，批量转写，支持最长8小时音频、词级时间戳、<15分钟录音可分离最多8位说话人、93种语言、1000条自定义词条，非流式WER 2.2% |
 | Nano Banana 3 🆕 | 2026年12月8日 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 131K（65K输出） | 接替 Nano Banana 2.1，精准图像编辑：透明背景、图层分解、对象分割、按hex改色/字体控制，原生1K/2K可放大至4K/8K，多轮与角色一致性增强，API支持SVG可编辑输出，$1.5/$7.5 MTok（图像输出$30/M） |
@@ -122,6 +127,7 @@ Google的"思维模型"（Thinking Model），内置推理能力，可在回答�
 - **Gemini 4 Carbon**（`gemini-4-carbon`，2026年11月10日）：Gemini 4 前沿模型，面向编码、Agent 与复杂推理工作，输入支持文本、图像、音频、视频与文件，统一上下文 1,048,576 tokens，支持长解码。定价 $2/$10 MTok（音频输入 $2，缓存读 $0.10，缓存写 $0.1875；Batch 同价）。日期为 OpenRouter 上架日（created 2026-11-10T16:07:51Z），官方文档尚未单列
 - **Gemini 4 Hydrogen**（`gemini-4-hydrogen`，2026年11月12日）：Gemini 4 家族的高能效主力模型，面向高吞吐 Agent 工作流、编码与多模型路由，成本与延迟低于 Gemini 4 Carbon。输入支持文本、图像、音频、视频与文件，上下文 1,048,576 tokens，长解码经续写可至 1M 输出，思考深度支持 low/medium/high/xhigh。定价 $1.50/$7.50 MTok（图像/音频输入 $1.50，缓存读 $0.075）。日期为 OpenRouter 上架日（created 2026-11-12T18:01:00Z），官方文档尚未单列
 - **Gemini 4 Neon**（`gemini-4-neon`，2026年11月18日）：Gemini 4 家族的中价位高速模型，能力介于 Hydrogen 与 Carbon 之间，定位以更高速度、更低成本达到 Carbon 级质量。面向仓库与终端编码、网页构建、多轮工具调用及多模态 STEM 问题，输入支持文本、图像、音频、视频与文件，上下文 1,048,576 tokens，长解码经续写可至 1M 输出，思考深度支持 low/medium/high/xhigh。定价 $3/$15 MTok（图像/音频输入 $3，缓存读 $0.15）。日期为 OpenRouter 上架日（created 2026-11-18T13:02:57Z），官方文档尚未单列
+- **Gemini Helium**（`gemini-helium`，2026年12月18日）：Gemini Hydrogen 的更快、更便宜继任者，面向高吞吐、延迟与成本敏感的任务、工具密集型工作流、并行子代理、编码与日常任务。1M 上下文，$1.50/$7.50 MTok（Batch 半价），支持 minimal/low/medium/high/xhigh 思考档；默认思考下与 Hydrogen 智能持平但输出 token 减少 40% 以上。Artificial Analysis Intelligence Index v5.1 为 55（xhigh，Hydrogen 为 50），Zapier AutomationBench v1.5 52.0%，HLE-Diamond 64.7%，Agents' Last Exam 74.3%，GraphWalks（256k–1M）86.8%。2026年12月23日新增 **Gemini Helium for cyber**（`gemini-helium-cyber-permissive`）变体，仅向 Fairwind Program 白名单账户开放（global/us 端点）。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/（2026-12-18）；参数规模未公开
 - **Gemini 4 Live / Gemini 4 Live Translate**（2026年12月2日）：Gemini 4 家族的实时语音双模型，分别在 Gemini 3.8 Live 与 Gemini 3.5 Live Translate 基础上迭代。`gemini-4-live` 将首音频延迟由 3.8 Live 的 1 秒以上降至 0.39 秒（快 3 倍以上），新增可调思考档位（高思考档 Tau Voice v2 达 79.6%，较 3.8 Live 的 65.1% 提升），并新增自定义音色复刻与主动视频（proactive video）能力；`gemini-4-live-translate` 将实时翻译启动时间缩短近一半，覆盖 70+ 语言、翻译准确度更高，并新增自动回声降低。两款模型共支持 2,000+ 预置音色，经 Google AI Studio 与 Gemini Live API 提供；Gemini 4 Live 已在 Antigravity 与 Gemini app 可用并逐步上线 Search，Gemini 4 Live Translate 上线 Google Translate 与 Google Meet。上下文长度未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/（2026-12-02）
 
 ### Gemini 3系列（2026年）
@@ -146,6 +152,7 @@ Google的"思维模型"（Thinking Model），内置推理能力，可在回答�
 - **Gemini 3.5 Flash**（2026年5月19日，Stable）：最智能模型，代理和编程任务的持续前沿性能，1M上下文，定价 $1.50/$9 MTok
 - **Gemini 3.5 Live Translate**（Preview，2026年8月）：实时语音翻译，70+语言。官方模型页（docs.cloud.google.com `vertex-ai/generative-ai/docs/models/gemini/3-5-live-translate`）Version 元数据给出发布日期 2026 年 8 月
 - **Gemini Transcribe 1 / Gemini Transcribe Live 1**（2026年12月10日）：首批采用「Gemini Audio」新命名体系的语音转写双模型，接续 Gemini 3.5 Transcribe / Transcribe Live。`Gemini Transcribe Live 1` 面向实时流式转写与级联语音Agent、实时电话（8kHz 电话音频），支持 88 种语言，强化短句/嘈杂环境与字母数字识别，流式 WER 2.6%（Voice Arena 流式 WER 与实体准确率 #1）；`Gemini Transcribe 1` 面向批量转写，支持最长 8 小时录音、词级时间戳、15 分钟以内录音分离最多 8 位说话人、93 种语言，非流式 WER 2.2%（较前代 2.6% 下降），处理速度约快 30%。两者均支持最多 1,000 条自定义词汇偏置并自动返回语言标签，经 Google AI Studio 与 Gemini API 提供。上下文长度与定价未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/（2026-12-10）
+- **Gemini Live 1 / Gemini Live Duplex 1**（2026年12月16日）：基于 Gemini 4 Live 升级的实时音视频对话双模型，采用 Gemini Transcribe 1 起的新命名体系。`gemini-live-1` 面向全球规模的生产级语音 Agent，支持 70+ 语言与 2,000+ 音色，改进多语言任务完成度、工具调用时旁白流畅度与长对话音质，Sierra Tau-Bench 3.0 Voice 88.0%（前代 79.2%），Artificial Analysis Speech-to-Speech 指数 #3，并驱动 Gemini app 新版 Gemini Live（支持通话异步任务与通话后操作）；`gemini-live-duplex-1` 为首个可同时看、听、说的全双工模型，支持共享对话轮次、容忍打断、主动插话，并在说话时通过并行音视频流持续看视频，主要针对英语优化，支持 2,000+ 音色，Full-Duplex-Bench v1.5 平均 88.4%，Artificial Analysis Speech-to-Speech 指数 #1。两者支持隐式上下文缓存（缓存输入 95% 折扣）与 SynthID 音频水印。上下文与定价未公开。官方公告：blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/（2026-12-16）
 
 ### 图像生成系列
 
@@ -170,6 +177,7 @@ Google在图像生成领域推出多个品牌：
 
 ### 音乐生成系列
 
+- **Lyria 4**（`lyria-4`，2026年12月15日 OpenRouter 上架）：新一代音乐生成模型，可生成约 45 秒至 5 分钟的全长歌曲，48 kHz 立体声，默认 192 kbps MP3（可选 16-bit PCM WAV）；支持文本+一段纯器乐音频输入（3 秒至约 307 秒，拒绝含人声/说话的音频）、多轮编辑（局部重绘、续写/前插/插入、歌词编辑/翻译、翻唱与单轨编辑），歌曲结构与歌词随音频一并返回，输出带 SynthID 与 C2PA 元数据；付费层 $0.10/首（每次请求，含编辑轮次，无音频返回不扣费）。⚠️ `lyria-realtime-exp` 与 Live Music API 于 2026年12月15日关停。日期为 OpenRouter 上架日，官方模型页尚未单列
 - **Lyria 3.5**（`lyria-3.5`，2026年9月3日 GA）：下一代音乐生成模型，全长歌曲生成，旋律连贯性/自然人声/时长与结构精细控制更佳，支持文本+图像输入，44.1kHz 立体声高质量输出
 - **Lyria 3 Pro**（Preview）：全长歌曲生成，复杂结构一致性
 - **Lyria 3 Clip**（Preview）：30秒短音乐片段
@@ -190,11 +198,13 @@ Google的开源模型系列，基于Gemini技术。Gemma 3首次在开源模型�
 - **Gemma 3n**（2025年6月26日，E4B GA）：端侧轻量开源模型，E4B参数，32K上下文
 - **Gemma 4 26B-A4B**：第四代开源MoE模型，26B总参数4B激活，262K上下文
 - **Gemma 4 31B**：第四代开源稠密模型，31B参数，262K上下文
+- **EmbeddingGemma for Biomedicine**（2026年12月17日）：基于 Gemma 4 的开放轻量多模态生物医学嵌入模型，文本编码器 270M、文本+图像编码器 440M、统一检查点 740M（含保留的 300M 音频编码器），8,192 上下文，投影到 768 维共享空间；覆盖医学图像（放射/皮肤/眼科/病理）、临床文本与单细胞基因表达，支持 Matryoshka 截断至 512/256 维，HAI-DEF 许可；官方称在 33 个生物医学基准中 32 个优于基线，并可在本地/离线通过 LiteRT-LM 部署。官方公告：blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/（2026-12-17）
 
 ### 定价体系（当前主要模型）
 
 | 模型 | 输入价格 ($/MTok) | 输出价格 ($/MTok) | 上下文 |
 |------|------|------|------|
+| Gemini Helium | $1.50 | $7.50 | 1M |
 | Gemini 4 Carbon | $2 | $10 | 1M |
 | Gemini 4 Argon | $2（2026-12-01 起 $4） | $10（2026-12-01 起 $20） | 1M |
 | Gemini 2.5 Pro | $1.25 | $10 | 1M |
@@ -230,6 +240,7 @@ Google的开源模型系列，基于Gemini技术。Gemma 3首次在开源模型�
 - `antigravity-preview-05-2026` 于 2026年10月5日关停（由 09-2026 版接替）
 - `gemini-robotics-er-1.6-preview` 于 2026年8月31日关停（由 Robotics ER 2 接替）
 - `gemini-omni-flash-preview` 于 2026年9月30日弃用（由 `gemini-omni-1.1-flash` 接替）
+- `lyria-realtime-exp` 与 Live Music API 于 2026年12月15日关停（无自动路由）
 - `gemini-3.1-flash-tts-preview` 于 2026年9月30日仍可用但推荐迁移至 3.8 Flash TTS / Flash-Lite TTS
 - Imagen 4、Gemini 3 系列图像模型（`imagen-4.0-*-generate-001`）于 2026年8月17日关停；Veo 旧版（veo-2.0 等）于 2026年6月30日关停
 - 2026年9月18日起 Gemini 2.5 系列限制为仅历史活跃用户可访问（未弃用，新项目请使用 3.5 Flash-Lite / 3.8 Flash）

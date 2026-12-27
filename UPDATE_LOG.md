@@ -6,7 +6,27 @@
 
 同时将所有厂家的大模型的发版时间整理到README.md文档中，一览无遗，需要包括公司所在国家、公司名、大模型名称、版本、发版时间。
 
-> ⚠️ **数据说明**：本项目数据截止至 **2026年12月24日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+> ⚠️ **数据说明**：本项目数据截止至 **2026年12月27日**，通过OpenRouter API、各厂商官方文档/GitHub/HuggingFace 与产品官网更新。
+>
+> **本次更新（12月25日 → 12月27日）新增模型**：
+> - **Anthropic**：Claude Opus 5.6 / Claude Sonnet 5.6（12月21日，1M 上下文/128K 输出，知识截止 2026年10月；Opus 5.6 $4/$20、Sonnet 5.6 $2/$10，Adaptive Thinking 始终开启）
+> - **OpenAI**：GPT-6.2 Cyber（12月21日，Daybreak Red 授权的网络安全推理模型，1050K，$40/$200）、GPT-Live-1.2（12月18日，全双工语音+实时视频输入，音频 $0.05/分钟、视频 $0.07/分钟）；补录 GPT-6 Cyber（11月5日）、GPT-Image-2.6 Sunburst/Flare（11月4日）、GPT-Live-1.1（11月19日）
+> - **Google**：Gemini Helium（12月18日，Hydrogen 继任者，1M，$1.50/$7.50）、Gemini Live 1 / Gemini Live Duplex 1（12月16日，实时音视频对话双模型）、Lyria 4（12月15日 OpenRouter 上架，全长歌曲生成，$0.10/首）、EmbeddingGemma for Biomedicine（12月17日，开放多模态生物医学嵌入模型）；Gemini Helium for cyber 变体于 12月23日 GA（Fairwind 白名单）
+> - **Meta**：Muse Glimmer 1.5（12月18日，30B 开放权重多模态，1M+ 上下文，Apache 2.0）、Muse Image 2 / Muse Video 2（12月15日，图像/视频生成）、Muse Realtime Voice（12月17日，低延迟语音到语音，$0.02/分钟）
+> - **NVIDIA**：Nemotron-Labs Cascade-3-30B-A3B（12月18日，30B MoE/3B 激活，Agentic 编码，SWE Verified 75.7）、Nemotron-Labs Dory 2.0 4B（12月22日，循环混合 GDP+Attention，256K 上下文）
+>
+> **状态与退役变更**：
+> - **Anthropic**：Claude Opus 4.5（claude-opus-4-5-20251101）于 2026年11月23日弃用，2027年1月22日退役，推荐替代 Opus 5.6 / Opus 5.5；Claude Sonnet 4.5 已于 11月30日退役（推荐替代更新为 Sonnet 5.6）
+> - **OpenAI**：GPT-6.3 Astra 知识截止确认为 2026年5月18日（官方模型页）
+> - **Google**：Lyria RealTime（lyria-realtime-exp）与 Live Music API 于 2026年12月15日关停
+>
+> **校验结果**（12月27日复核）：xAI（docs.grok.com 模型与发版日志最新仍为 Grok 4.7，12月无新模型）经复核无新模型。
+>
+> **本次更新（12月24日 → 12月25日）新增模型**：
+> - **小红书**：dots.scribe（12月17日，30B MoE/3B 激活多说话人 ASR + 说话人分离，基于 Qwen3-Omni-30B-A3B-Instruct 微调，Apache 2.0，含 BF16/FP8 权重）、dots.scribe-mini（12月23日，约 2.35B，基于 Qwen3-ASR-1.7B 蒸馏，Apache 2.0）
+> - **月之暗面**：Kimi K3.2 Flash（发布日期待确认，官方文档已上线，Kimi 首个 Flash 模型，1M 上下文，原生图像/视频输入，$0.30/$1.20 MTok；API 开放平台暂未开放，需联系销售）
+>
+> **校验结果**（12月25日复核）：智谱AI（BigModel 发布记录最新仍为 12月2日 GLM-5.4 API 上线）、MiniMax（发版日志最新为 12月11日 MIM）、小米（官网/HuggingFace 仍为 MiMo-V2.6 系列）、百川（开放平台仍主推 M3Plus）经复核无新模型；科大讯飞 WebSocket 文档未变化，星辰 MaaS 模型广场为 JS 渲染未能直连。
 >
 > **本次更新（12月15日 → 12月24日）新增模型**：
 > - **字节跳动**：Doubao-Seedance-2.6 / Doubao-Seedance-2.6-flash（12月15日，Seedance 新一代视频生成模型及轻量版）、Doubao-Seed-2.2-Turbo（12月15日，Seed 系列新一代，通用 Agent/办公/多模态升级）、Doubao-Seed-World-1.0-Preview（12月15日，实时交互世界模型，邀测）、Coze-2.2-Turbo（12月15日，Coze 系列首款企业生产场景模型）；Doubao-Seed-Evolving 于 2026年12月更新新增音频输入（官方未公布精确日）

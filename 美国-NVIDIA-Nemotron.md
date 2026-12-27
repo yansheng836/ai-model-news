@@ -84,6 +84,8 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Nemotron-Labs Dory 2.0 4B 🆕 | 2026年12月22日 | 📝🧠 纯文本+推理 | 4B | 256K | 循环混合 Gated DeltaProduct + Attention 架构（Elastic Latent Recurrence，共享块最多重复4次），7T 预训练 tokens，AIME25 74.8→94.6、SWE-bench Verified 47.1→65.5，OpenMDW-1.1 |
+| Nemotron-Labs Cascade-3-30B-A3B 🆕 | 2026年12月18日（HF 发布） | 📝🧠 纯文本+推理（Agentic 编码） | 30B MoE（约31.6B，3B激活） | 1,048,576 | 基于 Nemotron 3 Nano 30B-A3B 后训练，Cascade RL + MOPD，SWE Verified 75.7、Terminal Bench 2.1 85.3，OpenMDW-1.1 |
 | Nemotron 3.5 Rerank-1B 🆕 | 2026年11月30日 | 📝 重排序（多语言+多模态） | 1.55B | 32K（含文本+图像token） | 基于 Ministral 3 3B 的轻量视觉文档跨编码器重排序模型，面向视觉 RAG（文本+页面图像相关性打分），OpenMDW-1.1 |
 | Alpamayo 2 Edge for Robotics 🆕 | 2026年12月1日 | 🌐🤖 多模态+机器人（视觉-语言-动作） | 2.6B（2.44B 主干 + 0.2B 动作专家） | 未公开 | 基于 Cosmos 3 Edge 的室内外嵌入式导航 VLA 模型，根据相机帧+目标预测 8 个路点；仅限非商业研究 |
 | Nemotron 3.5 Bolt E2B 2GB 🆕 | 2026年12月4日 | 📝🧠 纯文本+推理 | 5B（2B有效参数）+2GB NVFP4 | 64K（输入/输出） | Nemotron 3.5 Bolt 系列最小规模版本，基于 Gemma 4 E2B-it 后训练，面向本地语音/设备助手与嵌入式边缘场景，低显存、低首 token 延迟；含 BF16 与 2GB NVFP4 两个仓库，OpenMDW-1.1 |
@@ -138,6 +140,11 @@ NVIDIA Nemotron-Labs 推出的连续扩散（continuous diffusion）语言模型
 - 生成方式：推荐 `ddim` 采样器 + `log_snr` 噪声调度，base 模式每块默认并行解码 32（8B）/64（3B）个 token
 - 仅支持英语，授权为 NVIDIA Nemotron Open Model License，支持 Ampere/Blackwell/Hopper/Lovelace 架构
 - 官方权重：`nvidia/Nemotron-Labs-Sigma-8B`、`nvidia/Nemotron-Labs-Sigma-8B-instruct`、`nvidia/Nemotron-Labs-Sigma-3B`、`nvidia/Nemotron-Labs-Sigma-3B-instruct` 及 `nvidia/Nemotron-Labs-Sigma-distill-*` 系列
+
+### Nemotron-Labs Cascade-3 / Dory 2.0（2026年12月）🆕
+
+- **Nemotron-Labs Cascade-3-30B-A3B**（`nvidia/Nemotron-Labs-Cascade-3-30B-A3B`，2026年12月18日 HF 发布，仓库初始提交于 12月18日）：约 30B 的 NemotronH MoE 模型（31.58B 总参数、约 3B 激活），52 层（23 Mamba、23 MoE、6 Attention），128 个路由专家 + 1 个共享专家，词表 131,072，配置上下文上限 1,048,576 tokens。基于 `NVIDIA-Nemotron-3-Nano-30B-A3B-Base-BF16` 后训练，采用 Cascade RL 与多领域 on-policy 蒸馏（MOPD），训练环境覆盖近 100 万个软件工程、终端、前端编码、网络安全与 3D 创作任务；支持思考/指令模式，默认在多轮对话中保留此前推理（可截断），适配 mini-swe-agent、Claude Code、OpenCode、OpenHands。基准：SWE Verified 75.7、SWE Multilingual 73.1、SWE Pro V1 59.4、SWE Pro V2 95.3、Terminal Bench 2.1 85.3、CyberGym 74.5、BrowseComp 70.5、Tau3 72.9、AIME26 93.8、LiveCodeBench v6 84.2、GPQA-Diamond 84.8。OpenMDW-1.1 许可。来源：https://huggingface.co/nvidia/Nemotron-Labs-Cascade-3-30B-A3B
+- **NVIDIA-Nemotron-Labs-Dory2.0-4B**（`nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16` 等，官方模型卡发布日期 2026年12月22日）：4B 循环混合 Gated DeltaProduct（GDP）+ Attention 语言模型（14 输入层、24 循环层、14 输出层），采用 Elastic Latent Recurrence，单个请求可将共享块重复运行最多 4 次以换取更高精度，并支持末轮 KV 缓存与自推测解码。上下文最长 256K（仅英语），预训练 7T tokens（8K 上下文）+ 50B tokens 上下文扩展（256K），SFT 使用 81 个数据集共 4,494,540 条样本与 23 个 RL 环境。基准（K=1 → K=4）：AIME25 74.8→94.6、AIME26 72.8→93.4、SWE-bench Verified 47.1→65.5、GPQA 65.7→75.6、HLE 8.5→15.8、AA-LCR 57.0→73.0、Terminal-Bench 2.1 14.5→30.1、GDPval 651→943。提供 BF16、NVFP4 与 GGUF 版本，OpenMDW-1.1 许可。来源：https://huggingface.co/nvidia/NVIDIA-Nemotron-Labs-Dory2.0-4B-BF16
 
 ### Nemotron 3.5 Rerank-1B / Bolt E2B / Alpamayo 2 Edge for Robotics（2026年11月30日 - 12月4日）🆕
 

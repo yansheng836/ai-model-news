@@ -16,6 +16,10 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Muse Glimmer 1.5 🆕 | 2026年12月18日 | 🌐🧠💻 多模态（文本+图像+视频）+推理+代码 | 30B（约29.6B稠密，含视觉编码器） | 1M+ | Muse Glimmer 30B 升级版，开放权重（Apache 2.0），面向本地单消费级 GPU 的 Agent/编码工作流，支持 1M+ 上下文与文本/图像/视频输入，OpenRouter 定价 $0.30/$1.20 MTok |
+| Muse Realtime Voice 🆕 | 2026年12月17日 | 🎤 语音交互 | 未公开（厂商未公开） | 未公开 | 低延迟语音到语音模型，WebSocket 会话（最长60分钟），200+音色/11种语言，支持客户端与服务端委托，$0.02/分钟 |
+| Muse Video 2 🆕 | 2026年12月15日 | 🎬 文生视频/视频编辑 | 未公开（厂商未公开） | 未公开 | 生成 4-30 秒 720p 视频（6种画幅 21:9 至 9:16），支持文本/参考图/视频/音频输入并生成声音，模型 ID `muse-video-2.0` |
+| Muse Image 2 🆕 | 2026年12月15日 | 🖼️ 文生图/图像编辑 | 未公开（厂商未公开） | 未公开 | 文生图+多参考图匹配+局部自然语言编辑，支持迭代编辑与一致角色，模型 ID `muse-image-2.0` |
 | Llama 1（7B/13B/33B/65B） | 2023年2月24日 | 📝 纯文本 | 7B/13B/33B/65B | 2K | 首个开源版本 |
 | Llama 2-Chat | 2023年7月 | 📝 纯文本 | 7B/13B/70B | 4K | 对话微调版本 |
 | Llama 2（7B/13B/70B） | 2023年7月18日 | 📝 纯文本 | 7B/13B/70B | 4K | 开放权重，可商用 |
@@ -96,6 +100,32 @@ Meta Muse 系列中最小、最高效的模型，面向 Agent 的重复性执行
 - 面向工具调用、编码 Agent 子任务、路由等高频重复工作的复杂推理执行
 - 定价：$0.10/$0.50 MTok（输入/输出）；缓存读 $0.004、缓存写 $0.125、网页搜索 $0.0025/次
 - 日期为 OpenRouter 上架日（created 2026-11-09T18:07:28Z），官方公告尚未单列
+
+### Muse Glimmer 1.5（2026年12月18日）
+
+Meta Muse 系列开放权重多模态模型的升级版，面向本地 Agent 与编码工作流：
+- 约 29.6B 稠密参数（含约 1.8B ViT-G/14 视觉编码器），Apache 2.0 许可，提供 BF16 全精度与 NVFP4/INT4 量化、DFlash-2 草稿模型、GGUF/ExecuTorch 等版本
+- 1M+ tokens 上下文，接受文本、图像、视频输入，输出文本（不支持音频输入）；知识截止 2026年2月28日
+- 相比 Muse Glimmer 1.0：复杂编码与多步 Agent 任务更可靠，推理链更短、工具调用序列更简洁，上下文扩展至 1M+ 并新增视频输入
+- 基准（xhigh）：AA Intelligence Index v5.0.2 34，DeepSWE v1.1 74.1，Terminal-Bench 4.1-AA 34.9，OSWorld v2.1 32.1，MMMU Pro 80，VideoMME v2 66.0，HLE Diamond 24.7，AA-Briefcase v1.1 Elo 1547
+- OpenRouter 定价 $0.30/$1.20 MTok（12月18日上架）；HuggingFace 仓库 `meta-models/Muse-Glimmer-1.5-30B` 于 12月18日提交「Muse Glimmer 1.5 release」（仓库创建于 12月10日）
+- 数据来源：https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B 、https://dev.meta.ai/models/muse-glimmer 、https://openrouter.ai/meta/muse-glimmer-1.5
+
+### Muse Image 2 / Muse Video 2（2026年12月15日）
+
+Meta 同期发布的图像与视频生成模型，经 Meta Model API 与 Muse Code 提供：
+- **Muse Image 2**（`muse-image-2.0`）：文生图模型，支持一张或多张参考图匹配主体/风格/构图，并可用自然语言进行限定范围的局部编辑，保持其余内容不变；支持迭代编辑与一致角色，提升真实感、事实性与信息图生成
+- **Muse Video 2**（`muse-video-2.0`）：生成 4-30 秒、720p 视频，支持 21:9 至 9:16 共 6 种画幅；接受文本、参考图、视频与音频输入并生成声音；支持延续已有片段、按参考图重新引入角色，以及编辑现有素材的风格、镜头、运动或声音
+- 官方公告：https://dev.meta.ai/resources/blog/build-with-muse-image-2-and-muse-video-2 （2026-12-15）；参数规模与定价未公开
+
+### Muse Realtime Voice（2026年12月17日）
+
+面向 Agent 场景的低延迟语音到语音模型：
+- 通过 WebSocket 连接，单个会话最长 60 分钟；端点检测延迟可配置 200-1000 ms；运行于 Meta 实时多模态推理平台 Cosmos
+- 支持 200+ 音色、11 种语言（英/法/德/西/葡/意/中文/日/韩/印地/马来语），会话中可切换语言，并提供用户与模型双方转写
+- 支持客户端委托（自有 Agent）与服务端委托（通过 Responses API 调用 Muse 模型，可选 Muse Ember 等委托模型），委托行为类似异步工具调用
+- 定价：$0.02/分钟会话时长 + 委托产生的推理 token（按秒计费）
+- 官方公告：https://dev.meta.ai/resources/blog/introducing-muse-realtime-voice （2026-12-17）；参数规模未公开
 
 ### Muse Ember 1.1（2026年12月8日）
 
