@@ -16,6 +16,8 @@
 
 | 版本 | 发布时间 | 功能属性 | 参数规模 | 上下文长度 | 主要特点 |
 |------|------|------|------|------|------|
+| Claude Opus 5.6（claude-opus-5-6）🆕 | 2026年12月21日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 长时程智能体编码与知识工作，官方默认推荐模型，Adaptive Thinking始终开启（effort默认medium），支持文本+图像输入、视觉与计算机操作，知识截止2026年10月，$4/$20 MTok（缓存读$0.20），退役不早于2027年12月21日 |
+| Claude Sonnet 5.6（claude-sonnet-5-6）🆕 | 2026年12月21日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 速度与智能最佳组合，面向范围明确的编码/Agent/企业负载，Adaptive Thinking始终开启且不可关闭（effort默认medium），支持文本+图像输入与计算机操作，知识截止2026年10月，$2/$10 MTok（缓存读$0.10），退役不早于2027年12月21日 |
 | Claude Opus 5.5（claude-opus-5-5）🆕 | 2026年9月22日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 长时程智能体编码与知识工作模型，Adaptive Thinking始终开启（effort默认medium），Computer Use仅支持computer_toolset_20260801工具集，$4/$20 MTok（缓存读$0.20），知识截止2026年6月 |
 | Claude Sonnet 5.5（claude-sonnet-5-5）🆕 | 2026年9月28日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 速度与智能最佳组合，Adaptive Thinking默认开启（effort默认high，between_tools可关闭前置思考），$2/$10 MTok（缓存读$0.10为Sonnet 5一半），知识截止2026年6月 |
 | Claude Haiku 5.5（claude-haiku-5-5）🆕 | 2026年10月7日 | 🌐🖥️🧠 多模态+计算机操作+推理 | 未公开（厂商未公开） | 1M（128K输出） | 高并发低延迟任务（分类/抽取/路由/子代理），上下文从200K提升至1M、输出从64K提升至128K，分层定价（提示≤100K：$0.10/$0.50；>100K：$0.50/$2.50 MTok），知识截止2026年6月 |
@@ -47,14 +49,14 @@
 | Claude Mythos 5（claude-mythos-5） | 2026年6月9日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 1M | 仅限Project Glasswing邀请用户（⚠️ 6月12日曾短暂暂停，已恢复） |
 | Claude Mythos Preview（claude-mythos-preview） | 2026年4月7日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 200K | 研究预览模型，⚠️ 已弃用（2026年6月9日，退役日期待公布），迁移至claude-mythos-5 |
 | Claude Opus 4.1（claude-opus-4-1-20250805） | 2025年8月5日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，$15/$75 MTok，⚠️ 已弃用（2026-06-05），⛔ **2026年8月5日已退役**，推荐替代claude-opus-4-8 |
-| Claude Opus 4.5（claude-opus-4-5-20251101） | 2025年11月1日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，知识截止2025年5月 |
+| Claude Opus 4.5（claude-opus-4-5-20251101） | 2025年11月1日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，知识截止2025年5月，⚠️ 已弃用（2026年11月23日），⏰ 2027年1月22日退役，推荐替代claude-opus-5-6或claude-opus-5-5 |
 | Claude Opus 4.6 Fast（claude-opus-4-6-fast） | 2026年2月4日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 1M | Opus 4.6快速推理版，$30/$150 MTok |
 | Claude Opus 4.6（claude-opus-4-6） | 2026年2月4日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 1M | 支持Extended Thinking，上下文提升至1M |
 | Claude Opus 4.7 Fast（claude-opus-4-7-fast） | 2026年4月16日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 1M | Opus 4.7快速推理版，$30/$150 MTok |
 | Claude Opus 4.7（claude-opus-4-7） | 2026年4月16日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 1M | 支持Adaptive Thinking（取代Extended Thinking），新tokenizer |
 | Claude Opus 4.8 Fast（claude-opus-4-8-fast） | 2026年5月28日 | 🌐🖥️ 多模态+计算机操作 | 未公开 | 1M | Opus 4.8快速推理版，$10/$50 MTok |
 | Claude Opus 4.8（claude-opus-4-8） | 2026年5月28日 | 🌐🖥️ 多模态+计算机操作 | 未公开（厂商未公开） | 1M | 支持Adaptive Thinking，$5/$25 MTok，知识截止2026年1月 |
-| Claude Sonnet 4.5（claude-sonnet-4-5-20250929） | 2025年9月29日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，$3/$15 MTok，⚠️ 已弃用（2026年9月30日），⏰ 2026年11月30日退役，推荐替代claude-sonnet-5-5 |
+| Claude Sonnet 4.5（claude-sonnet-4-5-20250929） | 2025年9月29日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开 | 200K | 支持Extended Thinking，$3/$15 MTok，⚠️ 已弃用（2026年9月30日），⛔ 2026年11月30日已退役，推荐替代claude-sonnet-5-6 |
 | Claude Sonnet 4.6（claude-sonnet-4-6） | 2026年2月17日 | 🌐🧠🖥️ 多模态+推理+计算机操作 | 未公开（厂商未公开） | 1M | 支持Extended Thinking + Adaptive Thinking，$3/$15 MTok |
 
 ## 模型详细介绍
@@ -85,7 +87,7 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 快速迭代的模型家族：
 - **Opus 4.1**（2025年8月）：首个定价$15/$75 MTok的高端模型，支持Extended Thinking
 - **Haiku 4.5**（2025年10月）：新一代轻量模型，$1/$5 MTok，支持Extended Thinking
-- **Sonnet 4.5**（2025年9月）：性能与成本的最佳平衡，$3/$15 MTok，⚠️ 已弃用（2026年9月30日），2026年11月30日退役，推荐替代Sonnet 5.5
+- **Sonnet 4.5**（2025年9月）：性能与成本的最佳平衡，$3/$15 MTok，⚠️ 已弃用（2026年9月30日），2026年11月30日已退役，推荐替代Sonnet 5.6
 - **Opus 4.5**（2025年11月）：知识截止2025年5月，支持Extended Thinking
 - **Opus 4.6**（2026年2月4日）：上下文窗口从200K提升至1M
 - **Opus 4.7**（2026年4月16日）：引入Adaptive Thinking（自适应思考，取代固定Extended Thinking），新tokenizer（相同文本产生约30%更多token）
@@ -178,6 +180,43 @@ Anthropic的第二代模型，支持100K（后扩展至200K）上下文窗口。
 - **规格**：1M上下文，128K最大输出，支持文本+图像+文件输入
 - **数据来源**：官方文档 llms.txt 模型索引（https://platform.claude.com/docs/llms.txt）已收录 Claude Mythos 5.2 模型页（https://platform.claude.com/docs/en/models/mythos-5-2/overview.md）；发版日期与定价据 Mythos 系列一贯与对应 Fable 版本同日同规格、同定价的规律（Mythos 5=Fable 5、Mythos 5.1=Fable 5.1）推断，待官方公布
 
+### Claude 5.6系列（2026年12月）
+
+2026年12月21日发布的 Opus 与 Sonnet 新一代模型，接替 Opus 5.5 / Sonnet 5.5 成为当前主力阵容。两款模型均为 1M 上下文、128K 最大输出、知识截止 2026年10月、支持文本+图像输入，Adaptive Thinking 始终开启且不可关闭。
+
+#### Claude Opus 5.6（claude-opus-5-6）
+
+- **发布时间**：2026年12月21日
+- **定位**：面向长时程智能体编码与知识工作，官方推荐大多数工作负载优先使用
+- **定价**：$4/$20 MTok（与 Opus 5.5 持平），5m 缓存写 $5、1h 缓存写 $8、缓存读 $0.20；Batch API 5折（$2/$10）
+- **规格**：1M 上下文，128K 最大输出，知识截止 2026年10月，相对延迟 Moderate
+- **能力**：
+  - Adaptive Thinking 始终开启（effort 默认 medium），支持 effort 五档（low/medium/high/xhigh/max）
+  - 典型场景包括多小时自主编码 Agent、大规模重构、复杂系统工程、视觉密集型工作流与 Computer Use
+  - 新增能力：可通过编写代码构建 3D 场景、模拟与动画讲解，并推理物理部件的装配与协作关系
+  - 支持 256 个严格工具（Opus 5.5 为 20），支持 thinking titles（beta）
+  - Computer Use 仅支持 `computer_toolset_20260801` 工具集；结构化输出不匹配时新增 `schema_enforcement_failed` stop reason
+  - ⚠️ 要求 30 天数据保留（符合条件组织可申请 ZDR）；编辑历史轮次默认返回 400 错误
+- **可用平台**：Claude API、Amazon Bedrock (bedrock-runtime)、Google Cloud（Google/Anthropic managed）、Microsoft Foundry、Claude Platform on AWS
+- **退役承诺**：不早于 2027年12月21日
+- **数据来源**：官方模型页 https://platform.claude.com/docs/en/models/opus-5-6/overview 、https://platform.claude.com/docs/en/models/opus-5-6/whats-new-opus-5-6
+
+#### Claude Sonnet 5.6（claude-sonnet-5-6）
+
+- **发布时间**：2026年12月21日
+- **定位**：速度与智能的最佳组合，面向范围明确的编码、Agent 与企业工作负载
+- **定价**：$2/$10 MTok（与 Sonnet 5.5 持平），5m 缓存写 $2.50、1h 缓存写 $4、缓存读 $0.10；Batch API 5折（$1/$5）
+- **规格**：1M 上下文，128K 最大输出，知识截止 2026年10月，相对延迟 Fast
+- **能力**：
+  - Adaptive Thinking 始终开启且不可关闭（`thinking: {"type": "between_tools"}` 返回 400），effort 默认 **medium**（Sonnet 5.5 为 high）
+  - 典型场景包括 bug 修复、定向代码生成、数据分析、内容创作、视觉理解与 Agent 工具调用
+  - 支持 256 个严格工具（Sonnet 5.5 为 20），支持 thinking titles（beta）
+  - Computer Use 仅支持 `computer_toolset_20260801` 工具集；advisor 工具不再接受 Sonnet 5.5 作为 advisor
+  - 推理块可承接 Opus 5.5 / Opus 5 的思考历史
+- **可用平台**：Claude API、Amazon Bedrock (bedrock-runtime)、Google Cloud（Google/Anthropic managed）、Microsoft Foundry、Claude Platform on AWS
+- **退役承诺**：不早于 2027年12月21日
+- **数据来源**：官方模型页 https://platform.claude.com/docs/en/models/sonnet-5-6/overview 、https://platform.claude.com/docs/en/models/sonnet-5-6/whats-new-sonnet-5-6
+
 ### Claude Opus 4.1 退役状态
 
 ⛔ Claude Opus 4.1（claude-opus-4-1-20250805）已于 **2026年8月5日退役**（2026年6月5日弃用），请求将失败。官方推荐替代方案为 **claude-opus-4-8**。
@@ -221,6 +260,8 @@ Anthropic的核心训练方法，通过一组"宪法"原则指导模型行为，
 
 | 模型 | 输入价格 ($/MTok) | 输出价格 ($/MTok) |
 |------|------|------|
+| Claude Opus 5.6 | $4 | $20 |
+| Claude Sonnet 5.6 | $2 | $10 |
 | Claude Opus 5.5 | $4 | $20 |
 | Claude Sonnet 5.5 | $2 | $10 |
 | Claude Haiku 5.5 | $0.10（提示>100K时$0.50） | $0.50（提示>100K时$2.50） |
